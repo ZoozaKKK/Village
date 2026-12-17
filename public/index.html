@@ -1221,13 +1221,14 @@ async function accReq(op,b,tok){const body=JSON.stringify(b||{});const r=await f
 let accT=0,accBusy=false,accLast="";
 function accQ(d){if(!ACC())return;clearTimeout(accT);accT=setTimeout(accPush,d==null?4000:d)}
 async function accPush(force){const a=ACC();if(!a)return;if(accBusy){accQ(3000);return}const sv=accSnap(),ks=JSON.stringify(sv.k);if(!force&&ks===accLast)return;accBusy=true;
- try{const j=await accReq("save",{save:sv},a.token);
-  if(j.ok){const b=ACC();if(b){b.st=j.st;ACCs(b)}accLast=ks;const e=document.getElementById("accst");if(e)e.textContent=accStT()}
+ try{const j=await accReq("save",{save:sv,base:+a.v||0},a.token);
+  if(j.ok){const b=ACC();if(b){b.v=j.v;b.st=j.st;ACCs(b)}accLast=ks;const e=document.getElementById("accst");if(e)e.textContent=accStT()}
+  else if(j._s===409){const b=ACC();if(b){b.v=j.v;b.st=j.st;ACCs(b)}if(j.save&&j.save.k){accApply(j.save);accLast=JSON.stringify(j.save.k);toast("☁️ "+T("Завантажено новіший прогрес з іншого пристрою|Loaded newer progress from another device"));setTimeout(()=>location.reload(),1200)}else accQ(500)}
   else if(j._s===401){ACCs(null);toast(T("Вхід в акаунт застарів, увійди знову|Session expired, please log in again"))}
  }catch(e){}finally{accBusy=false}}
 async function accPull(){const a=ACC();if(!a)return;try{const j=await accReq("load",{},a.token);if(j._s===401){ACCs(null);return}if(!j.ok)return;
- if(j.save&&j.save.k&&+j.st>(+a.st||0)+2000&&JSON.stringify(j.save.k)!==JSON.stringify(accK())){a.st=j.st;ACCs(a);accApply(j.save);accLast=JSON.stringify(j.save.k);toast("☁️ "+T("Завантажено новіший прогрес з іншого пристрою|Loaded newer progress from another device"));setTimeout(()=>location.reload(),900);return}
- accQ(1500)}catch(e){}}
+ if(a.v==null){a.v=j.v;ACCs(a)}if(j.save&&j.save.k&&+j.v>+a.v&&JSON.stringify(j.save.k)!==JSON.stringify(accK())){a.v=j.v;a.st=j.st;ACCs(a);accApply(j.save);accLast=JSON.stringify(j.save.k);toast("☁️ "+T("Завантажено новіший прогрес з іншого пристрою|Loaded newer progress from another device"));setTimeout(()=>location.reload(),900);return}
+ if(+j.v!==+a.v){a.v=j.v;ACCs(a)}accQ(1500)}catch(e){}}
 const accStT=()=>{const a=ACC();if(!a||!a.st)return T("Ще не збережено|Not saved yet");const d=new Date(a.st);return"✓ "+T("Збережено|Saved")+" "+d.toLocaleDateString(lang?"en-GB":"uk-UA",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString(lang?"en-GB":"uk-UA",{hour:"2-digit",minute:"2-digit"})};
 const accErr=j=>({nick:T("Нік: від 3 до 20 букв, цифр або _|Nickname: 3–20 letters, digits or _"),pass:T("Пароль: від 6 символів|Password: at least 6 characters"),taken:T("Такий нік уже зайнятий|This nickname is taken"),wrong:T("Невірний нік або пароль|Wrong nickname or password"),rate:T("Забагато спроб. Спробуй через 15 хвилин|Too many attempts. Try again in 15 minutes")}[j&&j.e]||T("Немає зв'язку з сервером. Перевір інтернет|Can't reach the server. Check your connection"));
 const accHasLocal=()=>XPg()>0||inGame()||AEs().length>0;
@@ -1258,9 +1259,9 @@ async function accDo(m){const n=(document.getElementById("acn").value||"").trim(
  if(!/^[\p{L}\p{N}_.-]{3,20}$/u.test(n)){er.textContent=accErr({e:"nick"});return}if(p.length<6){er.textContent=accErr({e:m==="reg"?"pass":"wrong"});return}
  b.disabled=true;b.style.opacity=.6;er.textContent="";
  try{if(m==="reg"){const sv=accSnap(),j=await accReq("register",{nick:n,pass:p,save:sv});if(!j.ok){er.textContent=accErr(j);return}
-   ACCs({nick:j.nick,token:j.token,st:j.st});accLast=JSON.stringify(sv.k);document.getElementById("accov").remove();toast("☁️ "+T("Акаунт створено, прогрес збережено|Account created, progress saved"));bp(660,.1,"sine",.12);draw()}
+   ACCs({nick:j.nick,token:j.token,v:j.v,st:j.st});accLast=JSON.stringify(sv.k);document.getElementById("accov").remove();toast("☁️ "+T("Акаунт створено, прогрес збережено|Account created, progress saved"));bp(660,.1,"sine",.12);draw()}
   else{const j=await accReq("login",{nick:n,pass:p});if(!j.ok){er.textContent=accErr(j);return}
-   ACCs({nick:j.nick,token:j.token,st:j.st});
+   ACCs({nick:j.nick,token:j.token,v:j.v,st:j.st});
    if(j.save&&j.save.k&&Object.keys(j.save.k).length){if(accHasLocal()&&JSON.stringify(j.save.k)!==JSON.stringify(accK())){accPend=j.save;accUI("pick");return}accApply(j.save);accLast=JSON.stringify(j.save.k);toast("☁️ "+T("Прогрес завантажено|Progress loaded"));setTimeout(()=>location.reload(),700)}
    else{document.getElementById("accov").remove();toast("☁️ "+T("Ти в акаунті|Logged in"));accPush(1);draw()}}}
  catch(e){er.textContent=accErr(null)}finally{if(b){b.disabled=false;b.style.opacity=1}}}
