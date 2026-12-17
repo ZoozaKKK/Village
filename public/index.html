@@ -251,6 +251,9 @@ details.bd>summary::after{content:"›";margin-left:auto;font-size:24px;opacity:
 .stp{position:relative;text-align:center}.stpb{position:absolute;top:-14px;right:-8px;background:#e2304a;color:#fff;font:900 20px system-ui;padding:8px 14px;border-radius:16px;transform:rotate(8deg);box-shadow:0 4px 0 #8a1020}.stpr{display:flex;gap:14px;align-items:center;margin:10px 0;text-align:left}.stpi{flex:none;width:110px;height:120px;display:grid;place-items:center}.stpi img{width:110px!important;height:120px!important}.stpl{flex:1;display:flex;flex-direction:column;gap:8px;color:#f4efe0;font-size:16px}.stpl small{display:block;opacity:.75;font-size:13px}.stc .c.stpsh{margin-bottom:10px}.stc .c.mmb,.c.mmb{text-align:center}
 .hpad{position:absolute;left:4px;bottom:4px;background:#000a;color:#fff;font:800 11px system-ui;font-style:normal;padding:2px 6px;border-radius:8px}.hpsel{position:absolute;inset:-3px;border:3px solid #ffd23a;border-radius:16px;pointer-events:none}
 .hpun{display:flex;gap:12px;align-items:center;background:#ffd23a14;border:2px solid #ffd23a66;border-radius:16px;padding:10px;margin:12px 0 4px;color:#f4efe0}.hpun img{width:70px;height:82px;object-fit:contain;flex:none;filter:grayscale(.4)}.hpun>div{flex:1;min-width:0}.hpun b{display:block;font-size:16px}.hpun small{display:block;opacity:.8;font-size:13px;margin:2px 0 6px}.hpun .c{width:100%;text-align:center;padding:9px 6px;font-size:16px;margin:0}
+.wb .ico.i-coop{background:linear-gradient(180deg,#6ab0ff,#2b5fd0);border-radius:12px!important;display:grid;place-items:center}.wb .ico.i-coop::after{content:"👥";font-size:28px}
+.cobar{display:flex;align-items:center;gap:6px;margin:0 0 8px;padding:8px;border-radius:16px;background:#1b2340;border:2px solid #ffffff22;color:#f4efe0}.cobar.my{border-color:#7fd04a;box-shadow:0 0 14px #7fd04a55}.cop{flex:none;width:72px;text-align:center;position:relative}.cop img{width:46px;height:54px;object-fit:contain}.cop span{font-size:30px}.cop b{display:block;font:700 12px/1.1 system-ui;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cop em{position:absolute;top:-4px;right:6px;font:900 13px system-ui;font-style:normal;background:#ffd23a;color:#3a2210;border-radius:10px;padding:1px 6px}.coc{flex:1;text-align:center;font:800 16px/1.25 system-ui}.coc small{display:block;font:500 12px system-ui;opacity:.75;margin-top:2px}.coc a{color:#ffd36b;text-decoration:underline;cursor:pointer}
+#app.cowait .ch1,#app.cowait .own,#app.cowait .gab,#app.cowait .mmb{pointer-events:none;opacity:.45;filter:grayscale(.6)}.cowt{animation:cwp 1.6s ease-in-out infinite}@keyframes cwp{50%{opacity:.5}}
 .acin{display:block;width:100%;margin-top:10px;box-sizing:border-box;background:#141a2e;color:#f4efe0;border:2px solid #ffffff2a;border-radius:14px;padding:13px 14px;font:400 18px/1.2 system-ui,sans-serif;-webkit-user-select:text;user-select:text}.acin:focus{outline:none;border-color:#ffd36b}
 .acp{margin:4px 2px 6px;line-height:1.4;color:#f4efe0;font-size:15px}.acer{min-height:20px;margin:8px 2px 0;color:#ff9d8a;font-size:14px}
 
@@ -586,7 +589,7 @@ let snd0=true;
 function adNext(){if(!ADS()||!window.adBreak)return;try{adBreak({type:"next",name:"chapter"})}catch(e){}}
 // Покупки: Google Play Billing через Digital Goods API (працює лише в застосунку з Google Play)
 async function dgs(){try{return "getDigitalGoodsService" in window?await window.getDigitalGoodsService("https://play.google.com/billing"):null}catch(e){return null}}
-function grant(sku){EV("iap");if(isCusSku(sku)){LSs("selo_cus","1");toast("✍️ "+T("Підписка активна: пиши свої дії без реклами|Subscription active: write your own actions, no ads"))}else if(sku===CFG.starterSku){if(LSg("selo_stp","")!=="1")st.m+=CFG.starterCoins;stpGrant();document.getElementById("stpo")&&document.getElementById("stpo").remove();toast("🎁 "+T("Стартовий набір твій!|Starter pack is yours!"))}else if(sku===CFG.premSku){LSs("selo_prem","1");st.m+=1000;toast("⭐ "+T("Преміум активовано! +1000 монет|Premium activated! +1000 coins"))}else{const p=CFG.packs.find(x=>x[0]===sku);if(p){st.m+=p[1];toast("🪙 +"+p[1])}}bp(988,.08,"square",.05);burst(["🪙","✨"]);save();draw()}
+function grant(sku){EV("iap");if(isCusSku(sku)){LSs("selo_cus","1");toast("✍️ "+T("Підписка активна: пиши свої дії без реклами|Subscription active: write your own actions, no ads"))}else if(sku===CFG.starterSku){if(LSg("selo_stp","")!=="1")WADD(CFG.starterCoins);stpGrant();document.getElementById("stpo")&&document.getElementById("stpo").remove();toast("🎁 "+T("Стартовий набір твій!|Starter pack is yours!"))}else if(sku===CFG.premSku){LSs("selo_prem","1");WADD(1000);toast("⭐ "+T("Преміум активовано! +1000 монет|Premium activated! +1000 coins"))}else{const p=CFG.packs.find(x=>x[0]===sku);if(p){WADD(p[1]);toast("🪙 +"+p[1])}}bp(988,.08,"square",.05);burst(["🪙","✨"]);save();draw()}
 const NPU=()=>{try{return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.NativePurchases||null}catch(e){return null}};
 const SUBBASE="base";
 async function buyNative(sku){const np=NPU();const sub=isCusSku(sku);const inapp=!sub;
@@ -620,7 +623,7 @@ function shop(){document.getElementById("shp")&&document.getElementById("shp").r
  +(pr?`<div class=card style="border-left:4px solid #ffd36b">⭐ ${T("Преміум активний: без реклами, 150 ШІ-сцен на день|Premium is active: no ads, 150 AI scenes a day")}</div>`
    :`<button class=c style="border:2px solid #ffd36b" onclick="buy('${CFG.premSku}')"><b>⭐ ${T("Преміум|Premium")} · ${CFG.premPrice}</b><small>${T("Назавжди: без реклами, 150 ШІ-сцен на день, +1000 монет|Forever: no ads, 150 AI scenes a day, +1000 coins")}</small></button>`)
  +(CUS()?`<div class=card style="border-left:4px solid #ffd36b">✍️ ${T("Підписка «Свій варіант» активна: безліміт, без реклами|“Your own move” subscription is active: unlimited, no ads")}</div>`:`<div class=card style="border-left:4px solid #ffd36b">✍️ <b>${T("Свій варіант: безліміт, без реклами|Your own moves: unlimited, no ads")}</b></div>${planBtns()}`)
- +(ADS()?`<button class=c onclick="showAd('coins',()=>{st.m+=CFG.adCoins;toast('🪙 +'+CFG.adCoins)})">🎬 ${T("Подивитись рекламу|Watch an ad")}: +${CFG.adCoins} <i class=co></i></button>`:"")
+ +(ADS()?`<button class=c onclick="showAd('coins',()=>{WADD(CFG.adCoins);toast('🪙 +'+CFG.adCoins)})">🎬 ${T("Подивитись рекламу|Watch an ad")}: +${CFG.adCoins} <i class=co></i></button>`:"")
  +(CFG.donate&&!IOS()?`<a class=c style="display:block;text-decoration:none;color:inherit" href="${CFG.donate}" target="_blank" rel="noopener">☕ ${T("Підтримати автора донатом|Support the author with a donation")}</a>`:"")
  +(NPU()?`<button class=c style="text-align:center" onclick="restoreNative().then(()=>{toast(T('Покупки відновлено|Purchases restored'));draw()})">${T("Відновити покупки|Restore purchases")}</button>`:"")
  +(IOS()?"":`<div style="display:flex;gap:6px;margin-top:8px"><input id="pcd" placeholder="🎟 ${T("Промокод|Promo code")}" autocomplete="off" style="flex:1;min-width:0;border-radius:12px;border:1px solid #ffffff22;background:#1f2538;color:#f4efe0;font:inherit;padding:10px;-webkit-user-select:text;user-select:text"><button class=sm onclick="promo()">OK</button></div>`)
@@ -629,7 +632,7 @@ async function promo(){const i=document.getElementById("pcd"),v=((i&&i.value)||"
 // Щоденний бонус за вхід
 function dailyBonus(){if(!st||st.n==="home"||MENU||TH2)return;const t=today();if(LSg("selo_bonus","")===t)return;LSs("selo_bonus",t);
  const sk=+LSg("selo_streak_d","")===(Math.floor(Date.now()/864e5)-1)?+LSg("selo_streak","0")+1:1;LSs("selo_streak",sk);LSs("selo_streak_d",Math.floor(Date.now()/864e5));
- const b=CFG.daily+Math.min(6,sk-1)*5+dlyLv(LVL().l);st.m+=b;save();setTimeout(()=>{toast("🎁 "+T("Щоденний бонус|Daily bonus")+": +"+b+" 🪙"+(sk>1?" · 🔥 "+sk+" "+T("дн. поспіль|days in a row"):""));burst(["🪙","🎁"])},500)}
+ const b=CFG.daily+Math.min(6,sk-1)*5+dlyLv(LVL().l);WADD(b);save();setTimeout(()=>{toast("🎁 "+T("Щоденний бонус|Daily bonus")+": +"+b+" 🪙"+(sk>1?" · 🔥 "+sk+" "+T("дн. поспіль|days in a row"):""));burst(["🪙","🎁"])},500)}
 // Воскресіння після смерті
 function revive(how){if(how==="coins"){if(st.m<CFG.revive){shop();return}st.m-=CFG.revive}st.dead=0;st.dt=Math.max(0,(st.dt||1)-1);st.w="❤️ "+T("Ти повернувся! Цього разу обери інакше.|You're back! Choose differently this time.");st.d="";save();draw();burst(["❤️","✨"]);bp(660,.15)}
 
@@ -680,7 +683,7 @@ setInterval(()=>{if(!mus||!ac||ac.state!=="running"||document.visibilityState!==
 function tg(){snd=!snd;try{localStorage.setItem("selo_snd",snd?1:0)}catch(e){}draw()}
 const AC=[["Перша смерть|First death",()=>st.dt>=1],["Друг села|Friend of the village",()=>FR()>=1],["Усі будівлі|All buildings",()=>Object.keys(B).every(k=>st.b[k])],["1000 монет|1000 coins",()=>st.m>=1000],["Сотня жителів|100 villagers",()=>st.v>=100],["10 цілей|10 goals",()=>st.g.length>=10],["Дійшов до гір|Reached the mountains",()=>st.lc>=3],["Дійшов до кінця|Reached an ending",()=>!!st.f.end],["Нескінченна історія|Endless story",()=>!!st.ai],["П'ять друзів|Five friends",()=>FR()>=5],["Перша кінцівка|First ending",()=>ENS().length>=1],["Усі кінцівки|All endings",()=>ENS().length>=EN.length]];
 const ACR=[50,50,100,100,200,50,100,200,200,100,100,500];
-function acClaim(){try{let cl=[];try{cl=JSON.parse(localStorage.getItem("selo_acr")||"[]")}catch(e){}let g=0;let nn=0;AC.forEach((a,i)=>{if(a[1]()&&!cl.includes(i)){cl.push(i);g+=ACR[i]||50;nn++}});if(g){try{localStorage.setItem("selo_acr",JSON.stringify(cl))}catch(e){}st.m+=g;save();XPadd(30*nn);setTimeout(()=>{toast("🏆 "+T("Нагорода за досягнення|Achievement reward")+": +"+g+" 🪙")},700)}}catch(e){}}
+function acClaim(){try{let cl=[];try{cl=JSON.parse(localStorage.getItem("selo_acr")||"[]")}catch(e){}let g=0;let nn=0;AC.forEach((a,i)=>{if(a[1]()&&!cl.includes(i)){cl.push(i);g+=ACR[i]||50;nn++}});if(g){try{localStorage.setItem("selo_acr",JSON.stringify(cl))}catch(e){}WADD(g);save();XPadd(30*nn);setTimeout(()=>{toast("🏆 "+T("Нагорода за досягнення|Achievement reward")+": +"+g+" 🪙")},700)}}catch(e){}}
 const U={ach:"Досягнення|Achievements",jr:"Журнал рішень|Decision log",ai:"Продовжити історію з Claude|Continue the story with Claude",goal:"Ціль виконано, село розрослось!|Goal reached, the village grew!",goals:"Цілі|Goals",dead:"Ти загинув|You died",redo:"Почати заново|Start over",dc:"Смертей|Deaths",bld:"Будувати|Build",inc:"дохід|income",done:"збудовано|built",again:"Грати знову|Play again",need:"потрібно|needs",fail:"не вийшло|failed",day:"Розділ|Chapter",ttl:"Село за 1 гривню|Village for 1 Hryvnia"};
 let lang=(navigator.language||"uk").slice(0,2)==="uk"?0:1, st;
 const T=s=>{const p=String(s??"").split("|");return p[lang]??p[0]}; function tl(){lang=1-lang;save();draw()}
@@ -696,7 +699,7 @@ function mg(c,cb){
   const act=!c.p&&!c.g&&/ремонт|лагод|копа|fix|repair|dig/i.test(c.x),K=["timing","memory","whack","quick"],kind=c.g?c.g:act?"tap":K[Math.random()*4|0],
     zw=Math.max(25,Math.min(80,c.p||50)),z0=8+Math.random()*(84-zw),el=document.createElement("div");el.className="ov";el.id="mg";
   const H={tap:"Тапай швидко, поки не вийшов час!|Tap fast before time runs out!",timing:"Зупини повзунок у зеленій зоні!|Stop the slider in the green zone!",memory:"Запам'ятай порядок і повтори!|Memorize the order and repeat it!",whack:"Лови цілі, поки вони не зникли!|Catch the targets before they vanish!",quick:"Швидко порахуй!|Quick, do the math!"}[kind];
-  el.innerHTML=`<div class="dc"><h2>${st.tp?(st.pl?"🔵 ":"🔴 "):""}${T("Мініігра|Mini-game")}</h2><p>${T(H)}</p><div id="mgx"></div></div>`;
+  el.innerHTML=`<div class="dc"><h2>${st.tp?(st.on?esc(PN(st.pl))+": ":st.pl?"🔵 ":"🔴 "):""}${T("Мініігра|Mini-game")}</h2><p>${T(H)}</p><div id="mgx"></div></div>`;
   document.body.appendChild(el);const X=el.querySelector("#mgx");let done=0,raf,tmo,n=0;
   const fin=w=>{if(done)return;done=1;cancelAnimationFrame(raf);clearTimeout(tmo);el.querySelector("p").textContent=w?"✅":"❌";bp(w?660:180,.2);setTimeout(()=>{el.remove();cb(w)},650)};
   const bt=l=>`<button class="c end" style="text-align:center" id="mgb">${l}</button>`;
@@ -720,12 +723,12 @@ function mg(c,cb){
     X.querySelectorAll("button").forEach(bt=>bt.onclick=()=>fin(+bt.dataset.v===r));tmo=setTimeout(()=>fin(0),5000)
   }}
 let busy=0;
-function pick(i){const c=S[st.n].c[i],g=document.querySelector(".stg");if(busy)return;
+function pick(i){const c=S[st.n].c[i],g=document.querySelector(".stg");if(busy||(st.on&&!coMine()))return;
   if((c.p||c.g)&&!c.d&&MGW===null&&!document.getElementById("mg")){busy=1;mg(c,w=>{MGW=w;busy=0;pick(i)});return}
   if(!g||c.d){pick2(i);return}
   busy=1;g.classList.add("go");{const ac=ACT.find(a=>a[0].test(c.x));if(ac){g.classList.add("a-"+ac[2]);const ae=g.querySelector(".act");if(ae)ae.textContent=ac[1]}}document.querySelectorAll(".pt").forEach(e=>{e.dataset.m=c.r<0?3:c.r>0?1:4});const rx=g.querySelector(".rx");if(rx)rx.textContent=c.r>0?"❤️":c.r<0?"💢":c.m>0?"💰":c.m<0?"💸":c.v>0?"👥":"💭";
   setTimeout(()=>{busy=0;pick2(i)},850)}
-function pick2(i){try{window.__undo=JSON.stringify(st)}catch(e){}XPadd(10);st.nc=(st.nc||0)+1;if(st.nc===5){EV("s5");if(stpOn()&&LSg("selo_stpo","")!=="1"){LSs("selo_stpo","1");setTimeout(stpUI,1400)}}if(st.nc===20)EV("s20");
+function pick2(i){if(st.on){if(!coMine())return;ONDIRTY=true}try{window.__undo=JSON.stringify(st)}catch(e){}XPadd(10);st.nc=(st.nc||0)+1;if(st.nc===5){EV("s5");if(stpOn()&&LSg("selo_stpo","")!=="1"){LSs("selo_stpo","1");setTimeout(stpUI,1400)}}if(st.nc===20)EV("s20");
   const c=S[st.n].c[i];st.ci=i;bp(420,.08);if(!c.cont){(st.lg=st.lg||[]).push(c.x);if(st.lg.length>8)st.lg.shift()}
   const mgp=MGW!==null,gb=st.gb;let win=MGW!==null?MGW:(!c.p||Math.random()*100<c.p);MGW=null;st.gb=null;st.gsh=null;
   if(gb)win=true;
@@ -901,7 +904,7 @@ Example of the quality expected (do not copy): {"who":"👵|Баба Парас�
 Player character: ${ME&&ME.n?`"${ME.n.replace(/["\n]/g,"")}"`:"the player"} (refer to them by this name sometimes). ${gearP()}
 State: scene ${st.y+1}, coins ${st.m+(c&&c.m||0)}, reputation ${st.r+(c&&c.r||0)}, allies ${st.v+(c&&c.v||0)}.
 Known characters: ${(st.cs||[]).join(", ")||"none yet"}. Remembered facts: ${(st.mm||[]).join(" / ")||"none"}. Use them: bring characters and promises back.
-${st.tp?`Two players take turns choosing (Red and Blue). The choice in the next scene belongs to ${(c?1-st.pl:st.pl)?"Blue":"Red"}: address them by color in the text. Scores: Red ${st.pts[0]}, Blue ${st.pts[1]}.`:""}
+${st.tp?`Two players take turns choosing (${PN(0)} and ${PN(1)}). The choice in the next scene belongs to ${(c?1-st.pl:st.pl)?PN(1):PN(0)}: address them by ${st.on?"name":"color"} in the text. Scores: ${PN(0)} ${st.pts[0]}, ${PN(1)} ${st.pts[1]}.`:""}
 Previous scenes (oldest to newest): ${(st.hs||[]).slice(-3).join(" // ")||"(the story begins now)"}
 Last scene: ${st.lt||"(the story begins now)"}
 If the player typed their own actions (in recent choices), the new scene must follow from what actually happened in the last scene and keep any new characters or powers they brought in; do not snap back to the theme's main object or repeat a joke. Player's recent choices: ${(st.lg||[]).map(x=>x.split("|")[0]).join("; ")||"(none)"}${c?"; "+c.x.split("|")[0]:""}.`;
@@ -917,7 +920,7 @@ ${K?`Shop items: ${K.items.map(i=>i.id+" ("+i.n.split("|")[1]+", "+i.p+")").join
 ${LN()&&n0+3>=LN()?`The story has ${LN()} scenes in total: scene ${LN()} is the FINAL one, its 3 choices are 3 different endings; do not write scenes after it.`:LN()&&n0+3>=LN()-3?"The story is nearing its end: start tying up the threads.":""}
 Craft rules: every bilingual string has exactly one "|" (Ukrainian first; natural, correct Ukrainian, no calques). Each scene: TWO short sentences, concrete and funny, a named character who speaks or acts. The 3 scenes continue one story, but each must make sense whatever was chosen before (the "o" lines show the immediate consequence). Vary speakers and problems; bring back earlier characters and promises. Choices max 8 words. ${TONE[st.tn||0]} ${SAFE()}${AIX()} Keep everything fictional.
 Known characters: ${(st.cs||[]).join(", ")||"none yet"}. Remembered facts: ${(st.mm||[]).join(" / ")||"none"}.
-${st.tp?`Two players take turns choosing (Red and Blue); address the current one by color. Scores: Red ${st.pts[0]}, Blue ${st.pts[1]}.`:""}
+${st.tp?`Two players take turns choosing (${PN(0)} and ${PN(1)}); address the current one (${PN(st.pl)}) by ${st.on?"name":"color"}. Scores: ${PN(0)} ${st.pts[0]}, ${PN(1)} ${st.pts[1]}.`:""}
 Story so far: ${(st.hs||[]).slice(-3).join(" // ")||"(the story begins now)"}${(st.Q||[]).length?" // (already written, continue AFTER this) "+st.Q[st.Q.length-1].t.split("|")[1]:st.lt?" // "+st.lt:""}
 ${CXL()}Player's recent choices: ${(st.lg||[]).slice(-5).map(x=>x.split("|")[0]).join("; ")||"(none)"}.`};
 let PF=null,NOPF=1,LE="",AIOK;
@@ -925,7 +928,7 @@ const ask=(c,live)=>window.claude.use("sample").then(sp=>sp?sp.json(prompt2(c),{
 function prefetch(){if(NOPF||st.ai!==2||!window.claude||!S.L)return;PF={sid:st.y,p:S.L.c.map(c=>c.d?null:ask(c))}}
 
 let BF=0;
-async function fetchBatch(live){if(BF||!window.claude)return false;BF=1;let ok=false;
+async function fetchBatch(live){if(BF||!window.claude||coIdle())return false;BF=1;let ok=false;
  try{for(let k=0;k<2&&!ok;k++){const sp=await window.claude.use("sample");if(!sp)break;
    const r=await sp.json(promptB(),{cache:false,modelTier:"quick",onText:live?({text})=>{const m=text.match(/"t"\s*:\s*"((?:[^"\\]|\\.)*)/),el=document.getElementById("lv");if(m&&el){const q=m[1].split("|");el.textContent=q[lang]||q[0]}}:undefined});
    if(r&&r.sec&&st.my&&!st.sec){const c=typeof r.sec.culprit==="string"?r.sec.culprit.trim().slice(0,40):"";if(c&&two(r.sec.what))st.sec={c,w:r.sec.what.slice(0,200)}}
@@ -945,7 +948,7 @@ async function aiNext(){if(AIB||!window.claude)return;
 S.epi={w:"narr",t:"🏁 Claude пише фінал…|🏁 Claude is writing the ending…",c:[]};
 async function epiNext(){if(AIB||!window.claude)return;AIB=1;let r=null;
   try{const sp=await window.claude.use("sample");if(sp)r=await sp.json(`Write the ending of an interactive comedy story. Reply with ONLY a JSON object: {"title":"<Ukrainian title>|<English title>","t":"<3-4 sentence Ukrainian epilogue>|<English epilogue>"}. Exactly one | in each value.
-Theme: "${(st.th||"").replace(/"/g,"'")}". Characters: ${(st.cs||[]).join(", ")}. Remembered facts: ${(st.mm||[]).join(" / ")}. ${st.tp?`Two players: Red scored ${st.pts[0]}, Blue scored ${st.pts[1]}: announce the winner (or a tie) humorously. `:""}${st.my&&st.sec?`MYSTERY: the hidden culprit was "${st.sec.c}" (${st.sec.w.split("|")[1]}). ${st.acc?`The player accused "${st.acc}": say clearly whether that was right. `:"The player made no accusation. "}Reveal the truth. `:""}Final stats: coins ${st.m}, reputation ${st.r}, allies ${st.v}. Last choices: ${(st.lg||[]).map(x=>x.split("|")[0]).join("; ")}. ${TONE[st.tn||0]} ${SAFE()} Refer to the characters and the facts.`,{cache:false,modelTier:"quick"})}catch(e){}
+Theme: "${(st.th||"").replace(/"/g,"'")}". Characters: ${(st.cs||[]).join(", ")}. Remembered facts: ${(st.mm||[]).join(" / ")}. ${st.tp?`Two players: ${PN(0)} scored ${st.pts[0]}, ${PN(1)} scored ${st.pts[1]}: announce the winner (or a tie) humorously by name. `:""}${st.my&&st.sec?`MYSTERY: the hidden culprit was "${st.sec.c}" (${st.sec.w.split("|")[1]}). ${st.acc?`The player accused "${st.acc}": say clearly whether that was right. `:"The player made no accusation. "}Reveal the truth. `:""}Final stats: coins ${st.m}, reputation ${st.r}, allies ${st.v}. Last choices: ${(st.lg||[]).map(x=>x.split("|")[0]).join("; ")}. ${TONE[st.tn||0]} ${SAFE()} Refer to the characters and the facts.`,{cache:false,modelTier:"quick"})}catch(e){}
   AIB=0;let t="🏁 Кінець історії. Ти пройшов цей шлях до кінця.|🏁 The end. You saw this story through.";
   if(r&&two(r.title)&&two(r.t)){const a=r.title.split("|"),b=r.t.split("|");t=esc("🏁 "+a[0].slice(0,80)+". "+b[0].slice(0,500))+"|"+esc("🏁 "+a[1].slice(0,80)+". "+b[1].slice(0,500))}
   {const k=aKind();st.en2=k;aEnd(k[0]);dlyDone()}
@@ -958,7 +961,7 @@ function plans(){const o=document.getElementById("pls");o&&o.remove();const el=d
  el.innerHTML=`<div class=dc><h2><i class=ci style="background-image:var(--ic-pen);width:28px;height:28px;margin:-4px 8px -4px 0"></i>${T("Свої дії без реклами|Your own moves, no ads")}</h2><p>${T("Пиши, що робить і каже герой, у кожній сцені. Підписку можна скасувати будь-коли в "+(IOS()?"App Store":"Google Play")+".|Write what your hero does and says in every scene. Cancel any time in "+(IOS()?"App Store":"Google Play")+".")}</p>${planBtns()}<button class=sm style="margin-top:12px" id="pl0">${T("Не зараз|Not now")}</button></div>`;document.body.appendChild(el);document.getElementById("pl0").onclick=()=>el.remove()}
 const CXL=()=>st.cx?`The player just chose to act freely: "${st.cx}". Open the next scene with a direct, funny consequence of exactly that action or line, taking it literally. `:"";
 function custClose(){const e=document.getElementById("cus");e&&e.remove()}
-function cust(){if(busy)return;if(CUS()||!st.ft){custBox();return}if(WEBFREE()){if(wcLeft()>0){custBox();return}toast(T("На сайті 5 власних дій на день. Завтра буде ще, а в застосунку їх більше.|The website gives you 5 of your own moves a day. More tomorrow, and even more in the app."));return}custClose();const el=document.createElement("div");el.className="ov";el.id="cus";el.setAttribute("role","dialog");
+function cust(){if(busy||(st.on&&!coMine()))return;if(CUS()||!st.ft){custBox();return}if(WEBFREE()){if(wcLeft()>0){custBox();return}toast(T("На сайті 5 власних дій на день. Завтра буде ще, а в застосунку їх більше.|The website gives you 5 of your own moves a day. More tomorrow, and even more in the app."));return}custClose();const el=document.createElement("div");el.className="ov";el.id="cus";el.setAttribute("role","dialog");
  el.innerHTML=`<div class=dc><h2><i class=ci style="background-image:var(--ic-pen);width:28px;height:28px;margin:-4px 8px -4px 0"></i>${T("Свій варіант|Your own move")}</h2><p>${T("Пиши, що зробить або скаже герой, і історія піде за тобою.|Write what your hero does or says and the story follows you.")}</p><button class="c end" style="text-align:center" id="cu1">🎬 ${T("Подивитись рекламу: 1 власна дія|Watch an ad: 1 own move")}</button>${planBtns()}<button class=sm style="margin-top:10px" id="cu0">${T("Скасувати|Cancel")}</button></div>`;
  document.body.appendChild(el);
  document.getElementById("cu1").onclick=()=>{custClose();showAd("custom",()=>custBox())};
@@ -972,7 +975,7 @@ S.judge={w:"narr",t:"⚖️ Claude зважує наслідки…|⚖️ Claud
 function custGo(){const t=document.getElementById("cut"),v=((t&&t.value)||"").replace(/["\n\r<>{}\\]/g," ").replace(/\s+/g," ").trim().slice(0,140);
  if(v.length<3){toast(T("Напиши хоч кілька слів|Write at least a few words"));return}
  if(BADRX.test(v)){toast(T("Так не можна, спробуй інакше|Not allowed, try something else"));return}
- custClose();XPadd(15);st.cxg="";(st.lg=st.lg||[]).push(v+"|"+v);if(st.lg.length>8)st.lg.shift();
+ custClose();XPadd(15);st.cxg="";if(st.on)ONDIRTY=true;(st.lg=st.lg||[]).push(v+"|"+v);if(st.lg.length>8)st.lg.shift();
  st.cx=v;st.ftp=st.ft||0;if(WEBFREE()&&st.ft)WCS(WC()+1);st.wcd=WEBFREE()&&st.ft?1:0;st.ft=1;st.pre=S.L;S.judge.bg=S.L&&S.L.bg;st.Q=[];st.n="judge";bp(420,.08);save();draw();scrollTo(0,0)}
 const JP=(pre,act)=>{const K=st.kit,inv=K?K.items.filter(i=>(st.inv||{})[i.id]).map(i=>i.n.split("|")[0]+" x"+st.inv[i.id]).join(", "):"";
 return `You are the referee of an interactive comedy-adventure. The player ignored the offered choices and typed a FREE action. Decide fairly and realistically what happens, with humor. Reply with ONLY one JSON object, no markdown.
@@ -1062,6 +1065,7 @@ function menu(){
   +wb(g?"cf(newClassic)":"newClassic()","i-book",T("Класична історія|Classic story")+(g&&CF===1?" ⚠️":""),g&&CF===1?T("тисни ще раз, прогрес зникне|tap again, progress will be lost"):T("Без ШІ, готові сцени|No AI, ready-made scenes"))
   +wb("CR=1;draw();scrollTo(0,0)","i-hero",T("Мій герой|My hero"),ME&&ME.n?esc(ME.n):"")
   +(stpOn()?wb("stpUI()","i-gift",T("Стартовий набір −80%|Starter pack −80%"),"⏳ "+stpT(),"pul"):"")
+  +wb("coopUI()","i-coop",T("Грати з другом онлайн|Play with a friend online")+" 🆕",T("Одна ШІ-історія на двох телефонах|One AI story on two phones"))
   +wb("refUI()","i-gift",T("Запроси друга|Invite a friend"),T("+500 монет тобі й другу|+500 coins for you and a friend"))
   +wb("wardrobe()","i-gear",T("Гардероб героя|Hero wardrobe")+" 🆕",T("Костюми й зброя зі здібностями|Costumes and weapons with powers"))
   +wb("accUI()","i-cloud",ACC()?esc(ACC().nick):T("Зберегти прогрес|Save progress"),ACC()?T("Акаунт · прогрес у хмарі|Account · progress in the cloud"):T("Створи акаунт, і прогрес не зникне|Create an account so progress is never lost"),ACC()?"":"pul")
@@ -1425,7 +1429,7 @@ function perks(l){const r=[];const tt=TITLES.find(t=>t[0]===l);if(tt&&l>1)r.push
  for(const k in HLK)if(HLK[k]===l)r.push(["🧑",T("Новий герой у галереї|New hero in the gallery")]);
  if(CHEST[l])r.push(["🎁",T("Скриня|Chest")+": +"+CHEST[l]+" 🪙"]);
  r.push(["🪙","+"+l*20+" "+T("монет|coins")]);return r}
-function lvUp(a,b){let g=0,list=[];for(let l=a+1;l<=b;l++){g+=l*20+(CHEST[l]||0);list=list.concat(perks(l).filter(p=>p[0]!=="🪙"))}st.m+=g;save();
+function lvUp(a,b){let g=0,list=[];for(let l=a+1;l<=b;l++){g+=l*20+(CHEST[l]||0);list=list.concat(perks(l).filter(p=>p[0]!=="🪙"))}WADD(g);save();
  setTimeout(()=>{try{bp(660,.08);setTimeout(()=>bp(880,.1),110);setTimeout(()=>bp(1175,.14),230);burst(["⭐","🪙","🎉"])}catch(e){}
   document.getElementById("lvu")&&document.getElementById("lvu").remove();const el=document.createElement("div");el.className="ov";el.id="lvu";
   el.innerHTML=`<div class="stc lvup"><div class=lvbig><span class="lva ${frm(b)}">${lvAv()}</span><b>${b}</b></div><h2 class=plk>${T("Новий рівень!|Level up!")}</h2><p class=lvtt>${T(TTLv(b))}</p><div class=prk><div class=pk><span>🪙</span>+${g} ${T("монет|coins")}</div>${list.map(p=>`<div class=pk><span>${p[0]}</span>${p[1]}</div>`).join("")}</div><button class="c end acg" onclick="this.closest('.ov').remove();draw()">${T("Круто!|Awesome!")}</button></div>`;document.body.appendChild(el)},450)}
@@ -1482,14 +1486,14 @@ function wardrobe(tab){if(tab)GTAB=tab;document.getElementById("wrd")&&document.
   :`<button class="c end gb" onclick="gBuy('${g.id}')">${T("Купити|Buy")} ${g.p.toLocaleString("uk-UA")} <i class=co></i></button>${ADS()?`<button class="c gb gb2" onclick="gRent('${g.id}')">🎬 ${T("24 год за рекламу|24h for an ad")}</button>`:""}`}</div></div>`};
  el.innerHTML=`<div class=stc style="max-height:90vh;overflow-y:auto"><h2 class=plk>${T("Гардероб героя|Hero wardrobe")}</h2><div class=ltb><button class="${GTAB==="s"?"on":""}" onclick="wardrobe('s')">🦸 ${T("Костюми|Costumes")}</button><button class="${GTAB==="w"?"on":""}" onclick="wardrobe('w')">⚔️ ${T("Зброя|Weapons")}</button></div><p class=acp style="text-align:center;margin:0 0 10px">${T("У тебе|You have")}: <b>${st.m.toLocaleString("uk-UA")}</b> <i class=co></i> · <a class=gsh onclick="document.getElementById('wrd').remove();shop()">${T("Магазин монет|Coin shop")}</a></p><div class=gcs>${GEAR.filter(g=>g.k===GTAB).map(card).join("")}</div><button class=acl onclick="this.closest('.ov').remove();draw()">${T("Закрити|Close")}</button></div>`;
  document.body.appendChild(el)}
-function gBuy(id){const g=GG(id),o=GS();if(o.own.includes(id))return;if(st.m<g.p){toast(T("Не вистачає монет|Not enough coins")+": "+(g.p-st.m).toLocaleString("uk-UA")+" 🪙");document.getElementById("wrd")&&document.getElementById("wrd").remove();shop();return}
+function gBuy(id){const g=GG(id),o=GS();if(o.own.includes(id))return;if(st.on){toast(T("Купувати можна після виходу з кімнати друга|You can buy after leaving the friend room"));return}if(st.m<g.p){toast(T("Не вистачає монет|Not enough coins")+": "+(g.p-st.m).toLocaleString("uk-UA")+" 🪙");document.getElementById("wrd")&&document.getElementById("wrd").remove();shop();return}
  EV("gear");st.m-=g.p;o.own.push(id);delete o.rent[id];o.eq[g.k]=id;GSs(o);save();burst(["✨","🎉",g.e]);bp(660,.08);setTimeout(()=>bp(990,.14),120);toast("🎉 "+T(g.n)+" — "+T("твоє назавжди!|yours forever!"));wardrobe()}
 function gRent(id){showAd("gear",()=>{EV("rent");const o=GS(),g=GG(id);o.rent[id]=Date.now()+864e5;o.eq[g.k]=id;GSs(o);toast("⏳ "+T(g.n)+": "+T("24 години твоє!|yours for 24 hours!"));setTimeout(()=>wardrobe(),300)})}
 function gEquip(id){const g=GG(id),o=GS();o.eq[g.k]=o.eq[g.k]===id?null:id;GSs(o);bp(520,.06);wardrobe()}
 function gAbBar(n){if(!n||!n.c||!n.c.length||busy||st.dead)return"";const ids=[gEq("s"),gEq("w")].filter(Boolean);if(!ids.length)return"";
  return`<div class=gbar>${ids.map(id=>{const g=GG(id),l=gLeft(id);if(g.pas)return`<div class="gab pas" title="${T(g.ad)}"><span class=gaic style="background:${g.bg}">${gIcon(id,26)}</span><span>${T(g.a)}<small>${g.u?(l?T("готове|ready"):T("використано|used")):T("діє завжди|always on")}</small></span></div>`;
   return`<button class="gab${l?"":" off"}${st.gb===id||st.gsh===st.n+st.y+st.k?" act":""}" ${l?"":"disabled"} onclick="gAct('${id}')"><span class=gaic style="background:${g.bg}">${gIcon(id,26)}</span><span>${T(g.a)}<small>${l} / ${g.u}</small></span></button>`}).join("")}</div>`}
-function gAct(id){const g=GG(id);if(!gLeft(id)||busy)return;const AI=st.ai===2&&st.n==="L";
+function gAct(id){const g=GG(id);if(!gLeft(id)||busy||(st.on&&!coMine()))return;if(st.on)ONDIRTY=true;const AI=st.ai===2&&st.n==="L";
  if(id==="sherlock"){gUse(id);st.gsh=st.n+st.y+st.k;toast("🔍 "+T("Дедукція: небезпечні варіанти позначено|Deduction: dangerous choices are marked"));save();draw();return}
  if(id==="yaga"){if(!window.__undo){toast(T("Ще немає що перемотувати|Nothing to rewind yet"));return}const gu=Object.assign({},st.gu||{});try{st=JSON.parse(window.__undo)}catch(e){return}st.gu=gu;gUse(id);window.__undo=null;if(st.L)S.L=st.L;st.w="🧹 "+T("Баба Яга махнула мітлою, і час відмотався назад.|Baba Yaga waved her broom and time rewound.");burst(["🌀","✨","🧹"]);bp(330,.2,"sine",.1);save();draw();return}
  if(AI&&(g.k==="w"||id==="cyber")){gUse(id);gearGo(id,g.act||"Хакаю все навколо своїм кібер-чубом!|I hack everything around with my cyber forelock!");return}
@@ -1509,7 +1513,7 @@ const hAdN=id=>3;
 const hLk=id=>HADS.includes(id)?!HUN().includes(id):LVL().l<(HLK[id]||0);
 function hAd(id){showAd("hero",()=>{const a=HAD();a[id]=(a[id]||0)+1;if(a[id]>=hAdN(id)){const u=HUN();if(!u.includes(id))u.push(id);LSs("selo_hun",JSON.stringify(u));delete a[id];CRP=id;burst(["🎉","✨","🧑"]);toast("🎉 "+T("Новий герой відкрито!|New hero unlocked!"))}else toast("🎬 "+a[id]+" / "+hAdN(id));LSs("selo_hads",JSON.stringify(a));setTimeout(heroPick,250)})}
 let HSEL=null;
-function mePic(bg){if(NOGEAR)return null;const g=gSuitSvg(bg);if(g)return g;const p=ME&&ME.p;if(!p||!HIMG[p])return null;const f=(ME&&ME.f)||[0,0,0,0,"#888",0];return(bg?`<rect width="100" height="100" rx="22" fill="${BC[f[5]|0]||BC[0]}"/><circle cx="50" cy="50" r="46" fill="#fff" opacity=".12"/>`:"")+`<image href="${HIMG[p]}" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMax meet"/>`}
+function mePic(bg){if(NOGEAR)return null;if(st&&st.on&&st.on.pi&&!MENU&&st.on.pl!==undefined);if(st&&st.on&&st.on.pi&&!MENU&&st.pl!==st.on.r){const p=st.on.pi[st.pl];if(p&&HIMG[p]){const f=(ME&&ME.f)||[0,0,0,0,"#888",0];return(bg?`<rect width="100" height="100" rx="22" fill="${BC[f[5]|0]||BC[0]}"/>`:"")+`<image href="${HIMG[p]}" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMax meet"/>`}}const g=gSuitSvg(bg);if(g)return g;const p=ME&&ME.p;if(!p||!HIMG[p])return null;const f=(ME&&ME.f)||[0,0,0,0,"#888",0];return(bg?`<rect width="100" height="100" rx="22" fill="${BC[f[5]|0]||BC[0]}"/><circle cx="50" cy="50" r="46" fill="#fff" opacity=".12"/>`:"")+`<image href="${HIMG[p]}" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMax meet"/>`}
 let CRE=0,CRP=null;
 function heroPick(){document.body.classList.remove("m2");if(CRP===null)CRP=ME&&ME.p?ME.p:(ME&&ME.f?"":HIDS[0]);if(CRN===""&&ME&&ME.n)CRN=ME.n;
  const tile=id=>{const lk=hLk(id);return`<button class="hpk${CRP===id?" on":""}${lk?" lkd":""}" onclick="${lk?`HSEL='${id}';heroPick()`:`CRP='${id}';HSEL=null;heroPick()`}" aria-label="hero ${id}"><img src="${HIMG[id]}" alt="">${lk&&HLK[id]?`<em class=lkb>${HLK[id]}</em>`:""}${lk&&HADS.includes(id)?`<i class=hpad>🎬 ${HAD()[id]||0}/${hAdN(id)}</i>`:""}${CRP===id?"<i class=hpkc>✓</i>":""}${HSEL===id?"<i class=hpsel></i>":""}</button>`};
@@ -1525,7 +1529,7 @@ function hpDone(){const n=(CRN||"").trim().slice(0,16);ME=Object.assign({},ME||{
 // ===== Запроси друга =====
 try{const r=new URLSearchParams(location.search).get("r");if(r)localStorage.setItem("selo_rcode",r.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8))}catch(e){}
 const REFW=500;
-async function refClaim(){const a=ACC();if(!a)return;try{const j=await accReq("claim",{},a.token);if(j.ok&&j.n>0){st.m+=j.n*REFW;save();burst(["🎁","🪙","🤝"]);toast("🤝 "+T("Друзі прийшли в гру за твоїм кодом|Friends joined with your code")+": +"+(j.n*REFW)+" 🪙");draw()}}catch(e){}}
+async function refClaim(){const a=ACC();if(!a)return;try{const j=await accReq("claim",{},a.token);if(j.ok&&j.n>0){WADD(j.n*REFW);save();burst(["🎁","🪙","🤝"]);toast("🤝 "+T("Друзі прийшли в гру за твоїм кодом|Friends joined with your code")+": +"+(j.n*REFW)+" 🪙");draw()}}catch(e){}}
 async function refUI(){document.getElementById("rfo")&&document.getElementById("rfo").remove();const a=ACC();const el=document.createElement("div");el.className="ov";el.id="rfo";
  const close=`<button class=acl onclick="this.closest('.ov').remove()">${T("Закрити|Close")}</button>`;
  if(!a){el.innerHTML=`<div class=stc><h2 class=plk>${T("Запроси друга|Invite a friend")}</h2><p class=acp style="text-align:center">🤝 ${T("Друг отримає 500 монет одразу, а ти — 500 монет, коли він дійде до 3 рівня.|Your friend gets 500 coins right away, and you get 500 when they reach level 3.")}</p><p class=acp style="text-align:center">${T("Для цього потрібен акаунт.|You need an account for this.")}</p><button class="c end acg" onclick="this.closest('.ov').remove();accUI('reg')">☁️ ${T("Створити акаунт|Create account")}</button>${close}</div>`;document.body.appendChild(el);return}
@@ -1546,7 +1550,7 @@ function refShare(code){const url="https://selo.mr-ivan3356.workers.dev/?s=ref&r
  EV("share");try{if(navigator.share){navigator.share({text:tx,url}).catch(()=>{});return}}catch(e){}
  try{navigator.clipboard.writeText(tx+" "+url);toast("📋 "+T("Скопійовано — встав другу в повідомлення|Copied — paste it to your friend"))}catch(e){toast(url)}}
 async function refGo(){const a=ACC(),i=document.getElementById("rfi"),er=document.getElementById("rfe"),b=document.getElementById("rfg");if(!a||!i)return;const code=i.value.trim().toUpperCase();if(code.length<4){er.textContent=T("Введи код друга|Enter your friend's code");return}
- b.disabled=true;try{const j=await accReq("redeem",{code},a.token);if(j.ok){st.m+=j.reward||REFW;save();try{localStorage.removeItem("selo_rcode")}catch(e){}burst(["🎁","🪙","🤝"]);bp(660,.08);toast("🎁 +"+(j.reward||REFW)+" 🪙 "+T("від друга!|from your friend!"));document.getElementById("rfo").remove();draw();return}
+ b.disabled=true;try{const j=await accReq("redeem",{code},a.token);if(j.ok){WADD(j.reward||REFW);save();try{localStorage.removeItem("selo_rcode")}catch(e){}burst(["🎁","🪙","🤝"]);bp(660,.08);toast("🎁 +"+(j.reward||REFW)+" 🪙 "+T("від друга!|from your friend!"));document.getElementById("rfo").remove();draw();return}
   er.textContent={bad:T("Такого коду немає|No such code"),self:T("Свій код вводити не можна 😉|You can't use your own code 😉"),used:T("Ти вже використав код друга|You already used a friend's code"),old:T("Код друга можна ввести лише в перші 14 днів|Friend codes only work in your first 14 days"),rate:accErr({e:"rate"})}[j.e]||accErr(null)}catch(e){er.textContent=accErr(null)}finally{b.disabled=false}}
 
 // ===== Стартовий набір =====
@@ -1589,6 +1593,54 @@ function shareShow(c,tx){const url=c.toDataURL("image/png");SHB=null;try{c.toBlo
  document.body.appendChild(el);const sb=el.querySelector("#shs");
  if(sb)sb.onclick=()=>{try{const f=SHB&&new File([SHB],"selo-moment.png",{type:"image/png"});if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:tx}).catch(()=>{});else navigator.share({text:tx,url:"https://selo.mr-ivan3356.workers.dev/?s=sh"}).catch(()=>{})}catch(e){}}}
 
+// ===== Онлайн-гра з другом =====
+const DID=(()=>{try{let d=localStorage.getItem("selo_did");if(!d||!/^[0-9a-f]{32}$/.test(d)){d=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,"0")).join("");localStorage.setItem("selo_did",d)}return d}catch(e){return"0".repeat(32)}})();
+const PN=i=>st&&st.on&&st.on.nm?st.on.nm[i]:["Red","Blue"][i];
+function WADD(n){n=+n||0;if(typeof st!=="undefined"&&st&&st.on){try{const b=JSON.parse(localStorage.getItem("selo_cobak")||"null");if(b&&b.st){b.st.m=(b.st.m||0)+n;localStorage.setItem("selo_cobak",JSON.stringify(b));return}}catch(e){}}st.m+=n}
+let ONDIRTY=false,ONV=0,ONBUSY=false,ONWAIT=null;
+const coMe=()=>({n:(ME&&ME.n)||T("Гравець|Player"),p:ME&&ME.p||"",f:ME&&ME.f||null});
+async function coReq(op,b){const r=await fetch(ACCU+op,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({did:DID},b||{}))});let j={};try{j=await r.json()}catch(e){}j._s=r.status;return j}
+const coMine=()=>!!(st.on&&st.pl===st.on.r);
+const coIdle=()=>!!(st.on&&!ONDIRTY&&!coMine());
+function coErr(j){return{noroom:T("Кімнату не знайдено. Перевір код|Room not found. Check the code"),full:T("У кімнаті вже двоє гравців|The room already has two players"),rate:accErr({e:"rate"})}[j&&j.e]||accErr(null)}
+function coopUI(){document.getElementById("coo")&&document.getElementById("coo").remove();const el=document.createElement("div");el.className="ov";el.id="coo";const pre=LSg("selo_room","");
+ el.innerHTML=`<div class=stc><h2 class=plk>${T("Грати з другом|Play with a friend")}</h2><p class=acp style="text-align:center">👥 ${T("Одна ШІ-історія на двох, кожен зі свого телефона. Ходите по черзі, ШІ звертається до вас по імені, а наприкінці оголошує переможця.|One AI story for two, each on their own phone. You take turns, the AI calls you by name and announces the winner at the end.")}</p>
+ <div class=crl>${T("Тема історії (необов'язково)|Story theme (optional)")}</div><input id=cth class=acin maxlength=200 placeholder="${T("Наприклад: козу викрали інопланетяни|e.g. aliens kidnapped the goat")}">
+ <button class="c end acg" id=cog onclick="coNew()">🏠 ${T("Створити кімнату|Create a room")}</button>
+ <div class=crl style="margin-top:16px">${T("Або введи код друга|Or enter your friend's code")}</div><input id=coc class=acin maxlength=6 placeholder="ABCDE" autocapitalize=characters value="${esc(pre)}"><p id=coe class=acer></p>
+ <button class="c acg" onclick="coJoin()">🚪 ${T("Приєднатися|Join")}</button>
+ <p class=acp style="text-align:center;opacity:.7;font-size:13px;margin-top:10px">${T("Сцени генерує телефон того, чий хід, тож ліміти ШІ витрачаються по черзі.|Scenes are generated on the phone of whoever's turn it is, so AI limits are shared.")}</p>
+ <button class=acl onclick="this.closest('.ov').remove()">${T("Закрити|Close")}</button></div>`;document.body.appendChild(el)}
+function coBackup(){try{if(!st.on)localStorage.setItem("selo_cobak",JSON.stringify({st,lang}))}catch(e){}}
+async function coNew(){const b=document.getElementById("cog");b.disabled=true;const th=(document.getElementById("cth").value||"").trim().slice(0,200);
+ try{const j=await coReq("room_new",{me:coMe()});if(!j.ok){document.getElementById("coe").textContent=coErr(j);return}
+  document.getElementById("coo").remove();ONWAIT={code:j.code,r:0,th};coWait()}catch(e){document.getElementById("coe").textContent=accErr(null)}finally{b.disabled=false}}
+async function coJoin(){const code=(document.getElementById("coc").value||"").toUpperCase().replace(/[^A-Z0-9]/g,"");const er=document.getElementById("coe");if(code.length<4){er.textContent=T("Введи код кімнати|Enter the room code");return}
+ try{const j=await coReq("room_join",{code,me:coMe()});if(!j.ok){er.textContent=coErr(j);return}try{localStorage.removeItem("selo_room")}catch(e){}
+  document.getElementById("coo").remove();ONWAIT={code,r:j.role,hi:j.hi};coWait()}catch(e){er.textContent=accErr(null)}}
+function coShare(code){const url="https://selo.mr-ivan3356.workers.dev/?room="+code;const tx=T("Го грати разом у «Село за 1 гривню»! Код кімнати: |Let's play “Village for 1 Hryvnia” together! Room code: ")+code;EV("share");try{if(navigator.share){navigator.share({text:tx,url}).catch(()=>{});return}}catch(e){}try{navigator.clipboard.writeText(tx+" "+url);toast("📋 "+T("Скопійовано|Copied"))}catch(e){toast(url)}}
+function coWait(){document.getElementById("cow")&&document.getElementById("cow").remove();if(!ONWAIT)return;const w=ONWAIT;const el=document.createElement("div");el.className="ov";el.id="cow";
+ el.innerHTML=`<div class=stc style="text-align:center"><h2 class=plk>${w.r===0?T("Кімната готова|Room is ready"):T("Ти в кімнаті|You're in the room")}</h2>${w.r===0?`<p class=acp>${T("Надішли другу код або посилання:|Send your friend the code or link:")}</p><div class=rfc><small>${T("Код кімнати|Room code")}</small><b>${w.code}</b></div><button class="c end acg" onclick="coShare('${w.code}')">📤 ${T("Надіслати другу|Send to a friend")}</button>`:""}
+ <p class="acp cowt">⏳ ${w.r===0?T("Чекаємо, поки друг приєднається…|Waiting for your friend to join…"):T("Друг починає історію…|Your friend is starting the story…")}</p><button class=acl onclick="coCancel()">${T("Скасувати|Cancel")}</button></div>`;document.body.appendChild(el)}
+function coCancel(){ONWAIT=null;document.getElementById("cow")&&document.getElementById("cow").remove()}
+function coStart(gi){const w=ONWAIT;ONWAIT=null;document.getElementById("cow")&&document.getElementById("cow").remove();coBackup();
+ const m0=st.m;st=fresh(st.dt);st.m=100;st.ai=2;st.th=w.th||T(SUG[Math.random()*SUG.length|0]);st.tp=1;st.pts=[0,0];st.pl=0;st.len=30;st.tn=0;st.ch=0;st.my=0;st.sec=null;st.acc="";st.en2=null;st.dly="";st.lt="";st.lg=[];st.Q=[];st.kit=null;st.inv={};
+ st.on={code:w.code,r:0,nm:[coMe().n,(gi&&gi.n)||T("Друг|Friend")],pi:[coMe().p,gi&&gi.p||""]};st.n="load";ONDIRTY=true;ONV=0;TH2=false;MENU=false;CR=0;EV("start_ai");save();draw();scrollTo(0,0)}
+function coApply(s,v){if(!s||!s.on)return;const r=ONWAIT?ONWAIT.r:st.on?st.on.r:1;if(ONWAIT){ONWAIT=null;document.getElementById("cow")&&document.getElementById("cow").remove();coBackup()}
+ const mine=r;st=s;st.on=Object.assign({},s.on,{r:mine});if(st.L)S.L=st.L;ONV=v;ONDIRTY=false;MENU=false;TH2=false;CR=0;save();draw();if(coMine()){bp(660,.08);toast("👉 "+T("Твій хід!|Your turn!"))}}
+async function coTick(){if(ONBUSY)return;ONBUSY=true;try{
+  if(ONWAIT){const j=await coReq("room_get",{code:ONWAIT.code,v:0});if(j.ok){if(ONWAIT&&ONWAIT.r===0&&j.gi)coStart(j.gi);else if(ONWAIT&&ONWAIT.r===1&&j.s)coApply(j.s,j.v)}else if(j._s===404||j._s===403){toast(coErr(j));coCancel()}return}
+  if(!st.on)return;
+  const stable=!AIB&&!BF&&!busy&&!["load","judge","epi"].includes(st.n);
+  if(ONDIRTY){if(!stable)return;const s=JSON.parse(JSON.stringify(st));const j=await coReq("room_put",{code:st.on.code,base:ONV,s});if(j.ok){ONV=j.v;ONDIRTY=false;draw()}else if(j._s===409){const g=await coReq("room_get",{code:st.on.code,v:0});if(g.ok&&g.s)coApply(g.s,g.v)}return}
+  if(!coMine()||document.hidden===false){const j=await coReq("room_get",{code:st.on.code,v:ONV});if(j.ok&&j.s&&j.v>ONV)coApply(j.s,j.v);else if(j._s===404||j._s===403){toast(coErr(j))}}
+ }catch(e){}finally{ONBUSY=false}}
+setInterval(coTick,2000);
+function coLeave(){const c=st.on&&st.on.code;if(c)coReq("room_leave",{code:c}).catch(()=>{});try{const b=JSON.parse(localStorage.getItem("selo_cobak")||"null");if(b&&b.st){st=b.st;localStorage.removeItem("selo_cobak")}else{st=fresh(st.dt)}}catch(e){st=fresh(st.dt)}st.on=null;ONDIRTY=false;ONV=0;MENU=true;save();draw();scrollTo(0,0)}
+function coBar(){if(!st.on)return"";const o=st.on,me=o.r,oth=1-me,pic=i=>o.pi&&o.pi[i]&&HIMG[o.pi[i]]?`<img src="${HIMG[o.pi[i]]}" alt="">`:"<span>👤</span>";
+ return`<div class="cobar${coMine()?" my":""}"><div class=cop>${pic(0)}<b>${esc(o.nm[0])}</b><em>${st.pts?st.pts[0]:0}</em></div><div class=coc>${coMine()?(ONDIRTY&&st.n!=="L"?"⏳":"👉 "+T("Твій хід|Your turn")):"⏳ "+T("Хід|Turn")+": "+esc(o.nm[st.pl])}<small>${T("Кімната|Room")} ${o.code} · <a onclick="coLeave()">${T("вийти|leave")}</a></small></div><div class=cop>${pic(1)}<b>${esc(o.nm[1])}</b><em>${st.pts?st.pts[1]:0}</em></div></div>`}
+try{const rm=new URLSearchParams(location.search).get("room");if(rm){localStorage.setItem("selo_room",rm.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6));setTimeout(()=>{if(!st.on)coopUI()},1800)}}catch(e){}
+
 function lvb(cmp){const v=LVL(),hf0=(ME&&ME.f)||(typeof FX!=="undefined"&&FX.me)||[0,1,1,0,SH[0],0],av=`<svg viewBox="${mePic(1)?"14 4 72 72":"8 6 84 84"}" width="46" height="46">${heroMe(1)}</svg>`;if(cmp)return`<span class="lvc ${frm(v.l)}" role=button title="${T("Рівень|Level")} ${v.l}" onclick="lvlPanel()">${av}<b>${v.l}</b></span>`;return`<span class=lvb role=button onclick="lvlPanel()"><span class="lva ${frm(v.l)}">${av}</span><b class=lvn>${v.l}</b><span class=lvt><b><span class=lvL>${T("Рівень|Level")}</span><span class=lvS>${T("Рів.|Lv.")}</span> ${v.l}</b><i><u style="width:${Math.round(v.cur/v.need*100)}%"></u></i></span></span>`}
 function draw(){
   document.body.classList.toggle("vb",!!(CR||MENU||TH2||(st&&st.n==="home")));
@@ -1602,7 +1654,7 @@ function draw(){
   let h=`<div class=top>${lvb(1)}<button class="p2 pc" onclick="shop()"><b>${KIT()?st.kit.cur[0]+" ":""}${st.m}</b></button><span class="p2 ps"><b>${st.r}</b></span><span class="p2 pp"><b>${st.v}</b></span><span class=lv>${st.ai===2?"✨"+st.y+(LN()?"/"+LN():""):LC[st.lc][1]}</span><span style="flex:1"></span><button class="ib burger" onclick="MENU=true;draw()" aria-label="menu"></button><button class="ib gear" onclick="settings()" aria-label="settings"></button><button class="ib ibl" onclick="tl()">${lang?"УКР":"EN"}</button></div>`;
   h+=scene()+invP();const PAN=`<details class="bd g1"><summary><i class=si2 style="background-image:var(--ic-flag)"></i>${T(U.goals)} ${st.g.length}/${G.length}</summary><ul>${G.map((g,i)=>`<li><i class="lii ${st.g.includes(i)?"ok":""}"></i>${T(g[0])} ${st.g.includes(i)?"":"· "+g[2]()}</li>`).join("")}</ul></details><details class="bd g1"><summary><i class=si2 style="background-image:var(--ic-medal)"></i>${T(U.ach)} ${AC.filter(a=>a[1]()).length}/${AC.length}</summary><ul>${AC.map(a=>`<li>${a[1]()?"🏅":"▫️"} ${T(a[0])}</li>`).join("")}</ul></details><div class=jrow><button class="jb" onclick="panel('jr')"><i class=jbk></i><span>${T("Журнал рішень|Decision log")}</span></button><button class="jb" onclick="panel('mem')"><i class=jbr></i><span>${T("Пам'ять історії|Story memory")}</span></button></div>`+nbP();
   if(st.o)h+=`<div class=bd>${Object.keys(B).map(k=>{const b=B[k],l=st.b[k]||0,c=l?Math.round(b[2]*l*.9):b[2],lock=k==="cafe"&&!st.b.shop;return `<button class=c ${l>=3||lock||st.m<c?"disabled":""} onclick="bld('${k}')" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${BSV[k]?`<svg viewBox="-30 -54 60 56" width="44" height="42" style="flex:none">${BSV[k]}</svg>`:b[0]} <span style="flex:1;min-width:0">${T(b[1])} ${l?"Lv"+l:""}<small>${l>=3?"MAX":c+" <i class=co></i> · ⭐+"+b[3]+(b[4]?" · "+T(U.inc)+" +"+b[4]:"")}</small></span></button>`}).join("")}</div>`;
-  if(st.tp&&st.ai===2)h+=`<div class="st" style="margin-bottom:8px;text-align:center;border-left:4px solid ${st.pl?"#4a7cff":"#e0524a"}">${st.pl?"":"▶ "}🔴 ${st.pts[0]} · ${st.pl?"▶ ":""}🔵 ${st.pts[1]}</div>`;
+  if(st.on)h+=coBar();else if(st.tp&&st.ai===2)h+=`<div class="st" style="margin-bottom:8px;text-align:center;border-left:4px solid ${st.pl?"#4a7cff":"#e0524a"}">${st.pl?"":"▶ "}🔴 ${st.pts[0]} · ${st.pl?"▶ ":""}🔵 ${st.pts[1]}</div>`;
   if(st.last)h+=`<div class=me>${T(st.last)}</div>`;
   if(st.w)h+=`<div class="card wcard">${T(st.w)}</div>`;
   if(st.d)h+=`<p class=d>${st.d}</p>`;
@@ -1630,13 +1682,13 @@ function draw(){
   h+=st.ai===2?(KIT()?`<button class="fab kf" onclick="kshop()">${st.kit.shop[0]} ${st.kit.shop[1+lang]}</button>`:""):`<button class=fab onclick="st.o=1-st.o;draw();scrollTo(0,0)"><i class=ci style="background-image:var(--ic-bricks);width:28px;height:28px;margin:-4px 8px -4px 0"></i>${T(U.bld)}</button>`;
   if(RP)h+=repP();
   if(st.dead)h+=`<div class=ov><div class=dc><div class=sk>💀</div><h2>${T(U.dead)}</h2><p>${T(st.dead)}</p><p class=n>${T(U.dc)}: ${st.dt}</p><button class="c end" style="text-align:center" onclick="revive('coins')">❤️ ${T("Воскреснути|Revive")} · ${CFG.revive} <i class=co></i>${st.m<CFG.revive?` <small style="display:inline">(${T("у тебе|you have")} ${st.m})</small>`:""}</button>${ADS()?`<button class=c style="text-align:center" onclick="showAd('revive',()=>revive('ad'))">🎬 ${T("Воскреснути за рекламу|Revive with an ad")}</button>`:""}${CUS()?"":`<button class=c style="text-align:center;border:2px solid #ffd36b" onclick="plans()">✍️ ${T("Писати свої дії без реклами|Write your own moves, no ads")}<small>${T("від|from")} ${CFG.cusPriceWeek} / ${T("тиждень|week")}</small></button>`}<button class=c style="text-align:center" onclick="again()">${T(U.redo)}</button></div></div>`;
-  document.getElementById("app").innerHTML=h;
+  document.getElementById("app").innerHTML=h;document.getElementById("app").classList.toggle("cowait",!!(st.on&&!coMine()));
   if(window.PM&&(PM.m!==st.m||PM.v!==st.v)){const el=document.querySelector(".st");el&&el.animate([{transform:"scale(1)"},{transform:"scale(1.08)",color:"#ffe27a"},{transform:"scale(1)"}],320)}
   window.PM={m:st.m,v:st.v};
   speak();
-  if(st.n==="load"&&!AIB)aiNext();
-  if(st.n==="judge"&&!AIB)judgeNext();
-  if(st.n==="epi"&&!AIB)epiNext();
+  if(st.n==="load"&&!AIB&&!coIdle())aiNext();
+  if(st.n==="judge"&&!AIB&&!coIdle())judgeNext();
+  if(st.n==="epi"&&!AIB&&!coIdle())epiNext();
   if(st.ai===2&&st.n==="L"&&(!PF||PF.sid!==st.y))prefetch();
   document.title=T(U.ttl);document.documentElement.lang=lang?"en":"uk";
 }
