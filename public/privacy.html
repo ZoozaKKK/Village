@@ -9,7 +9,7 @@
 <h2>Коротко</h2>
 <p>Ми не просимо пошти чи телефону і не продаємо дані. Без акаунта прогрес зберігається лише на вашому пристрої. Акаунт необов'язковий: він потрібен, щоб прогрес не зник після видалення гри.</p>
 <h2>Акаунт (необов'язково)</h2>
-<p>Якщо ви створите акаунт, на нашому сервері (Cloudflare Workers KV) зберігаються: ваш нік, пароль у вигляді незворотного хешу (PBKDF2, сам пароль ми не знаємо), дата створення та копія ігрового прогресу (монети, рівень, кінцівки, досягнення, ім'я та вигляд героя). Для захисту від підбору пароля сервер тимчасово (до 15 хвилин) рахує спроби входу з IP-адреси. Видалити акаунт і всі ці дані можна в грі: Налаштування → Акаунт → «Видалити акаунт». Дані видаляються одразу й назавжди.</p>
+<p>Якщо ви створите акаунт, на нашому сервері (Cloudflare Workers KV) зберігаються: ваш нік, пароль у вигляді незворотного хешу (PBKDF2, сам пароль ми не знаємо), дата створення та копія ігрового прогресу (монети, рівень, кінцівки, досягнення, ім'я та вигляд героя). Для захисту від підбору пароля сервер тимчасово (до 15 хвилин) рахує спроби входу з IP-адреси. Ваш нік, рівень і вигляд героя бачать інші гравці в рейтингу. Видалити акаунт і всі ці дані можна в грі: Налаштування → Акаунт → «Видалити акаунт». Дані видаляються одразу й назавжди.</p>
 <h2>Що зберігається на пристрої</h2>
 <p>Прогрес гри, налаштування (мова, звук, голос), ім'я та вигляд вашого героя, дані входу в акаунт (якщо ви увійшли), список відкритих досягнень, а також ваші скарги на сцени. Це локальні дані застосунку; їх можна стерти, видаливши застосунок або очистивши його дані.</p>
 <h2>Що передається в інтернет</h2>
@@ -34,7 +34,7 @@
 <h2>In short</h2>
 <p>We do not ask for email or phone number and we do not sell data. Without an account your progress is stored only on your device. An account is optional: it keeps your progress if you delete the game.</p>
 <h2>Account (optional)</h2>
-<p>If you create an account, our server (Cloudflare Workers KV) stores your nickname, your password as an irreversible hash (PBKDF2, we never know the password itself), the creation date and a copy of your game progress (coins, level, endings, achievements, hero name and look). To stop password guessing, the server temporarily (up to 15 minutes) counts login attempts per IP address. You can delete the account and all of this data in the game: Settings → Account → "Delete account". It is deleted immediately and permanently.</p>
+<p>If you create an account, our server (Cloudflare Workers KV) stores your nickname, your password as an irreversible hash (PBKDF2, we never know the password itself), the creation date and a copy of your game progress (coins, level, endings, achievements, hero name and look). To stop password guessing, the server temporarily (up to 15 minutes) counts login attempts per IP address. Other players can see your nickname, level and hero look on the leaderboard. You can delete the account and all of this data in the game: Settings → Account → "Delete account". It is deleted immediately and permanently.</p>
 <h2>Stored on your device</h2>
 <p>Game progress, settings (language, sound, voice), your hero's name and look, your account login (if you logged in), unlocked achievements and your content reports. This is local app data; delete the app or clear its data to remove it.</p>
 <h2>Sent over the internet</h2>
