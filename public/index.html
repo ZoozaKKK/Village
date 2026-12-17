@@ -526,7 +526,7 @@ const CFG={
  donate:"",              // посилання на банку Monobank / PayPal / Ko-fi (порожньо = кнопка прихована)
  packs:[["coins_500",500,"0,99 €"],["coins_1500",1500,"1,99 €"],["coins_4000",4000,"4,99 €"]],
  premSku:"premium",premPrice:"2,99 €",
- cusSku:"custom_sub",cusPrice:"10 €",cusSkuWeek:"custom_week",cusPriceWeek:"1,99 €",cusSkuYear:"custom_year",cusPriceYear:"29,99 €",cusPricePromo:"4,99 €",cusSkuPromo:"custom_sub_499",promoDisc:"54060d16ed0237e9e06c58f5229b86079fe8c187c12f8f2887eb8ed4f39a94e4",aiSub:300,promo:"5927fbca3a81c14daf1f9ca34b1c5cc56388c627fd6f6c9d7a3d24b977efc3b9",
+ cusSku:"custom_sub",cusPrice:"10 €",cusSkuWeek:"custom_week",cusPriceWeek:"1,99 €",cusSkuYear:"custom_year",cusPriceYear:"29,99 €",cusPricePromo:"4,99 €",cusSkuPromo:"custom_sub_499",promoDisc:"54060d16ed0237e9e06c58f5229b86079fe8c187c12f8f2887eb8ed4f39a94e4",aiSub:300,promo:"cb7dac24d42c8a56370209b4034c5789eaee1cccf6077e8f43f99ccccd2b2dbc",
  revive:60,daily:25,adCoins:30,aiFree:10,aiPrem:150,aiAd:4,admobApp:"ca-app-pub-3903864798383060~2457581177",admobRew:"ca-app-pub-3903864798383060/4103678644",admobTest:false};
 const LSg=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},LSs=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const PREM=()=>LSg("selo_prem","")==="1"||LSg("selo_pro","")==="1",CUS=()=>LSg("selo_cus","")==="1"||LSg("selo_pro","")==="1";
