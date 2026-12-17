@@ -828,7 +828,7 @@ function bgOf(r){const tx=String(r.t||"")+" "+String(r.who||"");for(const k of B
  const v=(Object.prototype.hasOwnProperty.call(BGX,r.bg)||Object.prototype.hasOwnProperty.call(BGI,r.bg))?r.bg:"";if(v)return v;for(const k of BGW)if(k[0].test(tx))return k[1];return"village"}
 function valid(r){try{if(r&&BADRX.test(JSON.stringify(r)))return null;if(r&&typeof r==="object"){r.t=fx2(r.t);if(typeof r.who==="string"&&r.who.split("|").length===2)r.who="🙂|"+r.who;if(Array.isArray(r.c))r.c.forEach(x=>{if(x){x.x=fx2(x.x);x.o=fx2(x.o);x.d=fx2(x.d)}})}if(!r||(st.ai===2?r.who.split("|").length!==3:!Object.prototype.hasOwnProperty.call(W,r.w))||!two(r.t)||!Array.isArray(r.c)||r.c.length<2)return null;let d=0;
   const KI=st.kit&&st.kit.items||[],hasI=id=>KI.some(i=>i.id===id);const c=r.c.slice(0,3).map(x=>{if(!two(x.x))throw 0;const o={x:esc(x.x.slice(0,90)),n:"L",m:cl(x.m,-120,90),r:cl(x.r,-3,3),v:cl(x.v,-5,8)};if(two(x.o))o.o=esc(x.o.slice(0,200));if(o.m<0)o.q="$"+(-o.m);if(st.ai===2&&typeof x.need==="string"&&hasI(x.need)){o.q="i:"+x.need;if(x.use)o.use=1}if(st.ai===2&&typeof x.give==="string"&&hasI(x.give))o.give=x.give;if(["tap","timing","memory","whack","quick"].includes(x.g)){o.g=x.g;o.fr=-1}if(x.d&&!d&&two(x.d)&&Math.random()<.35){o.d=esc(x.d.slice(0,260));d=1}return o});
-  return st.ai===2?{w:"ai",wn:esc(r.who),s:esc(Array.from(String(r.s||"🌿")).slice(0,2).join("")),t:esc(r.t.slice(0,420)),mem:typeof r.mem==="string"?esc(r.mem.slice(0,110)):"",bg:bgOf(r),c}:{w:r.w,t:esc(r.t.slice(0,420)),c}}catch(e){return null}}
+  return st.ai===2?{w:"ai",wn:esc(r.who),s:esc(Array.from(String(r.s||"🌿")).slice(0,2).join("")),t:esc(cutB(r.t,460)),mem:typeof r.mem==="string"?esc(r.mem.slice(0,110)):"",bg:bgOf(r),c}:{w:r.w,t:esc(cutB(r.t,460)),c}}catch(e){return null}}
 
 function validKit(k){try{if(!k||!Array.isArray(k.items))return null;let cur=String(k.cur||"🪙|монети|coins").split("|");if(cur.length===2)cur=["🪙",...cur];if(cur.length!==3)cur=["🪙","монети","coins"];
  let sh=String(k.shop||"🛒|Крамниця|Shop").split("|");if(sh.length===2)sh=["🛒",...sh];if(sh.length!==3)sh=["🛒","Крамниця","Shop"];
@@ -984,6 +984,7 @@ Variety is required: do not fall back on the theme's main object or on any joke,
 Language: natural, idiomatic Ukrainian (no calques or russisms) and natural native English, not a word-for-word translation; dialogue in «…» in Ukrainian and "…" in English.
 Schema: {"res":"<2-3 vivid sentences in Ukrainian>|<same in English>","fx":"ok|part|fail|dead","m":<coins change -30..30>,"r":<reputation change -3..3>,"v":<allies change -1..2>,"mem":"<short English fact worth remembering, or empty>"}
 Exactly one | inside res.`};
+const cutB=(t,n)=>String(t).split("|").map(x=>x.length>n?(x.slice(0,n).replace(/[^.!?…»”"]*$/,"")||x.slice(0,n)):x).join("|");
 function judgeFix(x){try{if(typeof x==="string")x=JSON.parse(x);if(!x||typeof x!=="object")return null;let t=x.res!=null?x.res:x.result!=null?x.result:x.t;if(t&&typeof t==="object")t=(t.uk||t.ua||t[0]||"")+"|"+(t.en||t[1]||"");if(typeof t!=="string"||t.trim().length<4)return null;
  let q=t.split("|");if(q.length===1)q=[t,t];else if(q.length>2)q=[q[0],q.slice(1).join(" ")];t=q[0].trim()+"|"+q[1].trim();
  let f=String(x.fx||x.effect||"").toLowerCase();f=/dead|die|death/.test(f)?"dead":/fail/.test(f)?"fail":/part/.test(f)?"part":/ok|succ/.test(f)?"ok":"part";
@@ -992,7 +993,7 @@ async function judgeNext(){if(AIB||!window.claude)return;AIB=1;let r=null;const 
  try{for(let k=0;k<3&&!r;k++){const sp=await window.claude.use("sample");if(!sp)break;const x=await sp.json(JP(pre,act),{cache:false,modelTier:"quick"});
   const j=judgeFix(x);if(j&&!BADRX.test(j.res))r=j}}catch(e){LE=e&&(e.code||e.message)}
  AIB=0;if(!r){S.L=st.L=pre;st.n="L";st.cx="";if(st.lg&&st.lg.length)st.lg.pop();if(!CUS())st.ft=st.ftp||0;if(st.wcd){WCS(WC()-1);st.wcd=0}save();draw();toast(T("Claude не відповів. Спробуй ще раз, дію не списано.|Claude did not answer. Try again, your move was not used.")+(LE?" ("+String(LE).slice(0,24)+")":""));custBox(act);return}
- const cl=(n,a,b)=>Math.max(a,Math.min(b,+n||0)),res=esc(r.res.slice(0,420));
+ const cl=(n,a,b)=>Math.max(a,Math.min(b,+n||0)),res=esc(cutB(r.res,460));
  st.cx="";S.L=st.L=pre;
  if(r.fx==="dead"){st.dead=res;st.dt=(st.dt||0)+1;st.n="L";bp(110,.6,"sawtooth",.18);navigator.vibrate&&navigator.vibrate([60,40,120]);save();draw();return}
  st.m=Math.max(0,st.m+cl(r.m,-30,30));st.r+=cl(r.r,-3,3);st.v=Math.max(0,st.v+cl(r.v,-1,2));
