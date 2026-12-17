@@ -246,6 +246,9 @@ details.bd>summary::after{content:"›";margin-left:auto;font-size:24px;opacity:
 .hptop{display:flex;gap:14px;align-items:center;margin-bottom:12px}.hpbig{flex:none;width:118px;height:138px;object-fit:contain;filter:drop-shadow(0 6px 10px #0008)}.hpside{flex:1;min-width:0}.stc .c.hpw,.cr2 .c.hpw{margin-top:10px;width:100%;text-align:center;font-size:16px;padding:10px 6px}
 .hpg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.hpk{position:relative;border:0;background:none;padding:0;cursor:pointer;border-radius:14px;aspect-ratio:6/7;display:grid;place-items:center;transition:transform .12s}.hpk img,.hpk svg{width:100%;height:100%;object-fit:contain;display:block}.hpk.on{outline:3px solid #7fff5a;outline-offset:1px;transform:scale(1.04)}.hpk.lkd img{filter:grayscale(.9) brightness(.6)}.hpkc{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:#59b83a;color:#fff;font:900 14px/24px system-ui;font-style:normal;text-align:center;border:2px solid #fff}.hpd{background:#ffffff10;border:2px dashed #ffffff40}.hpd svg{width:70%;height:70%;border-radius:12px}.hpd span{position:absolute;bottom:4px;left:0;right:0;font:700 12px system-ui;color:#fff;text-shadow:0 1px 2px #000}
 @media(max-width:360px){.hpg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wb .ico.i-gift{background:linear-gradient(180deg,#ff8a70,#d9432c);border-radius:12px!important;display:grid;place-items:center}.wb .ico.i-gift::after{content:"🎁";font-size:28px}
+.rfc{margin:12px auto 10px;text-align:center;background:#ffffff10;border:2px dashed #ffd23a;border-radius:18px;padding:10px}.rfc small{display:block;color:#f4efe0;opacity:.8;font-size:14px}.rfc b{display:block;font:900 40px/1.2 ui-monospace,monospace;letter-spacing:6px;color:#ffe27a}
+.stp{position:relative;text-align:center}.stpb{position:absolute;top:-14px;right:-8px;background:#e2304a;color:#fff;font:900 20px system-ui;padding:8px 14px;border-radius:16px;transform:rotate(8deg);box-shadow:0 4px 0 #8a1020}.stpr{display:flex;gap:14px;align-items:center;margin:10px 0;text-align:left}.stpi{flex:none;width:110px;height:120px;display:grid;place-items:center}.stpi img{width:110px!important;height:120px!important}.stpl{flex:1;display:flex;flex-direction:column;gap:8px;color:#f4efe0;font-size:16px}.stpl small{display:block;opacity:.75;font-size:13px}.stc .c.stpsh{margin-bottom:10px}.stc .c.mmb,.c.mmb{text-align:center}
 .acin{display:block;width:100%;margin-top:10px;box-sizing:border-box;background:#141a2e;color:#f4efe0;border:2px solid #ffffff2a;border-radius:14px;padding:13px 14px;font:400 18px/1.2 system-ui,sans-serif;-webkit-user-select:text;user-select:text}.acin:focus{outline:none;border-color:#ffd36b}
 .acp{margin:4px 2px 6px;line-height:1.4;color:#f4efe0;font-size:15px}.acer{min-height:20px;margin:8px 2px 0;color:#ff9d8a;font-size:14px}
 
@@ -551,7 +554,7 @@ const CFG={
  adClient:"",            // код AdSense, напр. "ca-pub-1234567890" (порожньо = реклама вимкнена)
  donate:"",              // посилання на банку Monobank / PayPal / Ko-fi (порожньо = кнопка прихована)
  packs:[["coins_500",500,"0,99 €"],["coins_1500",1500,"1,99 €"],["coins_4000",4000,"4,99 €"]],
- premSku:"premium",premPrice:"2,99 €",
+ premSku:"premium",premPrice:"2,99 €",starterSku:"starter_pack",starterPrice:"1,99 €",starterCoins:2500,starterGear:"ninja",
  cusSku:"custom_sub",cusPrice:"10 €",cusSkuWeek:"custom_week",cusPriceWeek:"1,99 €",cusSkuYear:"custom_year",cusPriceYear:"29,99 €",cusPricePromo:"4,99 €",cusSkuPromo:"custom_sub_499",promoDisc:"54060d16ed0237e9e06c58f5229b86079fe8c187c12f8f2887eb8ed4f39a94e4",aiSub:300,promo:"cb7dac24d42c8a56370209b4034c5789eaee1cccf6077e8f43f99ccccd2b2dbc",
  revive:60,daily:25,adCoins:30,aiFree:10,aiPrem:150,aiAd:4,admobApp:"ca-app-pub-3903864798383060~2457581177",admobRew:"ca-app-pub-3903864798383060/4103678644",admobTest:false,admobRewIOS:"ca-app-pub-3903864798383060/3404433973"};
 const LSg=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},LSs=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}try{accQ()}catch(e){}};
@@ -581,7 +584,7 @@ let snd0=true;
 function adNext(){if(!ADS()||!window.adBreak)return;try{adBreak({type:"next",name:"chapter"})}catch(e){}}
 // Покупки: Google Play Billing через Digital Goods API (працює лише в застосунку з Google Play)
 async function dgs(){try{return "getDigitalGoodsService" in window?await window.getDigitalGoodsService("https://play.google.com/billing"):null}catch(e){return null}}
-function grant(sku){EV("iap");if(isCusSku(sku)){LSs("selo_cus","1");toast("✍️ "+T("Підписка активна: пиши свої дії без реклами|Subscription active: write your own actions, no ads"))}else if(sku===CFG.premSku){LSs("selo_prem","1");st.m+=1000;toast("⭐ "+T("Преміум активовано! +1000 монет|Premium activated! +1000 coins"))}else{const p=CFG.packs.find(x=>x[0]===sku);if(p){st.m+=p[1];toast("🪙 +"+p[1])}}bp(988,.08,"square",.05);burst(["🪙","✨"]);save();draw()}
+function grant(sku){EV("iap");if(isCusSku(sku)){LSs("selo_cus","1");toast("✍️ "+T("Підписка активна: пиши свої дії без реклами|Subscription active: write your own actions, no ads"))}else if(sku===CFG.starterSku){if(LSg("selo_stp","")!=="1")st.m+=CFG.starterCoins;stpGrant();document.getElementById("stpo")&&document.getElementById("stpo").remove();toast("🎁 "+T("Стартовий набір твій!|Starter pack is yours!"))}else if(sku===CFG.premSku){LSs("selo_prem","1");st.m+=1000;toast("⭐ "+T("Преміум активовано! +1000 монет|Premium activated! +1000 coins"))}else{const p=CFG.packs.find(x=>x[0]===sku);if(p){st.m+=p[1];toast("🪙 +"+p[1])}}bp(988,.08,"square",.05);burst(["🪙","✨"]);save();draw()}
 const NPU=()=>{try{return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.NativePurchases||null}catch(e){return null}};
 const SUBBASE="base";
 async function buyNative(sku){const np=NPU();const sub=isCusSku(sku);const inapp=!sub;
@@ -590,13 +593,13 @@ async function buyNative(sku){const np=NPU();const sub=isCusSku(sku);const inapp
   const o={productIdentifier:sku,productType:sub?"subs":"inapp",quantity:1};if(sub&&!IOS())o.planIdentifier=SUBBASE;
   const tr=await np.purchaseProduct(o);
   const tok=tr&&(tr.purchaseToken||tr.transactionId);
-  if(!IOS()&&!sub&&sku!==CFG.premSku&&np.consumePurchase&&tr&&tr.purchaseToken){try{await np.consumePurchase({purchaseToken:tr.purchaseToken})}catch(e){}}
+  if(!IOS()&&!sub&&sku!==CFG.premSku&&sku!==CFG.starterSku&&np.consumePurchase&&tr&&tr.purchaseToken){try{await np.consumePurchase({purchaseToken:tr.purchaseToken})}catch(e){}}
   if(sub)LSs("selo_cusSub","1");
   grant(sku);document.getElementById("shp")&&document.getElementById("shp").remove()
  }catch(e){const m=String(e&&(e.message||e.code||e)||"");if(/cancel|user/i.test(m))return;toast("⚠️ "+T("Покупка не вдалась. Спробуй ще раз|Purchase failed. Try again")+(m?" ("+m.slice(0,40)+")":""))}}
 async function restoreNative(){const np=NPU();if(!np)return;try{
   let prem=false,sub=false,ok=false;
-  try{const r=await np.getPurchases({productType:"inapp"});ok=true;(r.purchases||[]).forEach(x=>{if(x.productIdentifier===CFG.premSku&&(x.purchaseState==="PURCHASED"||x.purchaseState==null))prem=true})}catch(e){}
+  try{const r=await np.getPurchases({productType:"inapp"});ok=true;(r.purchases||[]).forEach(x=>{if(x.productIdentifier===CFG.premSku&&(x.purchaseState==="PURCHASED"||x.purchaseState==null))prem=true;if(x.productIdentifier===CFG.starterSku&&(x.purchaseState==="PURCHASED"||x.purchaseState==null))stpGrant()})}catch(e){}
   try{const r=await np.getPurchases({productType:"subs"});(r.purchases||[]).forEach(x=>{if(isCusSku(x.productIdentifier)&&(x.purchaseState==="PURCHASED"||x.purchaseState==null))sub=true});ok=true}catch(e){}
   if(!ok)return;
   if(prem)LSs("selo_prem","1");
@@ -610,7 +613,7 @@ async function buyWeb(sku){const s=await dgs();if(!s){document.getElementById("s
 async function buy(sku){if(NPU())return buyNative(sku);return buyWeb(sku)}
 setTimeout(()=>{if(NPU())restoreNative()},1500);
 function shop(){document.getElementById("shp")&&document.getElementById("shp").remove();const el=document.createElement("div");el.className="ov";el.id="shp";const pr=PREM();
- el.innerHTML=`<div class=stc style="text-align:left;max-height:92vh;overflow-y:auto"><h2 class=plk><i class=ci style="background-image:var(--a-shop);width:34px;height:30px;margin:-6px 8px -4px 0"></i>${T("Магазин монет|Coin shop")}</h2><p class=n style="text-align:center;margin-top:-6px">${T("У тебе|You have")}: <b>${st.m}</b> <i class=co></i></p>`
+ el.innerHTML=`<div class=stc style="text-align:left;max-height:92vh;overflow-y:auto"><h2 class=plk><i class=ci style="background-image:var(--a-shop);width:34px;height:30px;margin:-6px 8px -4px 0"></i>${T("Магазин монет|Coin shop")}</h2><p class=n style="text-align:center;margin-top:-6px">${T("У тебе|You have")}: <b>${st.m}</b> <i class=co></i></p>`+(stpOn()?`<button class="c end stpsh" style="text-align:left" onclick="document.getElementById('shp').remove();stpUI()">🎁 <b>${T("Стартовий набір −80%|Starter pack −80%")}</b><small style="display:block">${T("костюм + 2500 монет · ще|costume + 2500 coins · ends in")} ${stpT()}</small></button>`:"")
  +CFG.packs.map((p,i)=>`<button class="c${i===1?" end":""}" style="display:flex;justify-content:space-between;align-items:center" onclick="buy('${p[0]}')"><span><i class=pki style="background-image:var(${["--a-coin","--ic-money_bag","--ic-treasure_chest"][i]})"></i>${p[1]} ${T("монет|coins")}${i===1?` <small style="display:inline">· ${T("вигідно|best value")}</small>`:""}</span><b style="white-space:nowrap;margin-left:8px">${p[2]}</b></button>`).join("")
  +(pr?`<div class=card style="border-left:4px solid #ffd36b">⭐ ${T("Преміум активний: без реклами, 150 ШІ-сцен на день|Premium is active: no ads, 150 AI scenes a day")}</div>`
    :`<button class=c style="border:2px solid #ffd36b" onclick="buy('${CFG.premSku}')"><b>⭐ ${T("Преміум|Premium")} · ${CFG.premPrice}</b><small>${T("Назавжди: без реклами, 150 ШІ-сцен на день, +1000 монет|Forever: no ads, 150 AI scenes a day, +1000 coins")}</small></button>`)
@@ -720,7 +723,7 @@ function pick(i){const c=S[st.n].c[i],g=document.querySelector(".stg");if(busy)r
   if(!g||c.d){pick2(i);return}
   busy=1;g.classList.add("go");{const ac=ACT.find(a=>a[0].test(c.x));if(ac){g.classList.add("a-"+ac[2]);const ae=g.querySelector(".act");if(ae)ae.textContent=ac[1]}}document.querySelectorAll(".pt").forEach(e=>{e.dataset.m=c.r<0?3:c.r>0?1:4});const rx=g.querySelector(".rx");if(rx)rx.textContent=c.r>0?"❤️":c.r<0?"💢":c.m>0?"💰":c.m<0?"💸":c.v>0?"👥":"💭";
   setTimeout(()=>{busy=0;pick2(i)},850)}
-function pick2(i){try{window.__undo=JSON.stringify(st)}catch(e){}XPadd(10);st.nc=(st.nc||0)+1;if(st.nc===5)EV("s5");if(st.nc===20)EV("s20");
+function pick2(i){try{window.__undo=JSON.stringify(st)}catch(e){}XPadd(10);st.nc=(st.nc||0)+1;if(st.nc===5){EV("s5");if(stpOn()&&LSg("selo_stpo","")!=="1"){LSs("selo_stpo","1");setTimeout(stpUI,1400)}}if(st.nc===20)EV("s20");
   const c=S[st.n].c[i];st.ci=i;bp(420,.08);if(!c.cont){(st.lg=st.lg||[]).push(c.x);if(st.lg.length>8)st.lg.shift()}
   const mgp=MGW!==null,gb=st.gb;let win=MGW!==null?MGW:(!c.p||Math.random()*100<c.p);MGW=null;st.gb=null;st.gsh=null;
   if(gb)win=true;
@@ -1056,6 +1059,8 @@ function menu(){
   +(g&&st.ai===2&&st.n==="L"&&S.L&&S.L.c.length?wb("endNow()","i-clap",T("Завершити історію (епілог)|Finish the story (epilogue)")):"")
   +wb(g?"cf(newClassic)":"newClassic()","i-book",T("Класична історія|Classic story")+(g&&CF===1?" ⚠️":""),g&&CF===1?T("тисни ще раз, прогрес зникне|tap again, progress will be lost"):T("Без ШІ, готові сцени|No AI, ready-made scenes"))
   +wb("CR=1;draw();scrollTo(0,0)","i-hero",T("Мій герой|My hero"),ME&&ME.n?esc(ME.n):"")
+  +(stpOn()?wb("stpUI()","i-gift",T("Стартовий набір −80%|Starter pack −80%"),"⏳ "+stpT(),"pul"):"")
+  +wb("refUI()","i-gift",T("Запроси друга|Invite a friend"),T("+500 монет тобі й другу|+500 coins for you and a friend"))
   +wb("wardrobe()","i-gear",T("Гардероб героя|Hero wardrobe")+" 🆕",T("Костюми й зброя зі здібностями|Costumes and weapons with powers"))
   +wb("accUI()","i-cloud",ACC()?esc(ACC().nick):T("Зберегти прогрес|Save progress"),ACC()?T("Акаунт · прогрес у хмарі|Account · progress in the cloud"):T("Створи акаунт, і прогрес не зникне|Create an account so progress is never lost"),ACC()?"":"pul")
   +wb("shop()","i-shop",T("Магазин монет|Coin shop")+(PREM()?" ⭐":""))
@@ -1259,7 +1264,7 @@ async function accPush(force){const a=ACC();if(!a)return;if(accBusy){accQ(3000);
   else if(j._s===409){const b=ACC();if(b){b.v=j.v;b.st=j.st;ACCs(b)}if(j.save&&j.save.k){accApply(j.save);accLast=JSON.stringify(j.save.k);toast("☁️ "+T("Завантажено новіший прогрес з іншого пристрою|Loaded newer progress from another device"));setTimeout(()=>location.reload(),1200)}else accQ(500)}
   else if(j._s===401){ACCs(null);toast(T("Вхід в акаунт застарів, увійди знову|Session expired, please log in again"))}
  }catch(e){}finally{accBusy=false}}
-async function accPull(){const a=ACC();if(!a)return;try{const j=await accReq("load",{},a.token);if(j._s===401){ACCs(null);return}if(!j.ok)return;
+async function accPull(){const a=ACC();if(!a)return;try{const j=await accReq("load",{},a.token);if(j._s===401){ACCs(null);return}if(!j.ok)return;if(j.rp>0)setTimeout(refClaim,2500);
  if(a.v==null){a.v=j.v;ACCs(a)}if(j.save&&j.save.k&&+j.v>+a.v&&JSON.stringify(j.save.k)!==JSON.stringify(accK())){a.v=j.v;a.st=j.st;ACCs(a);accApply(j.save);accLast=JSON.stringify(j.save.k);toast("☁️ "+T("Завантажено новіший прогрес з іншого пристрою|Loaded newer progress from another device"));setTimeout(()=>location.reload(),900);return}
  if(+j.v!==+a.v){a.v=j.v;ACCs(a)}accQ(1500)}catch(e){}}
 const accStT=()=>{const a=ACC();if(!a||!a.st)return T("Ще не збережено|Not saved yet");const d=new Date(a.st);return"✓ "+T("Збережено|Saved")+" "+d.toLocaleDateString(lang?"en-GB":"uk-UA",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString(lang?"en-GB":"uk-UA",{hour:"2-digit",minute:"2-digit"})};
@@ -1292,7 +1297,7 @@ async function accDo(m){const n=(document.getElementById("acn").value||"").trim(
  if(!/^[\p{L}\p{N}_.-]{3,20}$/u.test(n)){er.textContent=accErr({e:"nick"});return}if(p.length<6){er.textContent=accErr({e:m==="reg"?"pass":"wrong"});return}
  b.disabled=true;b.style.opacity=.6;er.textContent="";
  try{if(m==="reg"){const sv=accSnap(),j=await accReq("register",{nick:n,pass:p,save:sv});if(!j.ok){er.textContent=accErr(j);return}
-   EV("reg");ACCs({nick:j.nick,token:j.token,v:j.v,st:j.st});accLast=JSON.stringify(sv.k);document.getElementById("accov").remove();toast("☁️ "+T("Акаунт створено, прогрес збережено|Account created, progress saved"));bp(660,.1,"sine",.12);draw()}
+   EV("reg");ACCs({nick:j.nick,token:j.token,v:j.v,st:j.st});accLast=JSON.stringify(sv.k);document.getElementById("accov").remove();toast("☁️ "+T("Акаунт створено, прогрес збережено|Account created, progress saved"));bp(660,.1,"sine",.12);draw();if(LSg("selo_rcode",""))setTimeout(refUI,900)}
   else{const j=await accReq("login",{nick:n,pass:p});if(!j.ok){er.textContent=accErr(j);return}
    ACCs({nick:j.nick,token:j.token,v:j.v,st:j.st});
    if(j.save&&j.save.k&&Object.keys(j.save.k).length){if(accHasLocal()&&JSON.stringify(j.save.k)!==JSON.stringify(accK())){accPend=j.save;accUI("pick");return}accApply(j.save);accLast=JSON.stringify(j.save.k);toast("☁️ "+T("Прогрес завантажено|Progress loaded"));setTimeout(()=>location.reload(),700)}
@@ -1510,6 +1515,73 @@ function heroPick(){document.body.classList.remove("m2");if(CRP===null)CRP=ME&&M
  <button class="c end gdone" onclick="hpDone()">${T("Готово ✓|Done ✓")}</button></div></div>`}
 function hpDone(){const n=(CRN||"").trim().slice(0,16);ME=Object.assign({},ME||{f:FX.me.slice()},{n:n,p:CRP||null});if(!ME.f)ME.f=FX.me.slice();FX.me=ME.f;try{localStorage.setItem("selo_me",JSON.stringify(ME))}catch(e){}CR=false;CRP=null;CRE=0;bp(660,.08);draw();scrollTo(0,0)}
 
+// ===== Запроси друга =====
+try{const r=new URLSearchParams(location.search).get("r");if(r)localStorage.setItem("selo_rcode",r.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8))}catch(e){}
+const REFW=500;
+async function refClaim(){const a=ACC();if(!a)return;try{const j=await accReq("claim",{},a.token);if(j.ok&&j.n>0){st.m+=j.n*REFW;save();burst(["🎁","🪙","🤝"]);toast("🤝 "+T("Друзі прийшли в гру за твоїм кодом|Friends joined with your code")+": +"+(j.n*REFW)+" 🪙");draw()}}catch(e){}}
+async function refUI(){document.getElementById("rfo")&&document.getElementById("rfo").remove();const a=ACC();const el=document.createElement("div");el.className="ov";el.id="rfo";
+ const close=`<button class=acl onclick="this.closest('.ov').remove()">${T("Закрити|Close")}</button>`;
+ if(!a){el.innerHTML=`<div class=stc><h2 class=plk>${T("Запроси друга|Invite a friend")}</h2><p class=acp style="text-align:center">🤝 ${T("Друг отримає 500 монет одразу, а ти — 500 монет, коли він дійде до 3 рівня.|Your friend gets 500 coins right away, and you get 500 when they reach level 3.")}</p><p class=acp style="text-align:center">${T("Для цього потрібен акаунт.|You need an account for this.")}</p><button class="c end acg" onclick="this.closest('.ov').remove();accUI('reg')">☁️ ${T("Створити акаунт|Create account")}</button>${close}</div>`;document.body.appendChild(el);return}
+ el.innerHTML=`<div class=stc><h2 class=plk>${T("Запроси друга|Invite a friend")}</h2><p class=acp style="text-align:center;opacity:.8">${T("Завантаження…|Loading…")}</p>${close}</div>`;document.body.appendChild(el);
+ let j={};try{j=await accReq("ref",{},a.token)}catch(e){}
+ if(!document.getElementById("rfo"))return;
+ if(!j.ok){el.querySelector(".stc").innerHTML=`<h2 class=plk>${T("Запроси друга|Invite a friend")}</h2><p class=acp style="text-align:center">${accErr(null)}</p>${close}`;return}
+ if(j.rp>0)refClaim();
+ const pre=LSg("selo_rcode","");
+ el.querySelector(".stc").innerHTML=`<h2 class=plk>${T("Запроси друга|Invite a friend")}</h2>
+  <p class=acp style="text-align:center">🤝 ${T("Друг отримає <b>500 🪙</b> одразу, а ти — <b>500 🪙</b>, коли він дійде до 3 рівня.|Your friend gets <b>500 🪙</b> right away, and you get <b>500 🪙</b> when they reach level 3.")}</p>
+  <div class=rfc><small>${T("Твій код|Your code")}</small><b>${esc(j.code||"—")}</b></div>
+  <button class="c end acg" onclick="refShare('${esc(j.code||"")}')">📤 ${T("Поділитися запрошенням|Share invite")}</button>
+  <p class=acp style="text-align:center;margin-top:10px">${T("Запрошено друзів|Friends invited")}: <b>${j.n||0}</b></p>
+  ${j.canRedeem?`<div class=crl style="margin-top:14px">${T("Маєш код друга?|Got a friend's code?")}</div><input id=rfi class=acin maxlength=8 placeholder="ABC123" autocapitalize=characters value="${esc(pre)}"><p id=rfe class=acer></p><button class="c acg" id=rfg onclick="refGo()">🎁 ${T("Отримати 500 монет|Get 500 coins")}</button>`:j.rb?`<p class=acp style="text-align:center;opacity:.75">✓ ${T("Код друга вже використано|Friend code already used")}</p>`:""}
+  ${close}`}
+function refShare(code){const url="https://selo.mr-ivan3356.workers.dev/?s=ref&r="+code;const tx=T("Грай зі мною в «Село за 1 гривню» — пиши будь-яку дію, а ШІ вигадує наслідки 😂 Мій код: |Play “Village for 1 Hryvnia” with me — type any action and the AI makes up what happens 😂 My code: ")+code;
+ EV("share");try{if(navigator.share){navigator.share({text:tx,url}).catch(()=>{});return}}catch(e){}
+ try{navigator.clipboard.writeText(tx+" "+url);toast("📋 "+T("Скопійовано — встав другу в повідомлення|Copied — paste it to your friend"))}catch(e){toast(url)}}
+async function refGo(){const a=ACC(),i=document.getElementById("rfi"),er=document.getElementById("rfe"),b=document.getElementById("rfg");if(!a||!i)return;const code=i.value.trim().toUpperCase();if(code.length<4){er.textContent=T("Введи код друга|Enter your friend's code");return}
+ b.disabled=true;try{const j=await accReq("redeem",{code},a.token);if(j.ok){st.m+=j.reward||REFW;save();try{localStorage.removeItem("selo_rcode")}catch(e){}burst(["🎁","🪙","🤝"]);bp(660,.08);toast("🎁 +"+(j.reward||REFW)+" 🪙 "+T("від друга!|from your friend!"));document.getElementById("rfo").remove();draw();return}
+  er.textContent={bad:T("Такого коду немає|No such code"),self:T("Свій код вводити не можна 😉|You can't use your own code 😉"),used:T("Ти вже використав код друга|You already used a friend's code"),old:T("Код друга можна ввести лише в перші 14 днів|Friend codes only work in your first 14 days"),rate:accErr({e:"rate"})}[j.e]||accErr(null)}catch(e){er.textContent=accErr(null)}finally{b.disabled=false}}
+
+// ===== Стартовий набір =====
+try{if(!localStorage.getItem("selo_first"))localStorage.setItem("selo_first",String(Date.now()))}catch(e){}
+const STP_H=72;
+const stpLeft=()=>{const f=+LSg("selo_first","0")||Date.now();return Math.max(0,f+STP_H*36e5-Date.now())};
+const stpOn=()=>!!NPU()&&LSg("selo_stp","")!=="1"&&stpLeft()>0;
+const stpT=()=>{const m=Math.ceil(stpLeft()/6e4),h=Math.floor(m/60);return h>0?h+" "+T("год|h")+" "+(m%60)+" "+T("хв|min"):m+" "+T("хв|min")};
+function stpUI(){document.getElementById("stpo")&&document.getElementById("stpo").remove();const el=document.createElement("div");el.className="ov";el.id="stpo";const g=GG(CFG.starterGear);
+ el.innerHTML=`<div class="stc stp"><div class=stpb>−80%</div><h2 class=plk>${T("Стартовий набір|Starter pack")}</h2><p class=acp style="text-align:center;margin-top:-4px">⏳ ${T("Тільки для новачків, ще|New players only, ends in")} <b>${stpT()}</b></p>
+ <div class=stpr><div class=stpi>${gIcon(g.id,96)}</div><div class=stpl><div>🦸 <b>${T(g.n)}</b><small>${T(g.ad)}</small></div><div>🪙 <b>${CFG.starterCoins.toLocaleString("uk-UA")} ${T("монет|coins")}</b></div><div>⭐ <b>${T("Назавжди|Forever")}</b><small>${T("одноразова покупка|one-time purchase")}</small></div></div></div>
+ <p class=acp style="text-align:center;opacity:.75;font-size:13px">${T("Окремо це коштувало б|Separately this would cost")} ${(g.p+CFG.starterCoins).toLocaleString("uk-UA")} 🪙</p>
+ <button class="c end acg" style="font-size:22px" onclick="buy(CFG.starterSku)">🎁 ${T("Забрати за|Get it for")} ${CFG.starterPrice}</button><button class=acl onclick="this.closest('.ov').remove()">${T("Пізніше|Later")}</button></div>`;
+ document.body.appendChild(el)}
+function stpGrant(){LSs("selo_stp","1");const o=GS(),id=CFG.starterGear;if(!o.own.includes(id))o.own.push(id);o.eq.s=id;GSs(o)}
+
+// ===== Поділитися моментом =====
+function wrapT(x,t,w){const ws=String(t).split(/\s+/),L=[];let l="";for(const s of ws){const tt=l?l+" "+s:s;if(x.measureText(tt).width>w&&l){L.push(l);l=s}else l=tt}if(l)L.push(l);return L}
+async function momentCard(){const act=(st.lg&&st.lg.length?st.lg[st.lg.length-1].split("|")[0]:"")||"",res=(S.L&&S.L.t?T(S.L.t):"").replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">");if(!res)return;
+ const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d"),F="system-ui,-apple-system,Segoe UI,Roboto,sans-serif";
+ const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,"#2b3766");g.addColorStop(1,"#141a2e");x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ const bkey=(typeof BGI!=="undefined")&&(BGI[S.L.bg]?S.L.bg:BGI[window.LBK2]?window.LBK2:"village");if(bkey&&BGI[bkey]){const bi=new Image();bi.src=BGI[bkey];try{await bi.decode()}catch(e){}const bh=760,bw=bi.width*bh/bi.height;x.drawImage(bi,(1080-bw)/2,0,bw,bh);const fg=x.createLinearGradient(0,560,0,760);fg.addColorStop(0,"rgba(20,26,46,0)");fg.addColorStop(1,"#1d2540");x.fillStyle=fg;x.fillRect(0,560,1080,200)}
+ let hsrc=null;const gs=gEq("s");if(gs&&GIMG[gs])hsrc=GIMG[gs];else if(ME&&ME.p&&HIMG[ME.p])hsrc=HIMG[ME.p];else{try{hsrc="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 6 84 84" width="400" height="400">${heroL((ME&&ME.f)||FX.me,1)}</svg>`)}catch(e){}}
+ if(hsrc){const hi=new Image();hi.src=hsrc;try{await hi.decode()}catch(e){}const hh=420,hw=hi.width*hh/hi.height;x.save();x.shadowColor="rgba(0,0,0,.5)";x.shadowBlur=30;x.drawImage(hi,(1080-hw)/2,330,hw,hh);x.restore()}
+ x.textAlign="center";x.fillStyle="#ffe27a";x.font="800 50px "+F;x.fillText(T("Село за 1 гривню|Village for 1 Hryvnia"),540,90);
+ let y=800;x.fillStyle="rgba(20,16,40,.9)";const actL=(x.font="900 64px "+F,wrapT(x,"«"+act+"»",900)).slice(0,3);const bh1=100+actL.length*74;x.beginPath();x.roundRect?x.roundRect(60,y,960,bh1,40):x.rect(60,y,960,bh1);x.fill();x.strokeStyle="#ffd23a";x.lineWidth=6;x.stroke();
+ x.fillStyle="#ffe9c2";x.font="700 40px "+F;x.fillText(T("Я написав у грі:|I typed into the game:"),540,y+60);x.fillStyle="#ffd23a";x.font="900 64px "+F;actL.forEach((l,i)=>x.fillText(l,540,y+130+i*74));
+ y+=bh1+40;let fs=66,rl;do{x.font="700 "+fs+"px "+F;rl=wrapT(x,res,880);fs-=2}while(rl.length*fs*1.3>740&&fs>34);fs+=2;const bh2=110+rl.length*fs*1.3;
+ x.fillStyle="#fff7e6";x.beginPath();x.roundRect?x.roundRect(60,y,960,bh2,40):x.rect(60,y,960,bh2);x.fill();x.strokeStyle="#3a2210";x.lineWidth=6;x.stroke();
+ x.fillStyle="#59b83a";x.beginPath();x.roundRect?x.roundRect(100,y+28,300,58,22):x.rect(100,y+28,300,58);x.fill();x.fillStyle="#fff";x.font="900 36px "+F;x.textAlign="center";x.fillText(T("ШІ відповів 🤖|The AI replied 🤖"),250,y+70);
+ x.fillStyle="#2a1608";x.textAlign="left";x.font="700 "+fs+"px "+F;rl.forEach((l,i)=>x.fillText(l,100,y+140+i*fs*1.3));
+ const cy=Math.min(1760,y+bh2+60);x.textAlign="center";x.fillStyle="#ffffff";x.font="800 48px "+F;x.fillText(T("Що напишеш ти? 👇|What would you type? 👇"),540,cy+10);x.fillStyle="#3a2210";x.beginPath();x.roundRect?x.roundRect(110,cy+50,860,96,48):x.rect(110,cy+50,860,96);x.fill();x.fillStyle="#ffd23a";x.font="900 44px "+F;x.fillText("selo.mr-ivan3356.workers.dev",540,cy+113,800);
+ EV("share");shareShow(c,T("Що вийшло в «Село за 1 гривню» 😂|What happened in “Village for 1 Hryvnia” 😂"))}
+function shareShow(c,tx){const url=c.toDataURL("image/png");SHB=null;try{c.toBlob(b=>{SHB=b},"image/png")}catch(e){}
+ document.getElementById("shr")&&document.getElementById("shr").remove();const el=document.createElement("div");el.className="ov";el.id="shr";
+ el.innerHTML=`<div class=dc><img src="${url}" alt="" style="max-height:58vh;width:auto;max-width:100%;display:block;margin:0 auto 10px;border-radius:14px"><p class=n style="font-size:15px">${T("Затисни картинку, щоб зберегти, і виклади в TikTok чи Stories.|Long-press to save it, then post it to TikTok or Stories.")}</p>`
+ +(navigator.share?`<button class="c end" style="text-align:center" id="shs">📤 ${T("Поділитися|Share")}</button>`:"")
+ +(window.__shim?`<a class="c" style="display:block;text-align:center;text-decoration:none;color:inherit" download="selo-moment.png" href="${url}">⬇️ ${T("Завантажити|Download")}</a>`:"")
+ +`<button class="c" style="text-align:center" onclick="document.getElementById('shr').remove()">${T("Закрити|Close")}</button></div>`;
+ document.body.appendChild(el);const sb=el.querySelector("#shs");
+ if(sb)sb.onclick=()=>{try{const f=SHB&&new File([SHB],"selo-moment.png",{type:"image/png"});if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:tx}).catch(()=>{});else navigator.share({text:tx,url:"https://selo.mr-ivan3356.workers.dev/?s=sh"}).catch(()=>{})}catch(e){}}}
+
 function lvb(cmp){const v=LVL(),hf0=(ME&&ME.f)||(typeof FX!=="undefined"&&FX.me)||[0,1,1,0,SH[0],0],av=`<svg viewBox="${mePic(1)?"14 4 72 72":"8 6 84 84"}" width="46" height="46">${heroMe(1)}</svg>`;if(cmp)return`<span class="lvc ${frm(v.l)}" role=button title="${T("Рівень|Level")} ${v.l}" onclick="lvlPanel()">${av}<b>${v.l}</b></span>`;return`<span class=lvb role=button onclick="lvlPanel()"><span class="lva ${frm(v.l)}">${av}</span><b class=lvn>${v.l}</b><span class=lvt><b><span class=lvL>${T("Рівень|Level")}</span><span class=lvS>${T("Рів.|Lv.")}</span> ${v.l}</b><i><u style="width:${Math.round(v.cur/v.need*100)}%"></u></i></span></span>`}
 function draw(){
   document.body.classList.toggle("vb",!!(CR||MENU||TH2||(st&&st.n==="home")));
@@ -1538,6 +1610,7 @@ function draw(){
   if(st.ai===2&&st.n==="L"&&S.L&&S.L.c.length&&!S.L.cont&&ADS()&&aiLeft()<=2&&aiLeft()>0)h+=`<button class="c end" style="text-align:center" onclick="showAd('scenes',aiBonusQ)">🎬 ${T("+"+CFG.aiAd+" сцени за рекламу|+"+CFG.aiAd+" scenes for an ad")}</button>`;
   if(st.my&&st.sec&&st.y>=8&&st.ai===2&&st.n==="L"&&S.L&&S.L.c.length&&!S.L.cont)h+=`<button class=c style="text-align:center" onclick="accuseBox()"><i class=ci style="background-image:var(--ic-lens);width:26px;height:26px;margin:-4px 8px -4px 0"></i>${T("Звинуватити винного|Accuse the culprit")}</button>`;
   if(st.ai===2&&st.n==="L"&&S.L&&S.L.c.length&&!S.L.cont)h+=`<button class="c pul own" onclick="cust()"><i class=ci style="background-image:var(--ic-pen);width:26px;height:26px;margin:-4px 8px -4px 0"></i>${T("Свій варіант|Your own move")}<small>${CUS()?T("Безліміт з підпискою|Unlimited with subscription"):!st.ft?T("🎁 Перша дія безкоштовно|🎁 Your first move is free"):WEBFREE()?T("Сьогодні лишилось|Left today")+": "+wcLeft():T("🎬 1 реклама = 1 дія|🎬 1 ad = 1 move")}</small></button>`;
+  if(st.ai===2&&st.n==="L"&&S.L&&S.L.cont&&st.lg&&st.lg.length)h+=`<button class="c end mmb" onclick="momentCard()">📸 ${T("Поділитися моментом|Share this moment")}</button>`;
   if(st.ai===2&&st.n==="L"&&S.L&&S.L.c.length)h+=`<button class="rpb" onclick="rep()" aria-label="${T("Поскаржитися|Report")}"><i class=ci style="background-image:var(--ic-rflag);width:22px;height:22px;margin:-4px 6px -4px 0"></i>${T("Поскаржитися на сцену|Report this scene")}</button>`;
   if(KIT()&&n.c.some(c=>!ok(c)&&c.q&&c.q.slice(0,2)==="i:"))h+=`<button class=sm style="margin:4px 6px 10px 0" onclick="kshop()">${st.kit.shop[0]} ${st.kit.shop[1+lang]}</button>`;
   if(n.c.some(c=>!ok(c)&&c.q&&c.q[0]==="$"))h+=`<button class=sm style="margin:4px 0 10px" onclick="shop()">🪙 ${T("Не вистачає монет? Магазин|Short on coins? Shop")}</button>`;
