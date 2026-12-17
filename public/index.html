@@ -254,6 +254,11 @@ details.bd>summary::after{content:"›";margin-left:auto;font-size:24px;opacity:
 .wb .ico.i-coop{background:linear-gradient(180deg,#6ab0ff,#2b5fd0);border-radius:12px!important;display:grid;place-items:center}.wb .ico.i-coop::after{content:"👥";font-size:28px}
 .cobar{display:flex;align-items:center;gap:6px;margin:0 0 8px;padding:8px;border-radius:16px;background:#1b2340;border:2px solid #ffffff22;color:#f4efe0}.cobar.my{border-color:#7fd04a;box-shadow:0 0 14px #7fd04a55}.cop{flex:none;width:72px;text-align:center;position:relative}.cop img{width:46px;height:54px;object-fit:contain}.cop span{font-size:30px}.cop b{display:block;font:700 12px/1.1 system-ui;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cop em{position:absolute;top:-4px;right:6px;font:900 13px system-ui;font-style:normal;background:#ffd23a;color:#3a2210;border-radius:10px;padding:1px 6px}.coc{flex:1;text-align:center;font:800 16px/1.25 system-ui}.coc small{display:block;font:500 12px system-ui;opacity:.75;margin-top:2px}.coc a{color:#ffd36b;text-decoration:underline;cursor:pointer}
 #app.cowait .ch1,#app.cowait .own,#app.cowait .gab,#app.cowait .mmb{pointer-events:none;opacity:.45;filter:grayscale(.6)}.cowt{animation:cwp 1.6s ease-in-out infinite}@keyframes cwp{50%{opacity:.5}}
+.stc .c.cog2{background:linear-gradient(180deg,#ff8a70,#d9432c)!important;border-color:#8a2412!important;box-shadow:inset 0 -4px 0 #a8301c,0 4px 0 #6a1a0c!important;color:#fff!important;text-shadow:0 2px 0 #7a1c0c!important}
+.dsc{position:relative;background:#fff7e6;border:4px solid #3a2210;border-radius:20px;padding:0 0 12px;margin:6px 0 12px;overflow:hidden;color:#2a1608}.dsc .dbg{display:block;width:100%;height:150px;object-fit:cover}.dsc .dwho{margin:10px 14px 2px;font:800 15px system-ui;color:#7a3a00}.dsc p{margin:4px 14px 0;font:700 18px/1.4 system-ui}
+.dres{background:#20284a;border:2px solid #ffd23a88;border-radius:18px;padding:12px 14px;margin:0 0 12px;color:#f4efe0}.dres small{opacity:.7}.dres p{margin:6px 0;line-height:1.4;font-size:15.5px}.dacts{background:#00000030;border-radius:12px;padding:8px 10px}.dacts b{color:#cfd6ea}.dacts b.dw{color:#ffd23a}.dwin{font:800 16px system-ui;color:#ffe27a}.dwin i{display:block;font:500 13.5px system-ui;color:#f4efe0;opacity:.85;margin-top:2px}
+.dwt{text-align:center;background:#59b83a22;border:2px solid #59b83a66;border-radius:16px;padding:14px;color:#f4efe0;font:800 17px/1.5 system-ui;margin:6px 0}
+.dfin{text-align:center;background:radial-gradient(circle at 50% 20%,#ffe27a55,#20284a 70%);border:3px solid #ffd23a;border-radius:22px;padding:16px;margin:0 0 12px;color:#fff}.dtr{font-size:64px}.dfin h2{margin:4px 0;font:900 26px system-ui;color:#ffe27a}.dfin p{margin:4px 0;font:700 18px system-ui}.dfin .dep{font:500 15px/1.4 system-ui;opacity:.9}
 .acin{display:block;width:100%;margin-top:10px;box-sizing:border-box;background:#141a2e;color:#f4efe0;border:2px solid #ffffff2a;border-radius:14px;padding:13px 14px;font:400 18px/1.2 system-ui,sans-serif;-webkit-user-select:text;user-select:text}.acin:focus{outline:none;border-color:#ffd36b}
 .acp{margin:4px 2px 6px;line-height:1.4;color:#f4efe0;font-size:15px}.acer{min-height:20px;margin:8px 2px 0;color:#ff9d8a;font-size:14px}
 
@@ -1606,15 +1611,15 @@ function coErr(j){return{noroom:T("Кімнату не знайдено. Пер�
 function coopUI(){document.getElementById("coo")&&document.getElementById("coo").remove();const el=document.createElement("div");el.className="ov";el.id="coo";const pre=LSg("selo_room","");
  el.innerHTML=`<div class=stc><h2 class=plk>${T("Грати з другом|Play with a friend")}</h2><p class=acp style="text-align:center">👥 ${T("Одна ШІ-історія на двох, кожен зі свого телефона. Ходите по черзі, ШІ звертається до вас по імені, а наприкінці оголошує переможця.|One AI story for two, each on their own phone. You take turns, the AI calls you by name and announces the winner at the end.")}</p>
  <div class=crl>${T("Тема історії (необов'язково)|Story theme (optional)")}</div><input id=cth class=acin maxlength=200 placeholder="${T("Наприклад: козу викрали інопланетяни|e.g. aliens kidnapped the goat")}">
- <button class="c end acg" id=cog onclick="coNew()">🏠 ${T("Створити кімнату|Create a room")}</button>
+ <button class="c end acg" id=cog onclick="coNew(0)">📖 ${T("Історія по черзі|Take-turns story")}</button><button class="c end acg cog2" onclick="coNew(1)">⚔️ ${T("Дуель: хто смішніше (5 раундів)|Duel: who's funnier (5 rounds)")}</button>
  <div class=crl style="margin-top:16px">${T("Або введи код друга|Or enter your friend's code")}</div><input id=coc class=acin maxlength=6 placeholder="ABCDE" autocapitalize=characters value="${esc(pre)}"><p id=coe class=acer></p>
  <button class="c acg" onclick="coJoin()">🚪 ${T("Приєднатися|Join")}</button>
  <p class=acp style="text-align:center;opacity:.7;font-size:13px;margin-top:10px">${T("Сцени генерує телефон того, чий хід, тож ліміти ШІ витрачаються по черзі.|Scenes are generated on the phone of whoever's turn it is, so AI limits are shared.")}</p>
  <button class=acl onclick="this.closest('.ov').remove()">${T("Закрити|Close")}</button></div>`;document.body.appendChild(el)}
 function coBackup(){try{if(!st.on)localStorage.setItem("selo_cobak",JSON.stringify({st,lang}))}catch(e){}}
-async function coNew(){const b=document.getElementById("cog");b.disabled=true;const th=(document.getElementById("cth").value||"").trim().slice(0,200);
+async function coNew(duel){const b=document.getElementById("cog");b.disabled=true;const th=(document.getElementById("cth").value||"").trim().slice(0,200);
  try{const j=await coReq("room_new",{me:coMe()});if(!j.ok){document.getElementById("coe").textContent=coErr(j);return}
-  document.getElementById("coo").remove();ONWAIT={code:j.code,r:0,th};coWait()}catch(e){document.getElementById("coe").textContent=accErr(null)}finally{b.disabled=false}}
+  document.getElementById("coo").remove();ONWAIT={code:j.code,r:0,th,duel:duel?1:0};coWait()}catch(e){document.getElementById("coe").textContent=accErr(null)}finally{b.disabled=false}}
 async function coJoin(){const code=(document.getElementById("coc").value||"").toUpperCase().replace(/[^A-Z0-9]/g,"");const er=document.getElementById("coe");if(code.length<4){er.textContent=T("Введи код кімнати|Enter the room code");return}
  try{const j=await coReq("room_join",{code,me:coMe()});if(!j.ok){er.textContent=coErr(j);return}try{localStorage.removeItem("selo_room")}catch(e){}
   document.getElementById("coo").remove();ONWAIT={code,r:j.role,hi:j.hi};coWait()}catch(e){er.textContent=accErr(null)}}
@@ -1629,14 +1634,64 @@ function coStart(gi){const w=ONWAIT;ONWAIT=null;document.getElementById("cow")&&
 function coApply(s,v){if(!s||!s.on)return;const r=ONWAIT?ONWAIT.r:st.on?st.on.r:1;if(ONWAIT){ONWAIT=null;document.getElementById("cow")&&document.getElementById("cow").remove();coBackup()}
  const mine=r;st=s;st.on=Object.assign({},s.on,{r:mine});if(st.L)S.L=st.L;ONV=v;ONDIRTY=false;MENU=false;TH2=false;CR=0;save();draw();if(coMine()){bp(660,.08);toast("👉 "+T("Твій хід!|Your turn!"))}}
 async function coTick(){if(ONBUSY)return;ONBUSY=true;try{
-  if(ONWAIT){const j=await coReq("room_get",{code:ONWAIT.code,v:0});if(j.ok){if(ONWAIT&&ONWAIT.r===0&&j.gi)coStart(j.gi);else if(ONWAIT&&ONWAIT.r===1&&j.s)coApply(j.s,j.v)}else if(j._s===404||j._s===403){toast(coErr(j));coCancel()}return}
+  if(ONWAIT){const j=await coReq("room_get",{code:ONWAIT.code,v:0});if(j.ok){if(ONWAIT&&ONWAIT.r===0&&j.gi){if(ONWAIT.duel){const w=ONWAIT;ONWAIT=null;document.getElementById("cow")&&document.getElementById("cow").remove();duelStart(w,j.gi)}else coStart(j.gi)}else if(ONWAIT&&ONWAIT.r===1&&j.s)coApply(j.s,j.v)}else if(j._s===404||j._s===403){toast(coErr(j));coCancel()}return}
   if(!st.on)return;
+  if(st.on.duel){await duelTick();return}
   const stable=!AIB&&!BF&&!busy&&!["load","judge","epi"].includes(st.n);
   if(ONDIRTY){if(!stable)return;const s=JSON.parse(JSON.stringify(st));const j=await coReq("room_put",{code:st.on.code,base:ONV,s});if(j.ok){ONV=j.v;ONDIRTY=false;draw()}else if(j._s===409){const g=await coReq("room_get",{code:st.on.code,v:0});if(g.ok&&g.s)coApply(g.s,g.v)}return}
   if(!coMine()||document.hidden===false){const j=await coReq("room_get",{code:st.on.code,v:ONV});if(j.ok&&j.s&&j.v>ONV)coApply(j.s,j.v);else if(j._s===404||j._s===403){toast(coErr(j))}}
  }catch(e){}finally{ONBUSY=false}}
 setInterval(coTick,2000);
 function coLeave(){const c=st.on&&st.on.code;if(c)coReq("room_leave",{code:c}).catch(()=>{});try{const b=JSON.parse(localStorage.getItem("selo_cobak")||"null");if(b&&b.st){st=b.st;localStorage.removeItem("selo_cobak")}else{st=fresh(st.dt)}}catch(e){st=fresh(st.dt)}st.on=null;ONDIRTY=false;ONV=0;MENU=true;save();draw();scrollTo(0,0)}
+// ===== Дуель: обидва пишуть дію, ШІ судить =====
+let DGEN=false,DST={ha:false,ga:false};
+const DKEY=()=>"selo_dm_"+(st.on&&st.on.code)+"_"+st.dr;
+const dMine=()=>LSg(DKEY(),"")==="1";
+function duelPrompt(acts){const S0=st.ds&&st.ds.t?st.ds.t.split("|")[1]||st.ds.t:"";
+ return `You are the host and judge of a comedy DUEL in an interactive Ukrainian village comedy game. Theme: "${(st.th||"").replace(/"/g,"'")}". Players: ${PN(0)} and ${PN(1)}. ${SAFE()} Keep everything fictional and cartoonish.
+${acts?`Situation: ${S0}
+${PN(0)} typed: "${String(acts[0]).replace(/"/g,"'")}"
+${PN(1)} typed: "${String(acts[1]).replace(/"/g,"'")}"
+Both actions happen at the same moment. Describe what happens when they collide, in 2-3 vivid funny sentences, mentioning both players by name. "Yes, and": take their actions literally, never refuse or ignore them. Then pick the round winner: the funnier, bolder, more creative action wins (use 2 for a tie only if they are truly equal). ${st.dr>=st.dmax?"This was the LAST round: for next, write a one-sentence funny epilogue for the village.":"Then write the NEXT situation: 1-2 sentences, a new absurd problem in the same story that invites crazy actions, ending with a short question to both players."}`:`Write the OPENING situation: 1-2 sentences, an absurd problem in the village that invites crazy actions, ending with a short question to both players.`}
+Language: natural, idiomatic Ukrainian (no calques) and natural native English, dialogue in «…» in Ukrainian and "…" in English.
+Reply with ONLY one JSON object, no markdown: {${acts?`"res":"<Ukrainian>|<English>","win":0 or 1 or 2,"why":"<short reason in Ukrainian>|<short reason in English>",`:""}"next":"<Ukrainian>|<English>","who":"<one emoji>|<speaker name in Ukrainian>|<speaker name in English>","bg":"village|forest|lake|mountain|beach"}. Exactly one | inside res, why and next.`}
+const bil=t=>{t=String(t||"").trim();if(!t)return"";const q=t.split("|");return q.length>=2?q[0].trim()+"|"+q.slice(1).join(" ").trim():t+"|"+t};
+async function duelAI(acts){for(let k=0;k<3;k++){try{const sp=await window.claude.use("sample");if(!sp)return null;let x=await sp.json(duelPrompt(acts),{cache:false,modelTier:"quick"});if(typeof x==="string")x=JSON.parse(x);
+  if(!x||!x.next)continue;const o={next:esc(cutB(bil(x.next),420)),who:String(x.who||"🎙|Ведучий|Host").split("|").length>=3?esc(x.who):"🎙|Ведучий|Host",bg:/^(village|forest|lake|mountain|beach)$/.test(x.bg)?x.bg:"village"};
+  if(acts){if(!x.res)continue;o.res=esc(cutB(bil(x.res),460));o.win=[0,1,2].includes(+x.win)?+x.win:2;o.why=esc(cutB(bil(x.why||"—"),160))}
+  if(BADRX.test(o.next+(o.res||"")))continue;return o}catch(e){}}return null}
+async function duelOpen(){if(DGEN)return;DGEN=true;try{const o=await duelAI(null);if(!o){toast(T("ШІ не відповів, пробую ще…|The AI didn't answer, retrying…"));return}
+  st.ds={t:o.next,who:o.who,bg:o.bg};save();const j=await coReq("room_put",{code:st.on.code,base:ONV,s:JSON.parse(JSON.stringify(st))});if(j.ok)ONV=j.v;draw()}finally{DGEN=false}}
+async function duelJudge(acts){if(DGEN)return;DGEN=true;draw();try{const o=await duelAI(acts);if(!o){toast(T("ШІ не відповів, пробую ще…|The AI didn't answer, retrying…"));return}
+  const w=o.win;st.pts=st.pts||[0,0];if(w===2){st.pts[0]+=1;st.pts[1]+=1}else st.pts[w]+=2;
+  st.dl={r:st.dr,a:acts,res:o.res,win:w,why:o.why};(st.dh=st.dh||[]).push(st.dl);if(st.dh.length>6)st.dh.shift();
+  if(st.dr>=st.dmax){st.dend=1;st.dep=o.next}else{st.dr+=1;st.ds={t:o.next,who:o.who,bg:o.bg}}
+  save();const j=await coReq("room_put",{code:st.on.code,base:ONV,s:JSON.parse(JSON.stringify(st)),nr:st.dend?st.dr+1:st.dr});if(j.ok)ONV=j.v;duelReward();draw()}finally{DGEN=false}}
+function duelReward(){const k="selo_dr_"+st.on.code+"_"+(st.dl&&st.dl.r);if(!st.dl||LSg(k,"")==="1")return;LSs(k,"1");XPadd(15);if(st.dl.win===st.on.r){XPadd(30);burst(["🏆","⚔️","✨"]);bp(880,.1)}if(st.dend&&st.pts[st.on.r]>st.pts[1-st.on.r]){WADD(100);toast("🏆 "+T("Ти переміг у дуелі! +100 🪙|You won the duel! +100 🪙"))}}
+async function duelSend(){const i=document.getElementById("dua"),v=(i&&i.value||"").trim().slice(0,200);if(!v){toast(T("Напиши свою дію|Write your action"));return}
+const b=document.getElementById("dus");b.disabled=true;
+ try{const j=await coReq("room_act",{code:st.on.code,rd:st.dr,text:v});if(j.ok){LSs(DKEY(),"1");if(st.on.r===0)DST.ha=true;else DST.ga=true;bp(660,.06);draw()}else if(j.e==="round"){toast(T("Раунд уже змінився|The round has changed"))}else toast(accErr(null))}catch(e){toast(accErr(null))}finally{b&&(b.disabled=false)}}
+async function duelTick(){const j=await coReq("room_get",{code:st.on.code,v:ONV});if(!j.ok){if(j._s===404||j._s===403)toast(coErr(j));return}
+ const ch=DST.ha!==j.ha||DST.ga!==j.ga;DST={ha:j.ha,ga:j.ga};
+ if(j.s&&j.v>ONV){const r=st.on.r;st=j.s;st.on=Object.assign({},j.s.on,{r});ONV=j.v;save();duelReward();draw();return}
+ if(st.on.r===0&&!st.dend){if(!st.ds&&!DGEN){duelOpen();return}if(j.acts&&!DGEN){duelJudge(j.acts);return}}
+ if(ch)draw()}
+function duelStart(w,gi){coBackup();st=fresh(st.dt);st.m=100;st.ai=2;st.th=w.th||T(SUG[Math.random()*SUG.length|0]);st.tp=1;st.pts=[0,0];st.pl=0;st.n="L";
+ st.on={code:w.code,r:0,duel:1,nm:[coMe().n,(gi&&gi.n)||T("Друг|Friend")],pi:[coMe().p,gi&&gi.p||""]};st.dr=1;st.dmax=5;st.ds=null;st.dl=null;st.dh=[];st.dend=0;ONV=0;ONDIRTY=false;MENU=false;TH2=false;CR=0;save();draw();duelOpen()}
+async function duelAgain(){if(st.on.r!==0)return;const o=st.on;st.pts=[0,0];st.dr=1;st.ds=null;st.dl=null;st.dh=[];st.dend=0;st.dep="";save();const j=await coReq("room_put",{code:o.code,base:ONV,s:JSON.parse(JSON.stringify(st)),nr:1});if(j.ok)ONV=j.v;draw();duelOpen()}
+function duelDraw(){document.body.classList.remove("vb");const o=st.on,me=o.r,P=i=>esc(o.nm[i]),pic=i=>o.pi&&o.pi[i]&&HIMG[o.pi[i]]?`<img src="${HIMG[o.pi[i]]}" alt="">`:"<span>👤</span>";
+ const sub=[DST.ha,DST.ga],mineSent=dMine()||sub[me];
+ let h=`<div class=top>${lvb(1)}<span style="flex:1"></span><button class="ib ibl" onclick="tl()">${lang?"УКР":"EN"}</button></div><div class=pnc style="padding-top:8px">`;
+ h+=`<div class="cobar my"><div class=cop>${pic(0)}<b>${P(0)}</b><em>${st.pts[0]}</em></div><div class=coc>⚔️ ${T("Дуель|Duel")} · ${st.dend?T("Фінал|Final"):T("Раунд|Round")+" "+st.dr+"/"+st.dmax}<small>${T("Кімната|Room")} ${o.code} · <a onclick="coLeave()">${T("вийти|leave")}</a></small></div><div class=cop>${pic(1)}<b>${P(1)}</b><em>${st.pts[1]}</em></div></div>`;
+ if(st.dl){const L=st.dl;h+=`<div class=dres><small>${T("Раунд|Round")} ${L.r}</small><p class=dacts><b class="${L.win===0?"dw":""}">${P(0)}:</b> «${esc(L.a[0])}»<br><b class="${L.win===1?"dw":""}">${P(1)}:</b> «${esc(L.a[1])}»</p><p>${T(L.res)}</p><p class=dwin>${L.win===2?"🤝 "+T("Нічия!|It's a tie!"):"🏆 "+P(L.win)+" +2"} <i>${T(L.why)}</i></p></div>`}
+ if(st.dend){const w=st.pts[0]>st.pts[1]?0:st.pts[1]>st.pts[0]?1:2;h+=`<div class=dfin><div class=dtr>🏆</div><h2>${w===2?T("Нічия!|It's a tie!"):P(w)+" "+T("перемагає!|wins!")}</h2><p>${P(0)} ${st.pts[0]} : ${st.pts[1]} ${P(1)}</p>${st.dep?`<p class=dep>${T(st.dep)}</p>`:""}</div>${me===0?`<button class="c end" style="text-align:center" onclick="duelAgain()">🔁 ${T("Реванш|Rematch")}</button>`:`<p class=acp style="text-align:center">⏳ ${T("Реванш може почати|A rematch can be started by")} ${P(0)}</p>`}<button class=c style="text-align:center" onclick="coLeave()">🚪 ${T("Вийти з кімнати|Leave the room")}</button>`}
+ else if(!st.ds){h+=`<div class="dsc"><p class=cowt>🤖 ${T("ШІ вигадує ситуацію…|The AI is setting the scene…")}</p></div>`}
+ else{const wn=String(st.ds.who).split("|");h+=`<div class=dsc>${BGI[st.ds.bg]?`<img class=dbg src="${BGI[st.ds.bg]}" alt="">`:""}<div class=dwho>${wn[0]} ${esc(wn[1+lang]||wn[1]||"")}</div><p>${T(st.ds.t)}</p></div>`;
+  if(!mineSent)h+=`<textarea id=dua class=acin rows=3 maxlength=200 placeholder="${T("Що ти зробиш? Будь сміливим — ШІ обере смішнішу дію|What will you do? Be bold — the AI picks the funnier action")}"></textarea><button class="c end" id=dus style="text-align:center" onclick="duelSend()">⚔️ ${T("Відправити дію|Send action")}</button>`;
+  else h+=`<div class=dwt>✓ ${T("Твою дію прийнято|Your action is in")}<br><span class=cowt>${DGEN||(sub[0]&&sub[1])?"🤖 "+T("ШІ судить…|The AI is judging…"):"⏳ "+P(1-me)+" "+T("ще пише…|is still writing…")}</span></div>`;
+  h+=`<p class=acp style="text-align:center;opacity:.7;font-size:13px">${sub[1-me]?"✍️ "+P(1-me)+" "+T("уже написав(ла)|has written")+" ✓":"✍️ "+P(1-me)+" "+T("думає…|is thinking…")}</p>`}
+ h+=`</div>`;document.getElementById("app").innerHTML=h;document.getElementById("app").classList.remove("cowait")}
+
 function coBar(){if(!st.on)return"";const o=st.on,me=o.r,oth=1-me,pic=i=>o.pi&&o.pi[i]&&HIMG[o.pi[i]]?`<img src="${HIMG[o.pi[i]]}" alt="">`:"<span>👤</span>";
  return`<div class="cobar${coMine()?" my":""}"><div class=cop>${pic(0)}<b>${esc(o.nm[0])}</b><em>${st.pts?st.pts[0]:0}</em></div><div class=coc>${coMine()?(ONDIRTY&&st.n!=="L"?"⏳":"👉 "+T("Твій хід|Your turn")):"⏳ "+T("Хід|Turn")+": "+esc(o.nm[st.pl])}<small>${T("Кімната|Room")} ${o.code} · <a onclick="coLeave()">${T("вийти|leave")}</a></small></div><div class=cop>${pic(1)}<b>${esc(o.nm[1])}</b><em>${st.pts?st.pts[1]:0}</em></div></div>`}
 try{const rm=new URLSearchParams(location.search).get("room");if(rm){localStorage.setItem("selo_room",rm.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6));setTimeout(()=>{if(!st.on)coopUI()},1800)}}catch(e){}
@@ -1648,6 +1703,7 @@ function draw(){
   if(CR){creator();return}
   if(MENU){menu();return}
   if(TH2||st.n==="home"){home();return}
+  if(st.on&&st.on.duel){duelDraw();return}
   document.body.classList.toggle("m2",st.ai===2);
   const n=S[st.n],w=WH(n).split("|");
   dailyBonus();acClaim();window.__pl=1;
