@@ -574,14 +574,14 @@ async function showAmb(ok){const A=Capacitor.Plugins.AdMob;try{
  let got=0;const L=A.addListener&&A.addListener("onRewardedVideoAdReward",()=>{got=1});
  const r=await A.showRewardVideoAd();if(r&&(r.amount!=null||r.type))got=1;
  if(got){ok();save();draw()}}catch(e){toast(T("Реклами зараз немає, спробуй пізніше|No ad right now, try later"))}}
-function showAd(name,ok){if(!ADS()){toast(T("Реклама поки недоступна|Ads are not available yet"));return}if(AMB()){showAmb(ok);return}adInit();let got=0;
+function showAd(name,ok){const ok0=ok;ok=(...a)=>{EV("ad");return ok0(...a)};if(!ADS()){toast(T("Реклама поки недоступна|Ads are not available yet"));return}if(AMB()){showAmb(ok);return}adInit();let got=0;
  adBreak({type:"reward",name,beforeAd:()=>{snd0=snd;snd=false},afterAd:()=>{snd=snd0},beforeReward:sh=>sh(),adDismissed:()=>{},adViewed:()=>{got=1},
   adBreakDone:i=>{if(got){ok();save();draw()}else if(i&&i.breakStatus!=="viewed"&&i.breakStatus!=="dismissed")toast(T("Реклами зараз немає, спробуй пізніше|No ad right now, try later"))}})}
 let snd0=true;
 function adNext(){if(!ADS()||!window.adBreak)return;try{adBreak({type:"next",name:"chapter"})}catch(e){}}
 // Покупки: Google Play Billing через Digital Goods API (працює лише в застосунку з Google Play)
 async function dgs(){try{return "getDigitalGoodsService" in window?await window.getDigitalGoodsService("https://play.google.com/billing"):null}catch(e){return null}}
-function grant(sku){if(isCusSku(sku)){LSs("selo_cus","1");toast("✍️ "+T("Підписка активна: пиши свої дії без реклами|Subscription active: write your own actions, no ads"))}else if(sku===CFG.premSku){LSs("selo_prem","1");st.m+=1000;toast("⭐ "+T("Преміум активовано! +1000 монет|Premium activated! +1000 coins"))}else{const p=CFG.packs.find(x=>x[0]===sku);if(p){st.m+=p[1];toast("🪙 +"+p[1])}}bp(988,.08,"square",.05);burst(["🪙","✨"]);save();draw()}
+function grant(sku){EV("iap");if(isCusSku(sku)){LSs("selo_cus","1");toast("✍️ "+T("Підписка активна: пиши свої дії без реклами|Subscription active: write your own actions, no ads"))}else if(sku===CFG.premSku){LSs("selo_prem","1");st.m+=1000;toast("⭐ "+T("Преміум активовано! +1000 монет|Premium activated! +1000 coins"))}else{const p=CFG.packs.find(x=>x[0]===sku);if(p){st.m+=p[1];toast("🪙 +"+p[1])}}bp(988,.08,"square",.05);burst(["🪙","✨"]);save();draw()}
 const NPU=()=>{try{return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.NativePurchases||null}catch(e){return null}};
 const SUBBASE="base";
 async function buyNative(sku){const np=NPU();const sub=isCusSku(sku);const inapp=!sub;
@@ -639,7 +639,7 @@ function nbP(){if(st.ai===2)return"";const ids=NP.filter((id,i)=>st.v>=TH[i]||RL
 const EN=[["e_ghost","Село-привид|Ghost village","👻",()=>st.v<20],["e_rich","Сільський олігарх|Village tycoon","💰",()=>st.m>=3000],["e_tiktok","Зірка TikTok|TikTok star","📸",()=>RL("blogger")>=5&&st.v>=100],["e_resort","Село-курорт|Resort village","🏖️",()=>st.v>=150&&Object.keys(st.b).length>=4],["e_elder","Голова громади|Community head","🎖️",()=>!!st.f.act2&&st.r>=30],["e_family","Одна велика родина|One big family","💛",()=>FR()>=5],["e1","Справжній господар|True master","🎉",()=>st.r+Object.keys(st.b).length+st.g.length>=40],["e2","Добрий початок|A good start","🏡",()=>st.r+Object.keys(st.b).length+st.g.length>=12],["e3","Ключ і новий шанс|A key and a new chance","🔑",()=>true]];
 const EH={e_ghost:"Залиш село майже порожнім|Leave the village nearly empty",e_rich:"Збери 3000 монет|Collect 3000 coins",e_tiktok:"Подружись з Олесею, і хай буде 100 жителів|Befriend Olesya and reach 100 villagers",e_resort:"150 жителів і 4 будівлі|150 villagers and 4 buildings",e_elder:"Стань старостою і май 30 репутації|Become the elder and reach 30 reputation",e_family:"Заведи 5 друзів серед сусідів|Make 5 friends among the neighbors",e1:"Дуже високий загальний рахунок|A very high overall score",e2:"Пристойний загальний рахунок|A decent overall score",e3:"Просто дійди до кінця|Just reach the end"};
 const ENS=()=>{try{return JSON.parse(localStorage.getItem("selo_end")||"[]")}catch(e){return[]}};
-const endSave=k=>{try{const a=ENS();if(!a.includes(k)){XPadd(80);a.push(k);localStorage.setItem("selo_end",JSON.stringify(a))}}catch(e){}};
+const endSave=k=>{try{EV("end");const a=ENS();if(!a.includes(k)){XPadd(80);a.push(k);localStorage.setItem("selo_end",JSON.stringify(a))}}catch(e){}};
 const endP=()=>{const s=ENS();return`<details class=bd><summary>🏁 ${T("Кінцівки|Endings")} ${s.length}/${EN.length}</summary><ul>${EN.map(e=>`<li>${s.includes(e[0])?e[2]+" "+T(e[1]):"❓ <span style=\"opacity:.75\">"+T(EH[e[0]]||"ще не відкрито|not found yet")+"</span>"}</li>`).join("")}</ul></details>`};
 const DY=[
 {w:"khrysta",t:"Баба Христя пече паляниці на все село й кличе допомогти.|Granny Khrysta is baking bread for the whole village and asks for help.",c:[{x:"Місити тісто|Knead the dough",r:2,v:1,a:"khrysta"},{x:"Купити борошно (-20)|Buy flour (-20)",m:-20,r:3,a:"khrysta"}]},
@@ -720,7 +720,7 @@ function pick(i){const c=S[st.n].c[i],g=document.querySelector(".stg");if(busy)r
   if(!g||c.d){pick2(i);return}
   busy=1;g.classList.add("go");{const ac=ACT.find(a=>a[0].test(c.x));if(ac){g.classList.add("a-"+ac[2]);const ae=g.querySelector(".act");if(ae)ae.textContent=ac[1]}}document.querySelectorAll(".pt").forEach(e=>{e.dataset.m=c.r<0?3:c.r>0?1:4});const rx=g.querySelector(".rx");if(rx)rx.textContent=c.r>0?"❤️":c.r<0?"💢":c.m>0?"💰":c.m<0?"💸":c.v>0?"👥":"💭";
   setTimeout(()=>{busy=0;pick2(i)},850)}
-function pick2(i){try{window.__undo=JSON.stringify(st)}catch(e){}XPadd(10);
+function pick2(i){try{window.__undo=JSON.stringify(st)}catch(e){}XPadd(10);st.nc=(st.nc||0)+1;if(st.nc===5)EV("s5");if(st.nc===20)EV("s20");
   const c=S[st.n].c[i];st.ci=i;bp(420,.08);if(!c.cont){(st.lg=st.lg||[]).push(c.x);if(st.lg.length>8)st.lg.shift()}
   const mgp=MGW!==null,gb=st.gb;let win=MGW!==null?MGW:(!c.p||Math.random()*100<c.p);MGW=null;st.gb=null;st.gsh=null;
   if(gb)win=true;
@@ -1016,11 +1016,11 @@ function ageAsk(){const d=document.createElement("div");d.className="ov";d.setAt
  document.getElementById("a1").onclick=()=>{try{localStorage.setItem("selo_18","1")}catch(e){}d.remove();startAI()};
  document.getElementById("a0").onclick=()=>{d.remove();const t=document.getElementById("tn");if(t)t.value="0";startAI()}}
 function memP(){return(st.mm&&st.mm.length)||(st.cs&&st.cs.length)?`<details class=bd><summary>🧠 ${T("Пам'ять історії|Story memory")}</summary><ul>${(st.cs||[]).length?`<li>👥 ${st.cs.join(", ")}</li>`:""}${(st.mm||[]).map(x=>`<li>• ${x}</li>`).join("")}</ul></details>`:""}
-function startAI(d){{const t0=document.getElementById("tn");if(t0&&+t0.value>0&&!age18()){ageAsk();return}}const v=document.getElementById("th").value.trim().slice(0,200);const m0=st.m;st=fresh(st.dt);st.m=Math.max(100,m0||0);st.ai=2;st.th=v||T(SUG[0]);{const e=document.getElementById("tp"),l=document.getElementById("ln"),t=document.getElementById("tn");st.tp=e&&e.checked?1:0;st.pts=[0,0];st.pl=0;st.len=l?+l.value:30;st.tn=t?+t.value:0}{const a=document.getElementById("ch"),b=document.getElementById("my");st.ch=a&&a.checked?1:0;st.my=b&&b.checked?1:0}st.sec=null;st.acc="";st.en2=null;st.dly=typeof d==="string"?d:"";st.lt="";st.lg=[];st.Q=[];st.kit=null;st.inv={};st.n="load";TH2=false;MENU=false;save();draw()}
+function startAI(d){{const t0=document.getElementById("tn");if(t0&&+t0.value>0&&!age18()){ageAsk();return}}const v=document.getElementById("th").value.trim().slice(0,200);EV("start_ai");const m0=st.m;st=fresh(st.dt);st.m=Math.max(100,m0||0);st.ai=2;st.th=v||T(SUG[0]);{const e=document.getElementById("tp"),l=document.getElementById("ln"),t=document.getElementById("tn");st.tp=e&&e.checked?1:0;st.pts=[0,0];st.pl=0;st.len=l?+l.value:30;st.tn=t?+t.value:0}{const a=document.getElementById("ch"),b=document.getElementById("my");st.ch=a&&a.checked?1:0;st.my=b&&b.checked?1:0}st.sec=null;st.acc="";st.en2=null;st.dly=typeof d==="string"?d:"";st.lt="";st.lg=[];st.Q=[];st.kit=null;st.inv={};st.n="load";TH2=false;MENU=false;save();draw()}
 let MENU=true,TH2=false,CF=0;
 function cf(f){if(CF===1){CF=0;f()}else{CF=1;menu()}}
 function endNow(){if(st.ai===2&&st.n==="L"&&!S.L.c.length===false){MENU=false;st.n="epi";save();draw();scrollTo(0,0)}}
-function newClassic(){const m0=st.m;st=fresh(st.dt);st.m=Math.max(100,m0||0);st.n="start";MENU=false;TH2=false;CF=0;save();draw();scrollTo(0,0)}
+function newClassic(){EV("start_cl");const m0=st.m;st=fresh(st.dt);st.m=Math.max(100,m0||0);st.n="start";MENU=false;TH2=false;CF=0;save();draw();scrollTo(0,0)}
 function inGame(){return st.n!=="home"&&!!(st.ai||st.k>1||st.n!=="start"||window.__pl)}
 const heroSvg=()=>`<svg viewBox="0 0 390 250" role="img" aria-label="Село"><defs><linearGradient id="mk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2552"/><stop offset=".5" stop-color="#7a4f8e"/><stop offset=".8" stop-color="#f08a6a"/><stop offset="1" stop-color="#ffc77a"/></linearGradient><radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff2b0" stop-opacity="0"/></radialGradient><linearGradient id="th" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b64a"/><stop offset="1" stop-color="#b9832a"/></linearGradient></defs>
 <rect width="390" height="250" fill="url(#mk)"/>
@@ -1237,6 +1237,12 @@ function setV(k,v){v=+v/100;if(k==="S"){vS=v;bp(660,.12,"sine",.12)}else if(k===
 function tHD(){HDon=!HDon;hdBad=0;try{localStorage.setItem("selo_hd",HDon?1:0)}catch(e){}stopVoice()}
 function setVoice(v){try{localStorage.setItem("selo_voice",v)}catch(e){}}
 // ===== Акаунт: хмарне збереження прогресу =====
+// ===== Анонімна статистика (без особистих даних) =====
+const EVSRC=(()=>{try{const q=new URLSearchParams(location.search).get("s");if(q)localStorage.setItem("selo_src",q.replace(/[^a-z0-9]/gi,"").slice(0,8).toLowerCase());return localStorage.getItem("selo_src")||(/tiktok/i.test(navigator.userAgent+document.referrer)?"tt":/instagram/i.test(navigator.userAgent+document.referrer)?"ig":"x")}catch(e){return"x"}})();
+const EVPL=()=>{try{return IOS()?"ios":(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())?"and":/claudeusercontent|claude\.ai/.test(location.host)?"art":"web"}catch(e){return"web"}};
+function EV(e){try{if(location.protocol==="file:")return;fetch("https://selo.mr-ivan3356.workers.dev/api/ev",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({e,s:EVSRC+"_"+EVPL()}),keepalive:true}).catch(()=>{})}catch(x){}}
+setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10);if(localStorage.getItem("selo_evd")!==d){localStorage.setItem("selo_evd",d);EV("open")}}catch(e){}},1500);
+
 const ACCU="https://selo.mr-ivan3356.workers.dev/api/";
 const ACK=["selo1","selo_end","selo_aend","selo_acr","selo_xp","selo_me","selo_streak","selo_streak_d","selo_bonus","selo_dl","selo_ds","selo_disc","selo_pro","selo_gear"];
 const ACC=()=>{try{return JSON.parse(localStorage.getItem("selo_acc")||"null")}catch(e){return null}},ACCs=a=>{try{a?localStorage.setItem("selo_acc",JSON.stringify(a)):localStorage.removeItem("selo_acc")}catch(e){}};
@@ -1285,7 +1291,7 @@ async function accDo(m){const n=(document.getElementById("acn").value||"").trim(
  if(!/^[\p{L}\p{N}_.-]{3,20}$/u.test(n)){er.textContent=accErr({e:"nick"});return}if(p.length<6){er.textContent=accErr({e:m==="reg"?"pass":"wrong"});return}
  b.disabled=true;b.style.opacity=.6;er.textContent="";
  try{if(m==="reg"){const sv=accSnap(),j=await accReq("register",{nick:n,pass:p,save:sv});if(!j.ok){er.textContent=accErr(j);return}
-   ACCs({nick:j.nick,token:j.token,v:j.v,st:j.st});accLast=JSON.stringify(sv.k);document.getElementById("accov").remove();toast("☁️ "+T("Акаунт створено, прогрес збережено|Account created, progress saved"));bp(660,.1,"sine",.12);draw()}
+   EV("reg");ACCs({nick:j.nick,token:j.token,v:j.v,st:j.st});accLast=JSON.stringify(sv.k);document.getElementById("accov").remove();toast("☁️ "+T("Акаунт створено, прогрес збережено|Account created, progress saved"));bp(660,.1,"sine",.12);draw()}
   else{const j=await accReq("login",{nick:n,pass:p});if(!j.ok){er.textContent=accErr(j);return}
    ACCs({nick:j.nick,token:j.token,v:j.v,st:j.st});
    if(j.save&&j.save.k&&Object.keys(j.save.k).length){if(accHasLocal()&&JSON.stringify(j.save.k)!==JSON.stringify(accK())){accPend=j.save;accUI("pick");return}accApply(j.save);accLast=JSON.stringify(j.save.k);toast("☁️ "+T("Прогрес завантажено|Progress loaded"));setTimeout(()=>location.reload(),700)}
@@ -1469,8 +1475,8 @@ function wardrobe(tab){if(tab)GTAB=tab;document.getElementById("wrd")&&document.
  el.innerHTML=`<div class=stc style="max-height:90vh;overflow-y:auto"><h2 class=plk>${T("Гардероб героя|Hero wardrobe")}</h2><div class=ltb><button class="${GTAB==="s"?"on":""}" onclick="wardrobe('s')">🦸 ${T("Костюми|Costumes")}</button><button class="${GTAB==="w"?"on":""}" onclick="wardrobe('w')">⚔️ ${T("Зброя|Weapons")}</button></div><p class=acp style="text-align:center;margin:0 0 10px">${T("У тебе|You have")}: <b>${st.m.toLocaleString("uk-UA")}</b> <i class=co></i> · <a class=gsh onclick="document.getElementById('wrd').remove();shop()">${T("Магазин монет|Coin shop")}</a></p><div class=gcs>${GEAR.filter(g=>g.k===GTAB).map(card).join("")}</div><button class=acl onclick="this.closest('.ov').remove();draw()">${T("Закрити|Close")}</button></div>`;
  document.body.appendChild(el)}
 function gBuy(id){const g=GG(id),o=GS();if(o.own.includes(id))return;if(st.m<g.p){toast(T("Не вистачає монет|Not enough coins")+": "+(g.p-st.m).toLocaleString("uk-UA")+" 🪙");document.getElementById("wrd")&&document.getElementById("wrd").remove();shop();return}
- st.m-=g.p;o.own.push(id);delete o.rent[id];o.eq[g.k]=id;GSs(o);save();burst(["✨","🎉",g.e]);bp(660,.08);setTimeout(()=>bp(990,.14),120);toast("🎉 "+T(g.n)+" — "+T("твоє назавжди!|yours forever!"));wardrobe()}
-function gRent(id){showAd("gear",()=>{const o=GS(),g=GG(id);o.rent[id]=Date.now()+864e5;o.eq[g.k]=id;GSs(o);toast("⏳ "+T(g.n)+": "+T("24 години твоє!|yours for 24 hours!"));setTimeout(()=>wardrobe(),300)})}
+ EV("gear");st.m-=g.p;o.own.push(id);delete o.rent[id];o.eq[g.k]=id;GSs(o);save();burst(["✨","🎉",g.e]);bp(660,.08);setTimeout(()=>bp(990,.14),120);toast("🎉 "+T(g.n)+" — "+T("твоє назавжди!|yours forever!"));wardrobe()}
+function gRent(id){showAd("gear",()=>{EV("rent");const o=GS(),g=GG(id);o.rent[id]=Date.now()+864e5;o.eq[g.k]=id;GSs(o);toast("⏳ "+T(g.n)+": "+T("24 години твоє!|yours for 24 hours!"));setTimeout(()=>wardrobe(),300)})}
 function gEquip(id){const g=GG(id),o=GS();o.eq[g.k]=o.eq[g.k]===id?null:id;GSs(o);bp(520,.06);wardrobe()}
 function gAbBar(n){if(!n||!n.c||!n.c.length||busy||st.dead)return"";const ids=[gEq("s"),gEq("w")].filter(Boolean);if(!ids.length)return"";
  return`<div class=gbar>${ids.map(id=>{const g=GG(id),l=gLeft(id);if(g.pas)return`<div class="gab pas" title="${T(g.ad)}"><span class=gaic style="background:${g.bg}">${gIcon(id,26)}</span><span>${T(g.a)}<small>${g.u?(l?T("готове|ready"):T("використано|used")):T("діє завжди|always on")}</small></span></div>`;
