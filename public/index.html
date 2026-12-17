@@ -527,10 +527,10 @@ const CFG={
  packs:[["coins_500",500,"0,99 €"],["coins_1500",1500,"1,99 €"],["coins_4000",4000,"4,99 €"]],
  premSku:"premium",premPrice:"2,99 €",
  cusSku:"custom_sub",cusPrice:"10 €",cusSkuWeek:"custom_week",cusPriceWeek:"1,99 €",cusSkuYear:"custom_year",cusPriceYear:"29,99 €",cusPricePromo:"4,99 €",cusSkuPromo:"custom_sub_499",promoDisc:"54060d16ed0237e9e06c58f5229b86079fe8c187c12f8f2887eb8ed4f39a94e4",aiSub:300,promo:"cb7dac24d42c8a56370209b4034c5789eaee1cccf6077e8f43f99ccccd2b2dbc",
- revive:60,daily:25,adCoins:30,aiFree:10,aiPrem:150,aiAd:4,admobApp:"ca-app-pub-3903864798383060~2457581177",admobRew:"ca-app-pub-3903864798383060/4103678644",admobTest:false};
+ revive:60,daily:25,adCoins:30,aiFree:10,aiPrem:150,aiAd:4,admobApp:"ca-app-pub-3903864798383060~2457581177",admobRew:"ca-app-pub-3903864798383060/4103678644",admobTest:false,admobRewIOS:""};
 const LSg=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},LSs=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const PREM=()=>LSg("selo_prem","")==="1"||LSg("selo_pro","")==="1",CUS=()=>LSg("selo_cus","")==="1"||LSg("selo_pro","")==="1";
-const AMB=()=>!!(window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.AdMob);
+const IOS=()=>{try{return !!(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==="ios")}catch(e){return false}};const AMB=()=>!!(window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.AdMob)&&(!IOS()||!!CFG.admobRewIOS);
 const WEBFREE=()=>!!(window.__shim&&!AMB()&&!CFG.adClient&&!PREM()&&!CUS());
 const WC=()=>{try{const o=JSON.parse(LSg("selo_wc","{}"));return o.d===dayStr()?o.n||0:0}catch(e){return 0}},WCS=n=>LSs("selo_wc",JSON.stringify({d:dayStr(),n:Math.max(0,n)}));
 const WEBFREE_OWN=5,WEBFREE_AI=30;
@@ -544,7 +544,7 @@ let ADL=0;function adInit(){if(ADL||!ADS())return;ADL=1;window.adsbygoogle=windo
 let AMI=0;
 async function showAmb(ok){const A=Capacitor.Plugins.AdMob;try{
  if(!AMI){await A.initialize({});try{const c=await A.requestConsentInfo();if(c&&c.isConsentFormAvailable&&c.status==="REQUIRED")await A.showConsentForm()}catch(e){}AMI=1}
- await A.prepareRewardVideoAd({adId:CFG.admobRew,isTesting:!!CFG.admobTest});
+ if(IOS()){try{await A.trackingAuthorizationStatus&&(await A.trackingAuthorizationStatus()).status==="notDetermined"&&A.requestTrackingAuthorization&&await A.requestTrackingAuthorization()}catch(e){}}await A.prepareRewardVideoAd({adId:IOS()?CFG.admobRewIOS:CFG.admobRew,isTesting:!!CFG.admobTest});
  let got=0;const L=A.addListener&&A.addListener("onRewardedVideoAdReward",()=>{got=1});
  const r=await A.showRewardVideoAd();if(r&&(r.amount!=null||r.type))got=1;
  if(got){ok();save();draw()}}catch(e){toast(T("Реклами зараз немає, спробуй пізніше|No ad right now, try later"))}}
@@ -561,10 +561,10 @@ const SUBBASE="base";
 async function buyNative(sku){const np=NPU();const sub=isCusSku(sku);const inapp=!sub;
  try{
   if(np.isBillingSupported){const r=await np.isBillingSupported();if(r&&r.isBillingSupported===false)throw new Error("nb")}
-  const o={productIdentifier:sku,productType:sub?"subs":"inapp",quantity:1};if(sub)o.planIdentifier=SUBBASE;
+  const o={productIdentifier:sku,productType:sub?"subs":"inapp",quantity:1};if(sub&&!IOS())o.planIdentifier=SUBBASE;
   const tr=await np.purchaseProduct(o);
   const tok=tr&&(tr.purchaseToken||tr.transactionId);
-  if(!sub&&sku!==CFG.premSku&&np.consumePurchase&&tr&&tr.purchaseToken){try{await np.consumePurchase({purchaseToken:tr.purchaseToken})}catch(e){}}
+  if(!IOS()&&!sub&&sku!==CFG.premSku&&np.consumePurchase&&tr&&tr.purchaseToken){try{await np.consumePurchase({purchaseToken:tr.purchaseToken})}catch(e){}}
   if(sub)LSs("selo_cusSub","1");
   grant(sku);document.getElementById("shp")&&document.getElementById("shp").remove()
  }catch(e){const m=String(e&&(e.message||e.code||e)||"");if(/cancel|user/i.test(m))return;toast("⚠️ "+T("Покупка не вдалась. Спробуй ще раз|Purchase failed. Try again")+(m?" ("+m.slice(0,40)+")":""))}}
@@ -590,8 +590,9 @@ function shop(){document.getElementById("shp")&&document.getElementById("shp").r
    :`<button class=c style="border:2px solid #ffd36b" onclick="buy('${CFG.premSku}')"><b>⭐ ${T("Преміум|Premium")} · ${CFG.premPrice}</b><small>${T("Назавжди: без реклами, 150 ШІ-сцен на день, +1000 монет|Forever: no ads, 150 AI scenes a day, +1000 coins")}</small></button>`)
  +(CUS()?`<div class=card style="border-left:4px solid #ffd36b">✍️ ${T("Підписка «Свій варіант» активна: безліміт, без реклами|Own-move subscription active: unlimited, no ads")}</div>`:`<div class=card style="border-left:4px solid #ffd36b">✍️ <b>${T("Свій варіант: безліміт, без реклами|Own moves: unlimited, no ads")}</b></div>${planBtns()}`)
  +(ADS()?`<button class=c onclick="showAd('coins',()=>{st.m+=CFG.adCoins;toast('🪙 +'+CFG.adCoins)})">🎬 ${T("Подивитись рекламу|Watch an ad")}: +${CFG.adCoins} <i class=co></i></button>`:"")
- +(CFG.donate?`<a class=c style="display:block;text-decoration:none;color:inherit" href="${CFG.donate}" target="_blank" rel="noopener">☕ ${T("Підтримати автора донатом|Support the author with a donation")}</a>`:"")
- +`<div style="display:flex;gap:6px;margin-top:8px"><input id="pcd" placeholder="🎟 ${T("Промокод|Promo code")}" autocomplete="off" style="flex:1;min-width:0;border-radius:12px;border:1px solid #ffffff22;background:#1f2538;color:#f4efe0;font:inherit;padding:10px;-webkit-user-select:text;user-select:text"><button class=sm onclick="promo()">OK</button></div>`
+ +(CFG.donate&&!IOS()?`<a class=c style="display:block;text-decoration:none;color:inherit" href="${CFG.donate}" target="_blank" rel="noopener">☕ ${T("Підтримати автора донатом|Support the author with a donation")}</a>`:"")
+ +(NPU()?`<button class=c style="text-align:center" onclick="restoreNative().then(()=>{toast(T('Покупки відновлено|Purchases restored'));draw()})">${T("Відновити покупки|Restore purchases")}</button>`:"")
+ +(IOS()?"":`<div style="display:flex;gap:6px;margin-top:8px"><input id="pcd" placeholder="🎟 ${T("Промокод|Promo code")}" autocomplete="off" style="flex:1;min-width:0;border-radius:12px;border:1px solid #ffffff22;background:#1f2538;color:#f4efe0;font:inherit;padding:10px;-webkit-user-select:text;user-select:text"><button class=sm onclick="promo()">OK</button></div>`)
  +`<button class=c style="text-align:center" onclick="this.closest('.ov').remove()">${T("Закрити|Close")}</button></div>`;document.body.appendChild(el)}
 async function promo(){const i=document.getElementById("pcd"),v=((i&&i.value)||"").trim().toLowerCase().replace(/[авсеікмнорстух]/g,c=>({а:"a",в:"b",с:"c",е:"e",і:"i",к:"k",м:"m",н:"h",о:"o",р:"p",т:"t",у:"y",х:"x"})[c]).replace(/[\s–—_]+/g,"-").replace(/-+/g,"-");if(!v)return;try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)),h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");if(h===CFG.promoDisc){LSs("selo_disc","1");document.getElementById("shp")&&document.getElementById("shp").remove();toast("🎟 "+T("Знижка активована: підписка "+CFG.cusPricePromo+" / міс|Discount applied: subscription "+CFG.cusPricePromo+" / mo"));shop();return}if(h===CFG.promo){LSs("selo_pro","1");document.getElementById("shp")&&document.getElementById("shp").remove();toast("⭐ "+T("Преміум і безліміт «Свого варіанту» активовано|Premium and unlimited own moves unlocked"));draw();return}}catch(e){}toast(T("Невірний код|Invalid code"))}
 // Щоденний бонус за вхід
@@ -921,7 +922,7 @@ const planBtns=()=>{const d=LSg("selo_disc","")==="1",P=[[CFG.cusSkuWeek,CFG.cus
  return `<div class=plans>${P.map((p,i)=>`<button class="c${i===2?" end":""} pn" onclick="pickPlan('${p[0]}')"><b>${p[1]}</b><span>/ ${p[2]}</span>${p[3]?`<small>${p[3]}</small>`:""}</button>`).join("")}</div>`};
 function pickPlan(k){["cus","shp","pls"].forEach(i=>{const e=document.getElementById(i);e&&e.remove()});buy(k)}
 function plans(){const o=document.getElementById("pls");o&&o.remove();const el=document.createElement("div");el.className="ov";el.id="pls";el.setAttribute("role","dialog");
- el.innerHTML=`<div class=dc><h2><i class=ci style="background-image:var(--ic-pen);width:28px;height:28px;margin:-4px 8px -4px 0"></i>${T("Свої дії без реклами|Your own moves, no ads")}</h2><p>${T("Пиши, що робить і каже герой, у кожній сцені. Підписку можна скасувати будь-коли в Google Play.|Write what your hero does and says in every scene. Cancel any time in Google Play.")}</p>${planBtns()}<button class=sm style="margin-top:12px" id="pl0">${T("Не зараз|Not now")}</button></div>`;document.body.appendChild(el);document.getElementById("pl0").onclick=()=>el.remove()}
+ el.innerHTML=`<div class=dc><h2><i class=ci style="background-image:var(--ic-pen);width:28px;height:28px;margin:-4px 8px -4px 0"></i>${T("Свої дії без реклами|Your own moves, no ads")}</h2><p>${T("Пиши, що робить і каже герой, у кожній сцені. Підписку можна скасувати будь-коли в "+(IOS()?"App Store":"Google Play")+".|Write what your hero does and says in every scene. Cancel any time in "+(IOS()?"App Store":"Google Play")+".")}</p>${planBtns()}<button class=sm style="margin-top:12px" id="pl0">${T("Не зараз|Not now")}</button></div>`;document.body.appendChild(el);document.getElementById("pl0").onclick=()=>el.remove()}
 const CXL=()=>st.cx?`The player just chose to act freely: "${st.cx}". Open the next scene with a direct, funny consequence of exactly that action or line, taking it literally. `:"";
 function custClose(){const e=document.getElementById("cus");e&&e.remove()}
 function cust(){if(busy)return;if(CUS()||!st.ft){custBox();return}if(WEBFREE()){if(wcLeft()>0){custBox();return}toast(T("На сайті 5 власних дій на день. Завтра буде ще, а в застосунку Google Play їх буде більше.|The website allows 5 own moves a day. More tomorrow, and more in the Google Play app."));return}custClose();const el=document.createElement("div");el.className="ov";el.id="cus";el.setAttribute("role","dialog");
@@ -1027,7 +1028,7 @@ function menu(){
   +wb("CR=1;draw();scrollTo(0,0)","i-hero",T("Мій герой|My hero"),ME&&ME.n?esc(ME.n):"")
   +wb("shop()","i-shop",T("Магазин монет|Coin shop")+(PREM()?" ⭐":""))
   +wb("panel('ach')","i-cup",T("Досягнення|Achievements"),AC.filter(a=>a[1]()).length+"/"+AC.length)
-  +(CFG.donate?wb("window.open('"+CFG.donate+"','_blank')","i-coin",T("Підтримати автора|Support the author")):"")
+  +(CFG.donate&&!IOS()?wb("window.open('"+CFG.donate+"','_blank')","i-coin",T("Підтримати автора|Support the author")):"")
   +`</div><nav class=bnav>`+nv("TH2=true;MENU=false;CF=0;draw();setTimeout(dailyGo,60)","i-cal",T("Виклик дня|Daily challenge"),!dd)+nv("panel('how')","i-clip",T("Як грати|How to play"))+nv("panel('end')","i-clap",T("Кінцівки|Endings"))+nv("panel('aend')","i-bot",T("ШІ-історії|AI stories"))+`</nav>`
   +(window.__shim?keyUI():"")+(window.__shim?`<p class=ms style="text-align:center;margin:14px 0"><a href="privacy.html" style="color:#ffe9c2">🔒 ${T("Політика конфіденційності|Privacy policy")}</a></p>`:"")+`</div>`}
 const achP=()=>`<details class=bd><summary>🏆 ${T(U.ach)} ${AC.filter(a=>a[1]()).length}/${AC.length}</summary><ul>${AC.map(a=>`<li><i class="lii ${a[1]()?"ok":""}"></i>${T(a[0])}</li>`).join("")}</ul></details>`;
