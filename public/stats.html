@@ -2,180 +2,265 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#16210f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Статистика">
 <title>Село · статистика</title>
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 @font-face{font-family:Marmelad;src:url(fonts/marmelad-cyrillic.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Marmelad;src:url(fonts/marmelad-latin.woff2) format("woff2");unicode-range:U+0000-00FF}
-:root{--bg:#16210f;--card:#1f2d16;--line:#33472a;--ink:#f3f0dc;--mute:#a7b394;--wheat:#f2c14e;--sky:#6fb7d9;--poppy:#e5533d;--leaf:#8ccf5b;color-scheme:dark}
+:root{--bg:#141e0e;--card:#1d2a15;--card2:#24331a;--line:#33472a;--ink:#f5f1dc;--mute:#a9b596;--wheat:#f2c14e;--sky:#6fb7d9;--poppy:#e8583f;--leaf:#8ccf5b;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 h1,h2{font-family:Marmelad,system-ui,sans-serif;font-weight:400;margin:0;line-height:1.1}
-h1{font-size:clamp(30px,6vw,48px)}h2{font-size:24px;margin-bottom:12px}
-main{max-width:1180px;margin:0 auto;padding:16px 16px 48px}
-section{margin-top:28px}
-.top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
-.live{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 0 #8ccf5b88;animation:p 2s infinite}
-.dot.err{background:var(--poppy);animation:none}
-@keyframes p{70%{box-shadow:0 0 0 9px #8ccf5b00}}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-button,label.t{font:inherit;font-size:15px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-button[aria-pressed=true]{background:var(--wheat);color:#2a2207;border-color:var(--wheat)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.k b{display:block;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
-.k span{color:var(--mute);font-size:14px}
-.k small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
-.up{color:var(--leaf)}.dn{color:var(--poppy)}
-.chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative}
-svg{display:block;width:100%}
-.tip{position:absolute;pointer-events:none;background:#0d140a;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;display:none;white-space:nowrap}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-.row{display:grid;grid-template-columns:9em 1fr 4.5em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
-.row i{display:block;height:18px;border-radius:5px;background:var(--wheat)}
-.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
-th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
-th{color:var(--mute);font-weight:500}
-.note{color:var(--mute);font-size:13px;margin-top:8px}
-input[type=number]{font:inherit;font-size:16px;width:6em;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
-.err{color:var(--poppy)}
+h2{font-size:clamp(22px,4vw,28px);margin-bottom:14px}
+main{max-width:1180px;margin:0 auto;padding:0 16px 56px}
+section{margin-top:34px;scroll-margin-top:70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.mute{color:var(--mute)}.up{color:var(--leaf)}.dn{color:var(--poppy)}
+.note{color:var(--mute);font-size:13px;margin:10px 0 0}
+button,.chip{font:inherit;font-size:15px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+button[aria-pressed=true]{background:var(--wheat);color:#2a2207;border-color:var(--wheat);font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{max-width:1180px;margin:0 auto;padding:8px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.nav .in::-webkit-scrollbar{display:none}
+.nav .chip{min-height:38px;padding:6px 13px;font-size:14px;background:transparent}
+.head{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-top:22px}
+.head h1{font-size:clamp(30px,6vw,46px)}
+.live{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.ring{width:34px;height:34px;flex:none}
+.ring circle{fill:none;stroke-width:4}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.ctrl label{display:inline-flex;gap:8px;align-items:center;font-size:15px;color:var(--mute);min-height:44px;cursor:pointer}
+.ctrl input{width:20px;height:20px;accent-color:var(--wheat)}
+</style>
+<nav class="nav" aria-label="Розділи"><div class="in">
+  <a class="chip" href="#today">Сьогодні</a><a class="chip" href="#ai">Ліміти ШІ</a><a class="chip" href="#players">Гравці</a><a class="chip" href="#path">Шлях гравця</a><a class="chip" href="#online">Онлайн і реклама</a><a class="chip" href="#all">Таблиця</a>
+</div></nav>
 <main>
-<div class="top">
-  <div><h1>Село за 1 гривню</h1><div style="color:var(--mute)">Статистика гри наживо</div></div>
-  <div class="live" aria-live="polite"><i class="dot" id="dot"></i><span id="st">Завантаження…</span></div>
+<div class="head">
+  <div><h1>Село за 1 гривню</h1><div class="mute">Статистика гри наживо</div></div>
+  <div class="live" aria-live="polite">
+    <svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" stroke="#33472a"/><circle id="rg" cx="18" cy="18" r="15" stroke="#8ccf5b" stroke-dasharray="94.2" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg>
+    <span id="st">Завантаження…</span>
+  </div>
 </div>
-<div class="bar" role="group" aria-label="Період">
-  <button data-p="1" id="p1">Сьогодні</button>
-  <button data-p="7" id="p7" aria-pressed="true">7 днів</button>
-  <button data-p="40" id="p40">40 днів</button>
-  <button id="rf">Оновити зараз</button>
-  <label class="t"><input type="checkbox" id="qa"> Показати тестові</label>
+<div class="ctrl">
+  <span class="mute" style="font-size:14px">Період:</span>
+  <button data-p="1">Сьогодні</button><button data-p="7">7 днів</button><button data-p="30">30 днів</button>
+  <button id="rf">Оновити</button>
+  <label><input type="checkbox" id="qa"> Тестові дані</label>
 </div>
 
-<section>
+<style>
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.big{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:2px}
+.big b{font-size:clamp(40px,7vw,58px);line-height:1;font-variant-numeric:tabular-nums;font-weight:700}
+.big .l{font-size:15px;color:var(--mute)}
+.big small{font-size:13px}
+.big.gold{background:var(--wheat);color:#2a2207;border-color:var(--wheat)}
+.big.gold .l,.big.gold small{color:#5a4a14}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:12px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.k b{display:block;font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}
+.k span{color:var(--mute);font-size:14px}
+.k small{display:block;font-size:12px;margin-top:2px}
+</style>
+<section id="today">
+  <div class="hero" id="hero"></div>
   <div class="kpis" id="kpis"></div>
-  <p class="note">Гравці = скільки пристроїв відкрили гру за день (кожен рахується раз на добу). Дні за часом UTC, тобто доба починається о 01:00 за Берліном.</p>
+  <p class="note" id="pnote"></p>
 </section>
 
-<section>
-  <h2>Гравці по днях</h2>
-  <div class="chart" id="chw"><svg id="ch" height="220" aria-label="Гравці по днях"></svg><div class="tip" id="tip"></div></div>
-</section>
-
-<section class="two">
-  <div><h2>Шлях гравця</h2><div id="fun"></div><p class="note">Скільки разів дійшли до кожного кроку за період.</p></div>
-  <div><h2>Звідки прийшли</h2><div id="src"></div><p class="note">За відкриттями гри. Джерело задається посиланням, наприклад ?s=tt для TikTok.</p></div>
-</section>
-
-<section class="two">
-  <div><h2>Онлайн і реклама</h2><div id="mp"></div></div>
-  <div>
-    <h2>Штучний інтелект</h2><div id="ai"></div>
-    <p class="note">Токени рахуються приблизно, за довжиною тексту. Ціна за 1 млн токенів, $:
-      вхід <input type="number" id="pin" step="0.01" min="0" value="0.10" aria-label="Ціна вхідних токенів">
-      вихід <input type="number" id="pout" step="0.01" min="0" value="0.40" aria-label="Ціна вихідних токенів">.
-      Якщо Gemini на безкоштовному плані, реально платиш 0. Дані приходять пачками, тож можуть запізнюватися.</p>
+<style>
+.ai{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.gauge{display:flex;gap:18px;align-items:center}
+.gauge svg{width:140px;height:140px;flex:none}
+.gauge .t b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.meter{height:14px;background:var(--card2);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--leaf);transition:width .6s}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px 16px;font-size:15px}
+.kv em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.warn{margin-top:12px;padding:10px 14px;border-radius:12px;background:#3a1c14;border:1px solid var(--poppy);font-size:14px;display:none}
+.plan{display:flex;gap:6px;margin:4px 0 12px;flex-wrap:wrap}
+.plan button{min-height:38px;padding:6px 13px;font-size:14px}
+.price{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute);margin-top:12px}
+.price input{font:inherit;font-size:16px;width:5.5em;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+</style>
+<section id="ai">
+  <h2>Ліміти ШІ</h2>
+  <div class="ai">
+    <div class="card">
+      <div class="gauge">
+        <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="58" fill="none" stroke="#24331a" stroke-width="14"/><circle id="gArc" cx="70" cy="70" r="58" fill="none" stroke="#8ccf5b" stroke-width="14" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="364.4" transform="rotate(-90 70 70)" style="transition:stroke-dashoffset .8s"/><text id="gPct" x="70" y="78" text-anchor="middle" fill="#f5f1dc" font-size="26" font-weight="700">0%</text></svg>
+        <div class="t"><span class="mute">Лишилось запитів сьогодні</span><b id="gLeft">—</b><span class="mute" id="gOf"></span><div class="mute" id="gReset" style="font-size:14px;margin-top:6px"></div></div>
+      </div>
+      <div class="warn" id="warn"></div>
+      <p class="note">Ліміт 4000 запитів на добу для всієї гри і 150 для одного гравця. Їх задає сервер ШІ, а лічильник скидається о 01:00 за Берліном. Гра надсилає статистику пачками по 25 запитів або коли гравець згортає гру, тому реальне використання може бути трохи більшим.</p>
+    </div>
+    <div class="card">
+      <div class="mute" style="font-size:14px">Модель: <b style="color:var(--ink)">Gemini 3.1 Flash-Lite</b>, запасна — Mistral на Cloudflare</div>
+      <div class="plan" role="group" aria-label="План Gemini"><button data-plan="free">Безкоштовний план</button><button data-plan="paid">Платний план</button></div>
+      <div class="kv" id="aiKv"></div>
+      <div class="price">Ціна за 1 млн токенів, $: вхід <input type="number" id="pin" step="0.01" min="0" aria-label="Ціна вхідних токенів"> вихід <input type="number" id="pout" step="0.01" min="0" aria-label="Ціна вихідних токенів"></div>
+      <p class="note">Токени рахуються приблизно, за довжиною тексту. Ціни Google на грудень 2026: $0.25 вхід і $1.50 вихід на платному плані, на безкоштовному 0. Ліміти безкоштовного плану Google дивись у Google AI Studio → Usage.</p>
+    </div>
   </div>
 </section>
 
-<section>
+<style>
+.chart{position:relative;padding:14px 10px 8px}
+.chart svg{display:block;width:100%}
+.tip{position:absolute;pointer-events:none;background:#0c1208;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13px;display:none;white-space:nowrap;z-index:2}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);padding:4px 8px 0}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+<section id="players">
+  <h2>Гравці по днях</h2>
+  <div class="card chart" id="chw"><svg id="ch" height="240" aria-label="Гравці та запити ШІ по днях"></svg><div class="tip" id="tip"></div>
+    <div class="leg"><span><i style="background:var(--wheat)"></i>Гравці</span><span><i style="background:var(--sky)"></i>Запити ШІ (права шкала)</span></div></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 4em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.row i{display:block;height:20px;border-radius:6px;background:var(--wheat);transition:width .6s}
+.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.row small{grid-column:2/4;margin-top:-6px;font-size:12px;color:var(--mute)}
+</style>
+<section id="path" class="two">
+  <div class="card"><h2>Шлях гравця</h2><div id="fun"></div><p class="note">Відсоток рахується від тих, хто відкрив гру.</p></div>
+  <div class="card"><h2>Звідки прийшли</h2><div id="src"></div><p class="note">Джерело береться з посилання, наприклад ?s=tt для TikTok.</p></div>
+</section>
+<section id="online" class="two">
+  <div class="card"><h2>Онлайн</h2><div id="mp"></div></div>
+  <div class="card"><h2>Реклама і гроші</h2><div id="money"></div></div>
+</section>
+
+<style>
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+th{color:var(--mute);font-weight:500}
+tbody tr:hover td{background:var(--card2)}
+</style>
+<section id="all">
   <h2>Усі події по днях</h2>
-  <div class="scroll"><table id="tb"></table></div>
+  <div class="card scroll" style="padding:4px 0"><table id="tb"></table></div>
+  <p class="note">Дні рахуються за часом UTC: доба починається о 01:00 за Берліном. Гравці = скільки пристроїв відкрили гру за день, кожен рахується раз на добу.</p>
 </section>
 </main>
 
 <script>
 {
-const API="/api/stats",EVERY=30;
+const API="/api/stats",EVERY=30,AI_DAY=4000,AI_IP=150,PRICE={free:[0,0],paid:[0.25,1.5]};
 const NAMES={open:"Гравці",start_cl:"Класична історія",start_ai:"ШІ-історія",s5:"5 ходів",s20:"20 ходів",end:"Кінцівки",reg:"Реєстрації",iap:"Покупки",ad:"Реклама",ad_mt:"Реклама за матч",gear:"Купили речі",rent:"Оренда речей",share:"Поділились",m_duel:"Дуелі",m_fight:"Бійки",m_coop:"Гра з другом",ai_req:"Запити ШІ",ai_tin:"Токени вхід",ai_tout:"Токени вихід",ai_cf:"Запасна модель"};
-const SRC={x:"Напряму",tt:"TikTok",ig:"Instagram",yt:"YouTube",fb:"Facebook",tg:"Telegram",qa:"Тести"};
-const PL={web:"сайт",and:"Android",ios:"iPhone"};
-const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),fmt=n=>Math.round(n).toLocaleString("uk-UA");
-let rows=[],users=0,per=7,left=EVERY,ok=false,last=null;
-try{const s=JSON.parse(localStorage.getItem("selo_stats_ui")||"{}");if(s.per)per=s.per;if(s.qa)$("qa").checked=true;if(s.pin!=null)$("pin").value=s.pin;if(s.pout!=null)$("pout").value=s.pout}catch(e){}
-const keep=()=>{try{localStorage.setItem("selo_stats_ui",JSON.stringify({per,qa:$("qa").checked,pin:$("pin").value,pout:$("pout").value}))}catch(e){}};
-const day=(o)=>{const d=new Date();d.setUTCDate(d.getUTCDate()-o);return d.toISOString().slice(0,10)};
-function days(n){const a=[];for(let i=n-1;i>=0;i--)a.push(day(i));return a}
-function use(){const q=$("qa").checked;return rows.filter(r=>q||!/^qa/.test(r.s))}
-function sum(list,e,from,to){let t=0;for(const r of list)if(r.e===e&&r.d>=from&&r.d<=to)t+=+r.n||0;return t}
+const SRC={x:"Напряму",tt:"TikTok",ig:"Instagram",yt:"YouTube",fb:"Facebook",tg:"Telegram",qa:"Тести"},PL={web:"сайт",and:"Android",ios:"iPhone"};
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const fmt=n=>Math.round(n).toLocaleString("uk-UA"),short=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1).replace(".",",")+" млн":n>=1e4?Math.round(n/1e3)+" тис":fmt(n);
+const usd=c=>!c?"0 (безкоштовно)":"$"+(c>=100?fmt(c):c.toFixed(c<1?3:2));
+let rows=[],users=0,per=7,plan="free",left=EVERY,ok=false,last=null;
+try{const s=JSON.parse(localStorage.getItem("selo_stats_ui")||"{}");if(s.per)per=s.per;if(s.qa)$("qa").checked=true;if(s.plan)plan=s.plan;$("pin").value=s.pin??PRICE[plan][0];$("pout").value=s.pout??PRICE[plan][1]}catch(e){$("pin").value=0;$("pout").value=0}
+const keep=()=>{try{localStorage.setItem("selo_stats_ui",JSON.stringify({per,plan,qa:$("qa").checked,pin:$("pin").value,pout:$("pout").value}))}catch(e){}};
+const day=o=>{const d=new Date();d.setUTCDate(d.getUTCDate()-o);return d.toISOString().slice(0,10)};
+const days=n=>{const a=[];for(let i=n-1;i>=0;i--)a.push(day(i));return a};
+const dm=d=>d.slice(8)+"."+d.slice(5,7);
+const use=()=>{const q=$("qa").checked;return rows.filter(r=>q||!/^qa/.test(r.s))};
+const sum=(L,e,f,t)=>{let x=0;for(const r of L)if(r.e===e&&r.d>=f&&r.d<=(t||f))x+=+r.n||0;return x};
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const players=n=>n%10===1&&n%100!==11?"гравець":[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?"гравці":"гравців";
 
 async function load(){
-  try{
-    const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:"{}",cache:"no-store"});
-    const j=await r.json();if(!j.ok)throw 0;
-    rows=j.rows||[];users=j.users||0;ok=true;last=new Date();
-  }catch(e){ok=false}
+  try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:"{}",cache:"no-store"});const j=await r.json();if(!j.ok)throw 0;rows=j.rows||[];users=j.users||0;ok=true;last=new Date()}catch(e){ok=false}
   left=EVERY;draw();
 }
 function status(){
-  const t=last?last.toLocaleTimeString("uk-UA"):"—";
-  $("dot").className="dot"+(ok?"":" err");
-  $("st").textContent=ok?`Оновлено о ${t} · наступне за ${left} с`:`Немає зв'язку з сервером · спроба за ${left} с`;
+  $("rg").style.stroke=ok?"#8ccf5b":"#e8583f";$("rg").style.strokeDashoffset=94.2*(1-left/EVERY);
+  $("st").textContent=ok?`Оновлено о ${last.toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit",second:"2-digit"})} · знову за ${left} с`:`Немає зв'язку з сервером · спроба за ${left} с`;
+  const n=new Date(),r=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+1))-n,h=Math.floor(r/36e5),m=Math.floor(r/6e4)%60;
+  $("gReset").textContent=`Ліміт оновиться через ${h} год ${m} хв`;
 }
+function delta(a,b){if(per>=30)return"";if(!b)return a?`<small class="mute">раніше не було</small>`:"";const d=Math.round((a-b)/b*100);return `<small class="${d>=0?"up":"dn"}">${d>=0?"▲ +":"▼ "}${d}% ${per===1?"до вчора":"до попередніх "+per+" днів"}</small>`}
 function draw(){
   status();
-  const L=use(),to=day(0),from=day(per-1),pf=day(per*2-1),pt=day(per);
-  const k=(e,lab,note)=>{const a=sum(L,e,from,to),b=sum(L,e,pf,pt);let ch="";
-    if(per<40){if(b)ch=`<small class="${a>=b?"up":"dn"}">${a>=b?"+":""}${fmt((a-b)/b*100)}% до попередніх ${per===1?"суток":per+" днів"}</small>`;else if(a)ch=`<small>раніше 0</small>`}
-    return `<div class="k"><b>${fmt(a)}</b><span>${esc(lab)}</span>${ch}${note?`<small>${esc(note)}</small>`:""}</div>`};
-  const stories=sum(L,"start_cl",from,to)+sum(L,"start_ai",from,to);
-  $("kpis").innerHTML=k("open","Гравці")+
-    `<div class="k"><b>${fmt(stories)}</b><span>Почали історію</span></div>`+
-    k("end","Дійшли до кінцівки")+k("ad","Переглянули рекламу")+k("iap","Покупки")+
-    `<div class="k"><b>${fmt(users)}</b><span>Акаунтів усього</span></div>`;
+  const L=use(),to=day(0),from=day(per-1),pf=day(per*2-1),pt=day(per),T=day(0);
+  const S=(e,a=from,b=to)=>sum(L,e,a,b),P=e=>sum(L,e,pf,pt);
+  const pl=S("open"),stories=S("start_cl")+S("start_ai"),storiesP=P("start_cl")+P("start_ai");
+  const [pi,po]=[+$("pin").value||0,+$("pout").value||0],cost=(i,o)=>i/1e6*pi+o/1e6*po;
+  const aiT=sum(L,"ai_req",T),tiT=sum(L,"ai_tin",T),toT=sum(L,"ai_tout",T);
+  $("hero").innerHTML=
+    `<div class="big gold"><span class="l">${per===1?"Гравців сьогодні":"Гравців за "+per+" днів"}</span><b>${fmt(pl)}</b>${delta(pl,P("open"))}</div>`+
+    `<div class="big"><span class="l">Почали історію</span><b>${fmt(stories)}</b>${delta(stories,storiesP)}</div>`+
+    `<div class="big"><span class="l">Запитів ШІ сьогодні</span><b>${fmt(aiT)}</b><small class="mute">з ${fmt(AI_DAY)} · ${short(tiT+toT)} токенів</small></div>`;
+  const k=(v,l,d)=>`<div class="k"><b>${v}</b><span>${esc(l)}</span>${d||""}</div>`;
+  $("kpis").innerHTML=k(fmt(S("end")),"Кінцівки",delta(S("end"),P("end")))+k(fmt(S("ad")),"Перегляди реклами",delta(S("ad"),P("ad")))+k(fmt(S("iap")),"Покупки",delta(S("iap"),P("iap")))+k(fmt(S("reg")),"Нові акаунти",delta(S("reg"),P("reg")))+k(fmt(users),"Акаунтів усього")+k(fmt(S("m_duel")+S("m_fight")+S("m_coop")),"Онлайн-матчі");
+  $("pnote").textContent=$("qa").checked?"Показано разом із тестовими даними.":"";
+  // ШІ
+  const used=Math.min(aiT,AI_DAY),rest=AI_DAY-used,p=used/AI_DAY;
+  $("gArc").style.strokeDashoffset=364.4*(1-p);$("gArc").style.stroke=p>.9?"#e8583f":p>.7?"#f2c14e":"#8ccf5b";
+  $("gPct").textContent=pct(used,AI_DAY)+"%";$("gLeft").textContent=fmt(rest);$("gOf").textContent=`використано ${fmt(used)} з ${fmt(AI_DAY)}`;
+  const cfT=sum(L,"ai_cf",T),w=$("warn");
+  if(aiT>=10&&cfT/aiT>.2){w.style.display="block";w.textContent=`Сьогодні ${pct(cfT,aiT)}% запитів пішли через запасну модель. Схоже, Gemini відмовляє: перевір ліміти в Google AI Studio.`}
+  else if(p>.8){w.style.display="block";w.textContent=`Використано ${pct(used,AI_DAY)}% денного ліміту. Коли закінчиться, ШІ-історії зупиняться до 01:00.`}
+  else w.style.display="none";
+  const q=S("ai_req"),ti=S("ai_tin"),tout=S("ai_tout"),c=cost(ti,tout),nd=Math.max(1,Math.min(per,new Set(L.filter(r=>r.e==="ai_req"&&r.d>=from).map(r=>r.d)).size));
+  const kv=[["Запитів за період",fmt(q)],["Токенів на вхід",fmt(ti)],["Токенів на вихід",fmt(tout)],["Токенів разом",fmt(ti+tout)],["Через запасну модель",fmt(S("ai_cf"))+(q?` (${pct(S("ai_cf"),q)}%)`:"")],["Токенів на 1 запит",q?fmt((ti+tout)/q):"—"],["Ціна за період",usd(c)],["Ціна сьогодні",usd(cost(tiT,toT))],["Прогноз на місяць",usd(c/nd*30)],["Ціна 1 запиту",q&&c?"$"+(c/q).toFixed(5):q?usd(0):"—"],["Повний ліміт на день коштував би",q?usd(c/q*AI_DAY):"—"]];
+  $("aiKv").innerHTML=kv.map(([a,b])=>`<span>${esc(a)}</span><em>${esc(b)}</em>`).join("");
+  document.querySelectorAll("[data-plan]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.plan===plan));
   chart(L);
-  const fn=[["open","Відкрили гру"],["start","Почали історію"],["s5","5 ходів"],["s20","20 ходів"],["end","Кінцівка"]].map(([e,l])=>[l,e==="start"?stories:sum(L,e,from,to)]);
-  bars("fun",fn);
-  const bs={};for(const r of L)if(r.e==="open"&&r.d>=from&&r.d<=to){const[s,p]=String(r.s).split("_");const key=(SRC[s]||s)+" · "+(PL[p]||p||"?");bs[key]=(bs[key]||0)+(+r.n||0)}
-  bars("src",Object.entries(bs).sort((a,b)=>b[1]-a[1]));
-  bars("mp",[["Дуелі","m_duel"],["Бійки","m_fight"],["Гра з другом","m_coop"],["Реклама за матч","ad_mt"],["Реклама загалом","ad"],["Оренда речей","rent"],["Купили речі","gear"],["Поділились","share"]].map(([l,e])=>[l,sum(L,e,from,to)]));
-  const q=sum(L,"ai_req",from,to),ti=sum(L,"ai_tin",from,to),tout=sum(L,"ai_tout",from,to),cf=sum(L,"ai_cf",from,to);
-  const cost=ti/1e6*(+$("pin").value||0)+tout/1e6*(+$("pout").value||0);
-  $("ai").innerHTML=[["Запити",fmt(q)],["Токени на вхід",fmt(ti)],["Токени на вихід",fmt(tout)],["Через запасну модель",fmt(cf)+(q?` (${fmt(cf/q*100)}%)`:"")],["Приблизна ціна","$"+cost.toFixed(cost<1?3:2)],["Ціна на 1 запит",q?"$"+(cost/q).toFixed(4):"—"]].map(([a,b])=>`<div class="row" style="grid-template-columns:1fr auto"><span>${esc(a)}</span><em>${esc(b)}</em></div>`).join("");
+  const fn=[["Відкрили гру",pl],["Почали історію",stories],["5 ходів",S("s5")],["20 ходів",S("s20")],["Кінцівка",S("end")]];
+  bars("fun",fn,pl);
+  const bs={};for(const r of L)if(r.e==="open"&&r.d>=from&&r.d<=to){const[s,pp]=String(r.s).split("_");const key=(SRC[s]||s)+" · "+(PL[pp]||pp||"?");bs[key]=(bs[key]||0)+(+r.n||0)}
+  bars("src",Object.entries(bs).sort((a,b)=>b[1]-a[1]),pl);
+  bars("mp",[["Дуелі",S("m_duel")],["Бійки",S("m_fight")],["Гра з другом",S("m_coop")],["Поділились грою",S("share")]]);
+  bars("money",[["Реклама загалом",S("ad")],["Реклама за матч",S("ad_mt")],["Оренда речей",S("rent")],["Купили речі",S("gear")],["Покупки",S("iap")]]);
   table(L);
 }
-function bars(id,list){
+function bars(id,list,base){
   const m=Math.max(1,...list.map(x=>x[1]));
-  $(id).innerHTML=list.length?list.map(([l,v])=>`<div class="row"><span>${esc(l)}</span><i style="width:${Math.max(v?2:0,v/m*100)}%"></i><em>${fmt(v)}</em></div>`).join(""):`<p class="note">За цей період даних немає.</p>`;
+  $(id).innerHTML=list.length?list.map(([l,v])=>`<div class="row"><span>${esc(l)}</span><i style="width:${v?Math.max(2,v/m*100):0}%"></i><em>${fmt(v)}</em>${base&&v!==base&&v<=base?`<small>${pct(v,base)}%</small>`:""}</div>`).join(""):`<p class="note">За цей період даних немає.</p>`;
 }
 function chart(L){
-  const svg=$("ch"),W=svg.clientWidth||600,H=220,P={l:34,r:8,t:12,b:26},D=days(Math.max(per,7));
-  const v=D.map(d=>sum(L,"open",d,d)),m=Math.max(4,...v),bw=(W-P.l-P.r)/D.length;
-  const y=n=>P.t+(H-P.t-P.b)*(1-n/m);let s="";
-  for(const g of [0,.5,1]){const n=Math.round(m*g);s+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(n)}" y2="${y(n)}" stroke="#33472a"/><text x="${P.l-6}" y="${y(n)+4}" fill="#a7b394" font-size="12" text-anchor="end">${n}</text>`}
-  const step=Math.ceil(D.length/8);
-  D.forEach((d,i)=>{const x=P.l+i*bw,h=H-P.b-y(v[i]),inP=i>=D.length-per;
-    s+=`<rect data-i="${i}" x="${x+bw*.12}" y="${y(v[i])}" width="${bw*.76}" height="${Math.max(h,v[i]?2:0)}" rx="3" fill="${inP?"#f2c14e":"#5b6b45"}"/>`;
-    if(i%step===0||i===D.length-1)s+=`<text x="${x+bw/2}" y="${H-8}" fill="#a7b394" font-size="12" text-anchor="middle">${d.slice(8)}.${d.slice(5,7)}</text>`});
+  const svg=$("ch"),W=svg.clientWidth||600,H=240,P={l:30,r:38,t:12,b:26},D=days(Math.max(per,14));
+  const v=D.map(d=>sum(L,"open",d)),a=D.map(d=>sum(L,"ai_req",d)),m=Math.max(4,...v),ma=Math.max(10,...a),bw=(W-P.l-P.r)/D.length;
+  const y=n=>P.t+(H-P.t-P.b)*(1-n/m),ya=n=>P.t+(H-P.t-P.b)*(1-n/ma);let s="";
+  for(const g of [0,.5,1]){s+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(m*g)}" y2="${y(m*g)}" stroke="#2b3c23"/><text x="${P.l-6}" y="${y(m*g)+4}" fill="#a9b596" font-size="11" text-anchor="end">${Math.round(m*g)}</text><text x="${W-P.r+6}" y="${ya(ma*g)+4}" fill="#6fb7d9" font-size="11">${short(ma*g)}</text>`}
+  const step=Math.ceil(D.length/(W<500?5:9));
+  D.forEach((d,i)=>{const x=P.l+i*bw,inP=i>=D.length-per;
+    s+=`<rect x="${x+bw*.14}" y="${y(v[i])}" width="${bw*.72}" height="${Math.max(H-P.b-y(v[i]),v[i]?2:0)}" rx="4" fill="${inP?"#f2c14e":"#4d5c39"}"/>`;
+    if(i%step===0||i===D.length-1)s+=`<text x="${x+bw/2}" y="${H-8}" fill="#a9b596" font-size="11" text-anchor="middle">${dm(d)}</text>`});
+  s+=`<polyline fill="none" stroke="#6fb7d9" stroke-width="2.5" stroke-linejoin="round" points="${a.map((n,i)=>`${P.l+i*bw+bw/2},${ya(n)}`).join(" ")}"/>`;
+  a.forEach((n,i)=>{if(n)s+=`<circle cx="${P.l+i*bw+bw/2}" cy="${ya(n)}" r="3.5" fill="#6fb7d9"/>`});
   s+=`<rect id="hov" x="${P.l}" y="0" width="${W-P.l-P.r}" height="${H}" fill="transparent"/>`;
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=s;
-  const tip=$("tip"),hv=$("hov");
+  const tip=$("tip");
   const show=e=>{const r=svg.getBoundingClientRect(),i=Math.min(D.length-1,Math.max(0,Math.floor((e.clientX-r.left-P.l)/bw)));
-    tip.textContent=`${D[i].slice(8)}.${D[i].slice(5,7)}: ${v[i]} гравц${v[i]%10===1&&v[i]%100!==11?"ь":"ів"}`;tip.style.display="block";
-    const tx=Math.min(r.width-tip.offsetWidth-4,Math.max(4,P.l+i*bw+bw/2-tip.offsetWidth/2+14));tip.style.left=tx+"px";tip.style.top="4px"};
-  hv.addEventListener("pointermove",show);hv.addEventListener("pointerleave",()=>tip.style.display="none");
+    tip.innerHTML=`<b>${dm(D[i])}</b><br>${v[i]} ${players(v[i])}<br><span style="color:#6fb7d9">${fmt(a[i])} запитів ШІ</span>`;tip.style.display="block";
+    tip.style.left=Math.min(r.width-tip.offsetWidth,Math.max(0,P.l+i*bw+bw/2-tip.offsetWidth/2+10))+"px";tip.style.top="6px"};
+  $("hov").addEventListener("pointermove",show);$("hov").addEventListener("pointerdown",show);$("hov").addEventListener("pointerleave",()=>tip.style.display="none");
 }
 function table(L){
-  const D=days(per).reverse(),ev=Object.keys(NAMES).filter(e=>L.some(r=>r.e===e));
-  $("tb").innerHTML=`<thead><tr><th>Подія</th>${D.map(d=>`<th>${d.slice(8)}.${d.slice(5,7)}</th>`).join("")}${per>1?"<th>Разом</th>":""}</tr></thead><tbody>`+
-    ev.map(e=>{const c=D.map(d=>sum(L,e,d,d));return `<tr><td>${esc(NAMES[e])}</td>${c.map(n=>`<td>${n?fmt(n):"·"}</td>`).join("")}${per>1?`<td><b>${fmt(c.reduce((a,b)=>a+b,0))}</b></td>`:""}</tr>`}).join("")+"</tbody>";
+  const D=days(per).reverse(),ev=Object.keys(NAMES).filter(e=>L.some(r=>r.e===e&&r.d>=D[D.length-1]));
+  $("tb").innerHTML=`<thead><tr><th>Подія</th>${per>1?"<th>Разом</th>":""}${D.map(d=>`<th>${dm(d)}</th>`).join("")}</tr></thead><tbody>`+
+    (ev.length?ev.map(e=>{const c=D.map(d=>sum(L,e,d));return `<tr><td>${esc(NAMES[e])}</td>${per>1?`<td><b>${short(c.reduce((x,y)=>x+y,0))}</b></td>`:""}${c.map(n=>`<td>${n?short(n):"·"}</td>`).join("")}</tr>`}).join(""):`<tr><td class="mute">За цей період подій немає</td></tr>`)+"</tbody>";
 }
-document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{per=+b.dataset.p;document.querySelectorAll("[data-p]").forEach(x=>x.setAttribute("aria-pressed",x===b));keep();draw()}));
-document.querySelectorAll("[data-p]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.p===per));
+document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{per=+b.dataset.p;sync();keep();draw()}));
+const sync=()=>document.querySelectorAll("[data-p]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.p===per));sync();
+document.querySelectorAll("[data-plan]").forEach(b=>b.addEventListener("click",()=>{plan=b.dataset.plan;$("pin").value=PRICE[plan][0];$("pout").value=PRICE[plan][1];keep();draw()}));
 $("rf").addEventListener("click",load);
 for(const id of ["qa","pin","pout"])$(id).addEventListener("input",()=>{keep();draw()});
-new ResizeObserver(()=>rows.length&&chart(use())).observe($("chw"));
+const ro=new ResizeObserver(()=>rows.length&&chart(use()));ro.observe($("chw"));
 setInterval(()=>{if(document.hidden)return;left--;if(left<=0)load();else status()},1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&left<EVERY-5)load()});
 load();
