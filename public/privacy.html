@@ -4,52 +4,62 @@
 
 <section class="l on" id="l0">
 <h1>Політика конфіденційності</h1>
-<p>Розробник: Babai Games.</p>
-<p>Гра «Село за 1 гривню» (далі — «гра»). Остання редакція: 17 грудня 2026.</p>
+<p>Розробник: Babai Games. Контакт: <a href="mailto:babaigamessupport@gmail.com">babaigamessupport@gmail.com</a>.</p>
+<p>Гра «Село за 1 гривню» (далі — «гра»): вебсайт selo.mr-ivan3356.workers.dev і застосунки для Android та iOS. Остання редакція: 21 грудня 2026.</p>
 <h2>Коротко</h2>
-<p>Ми не просимо пошти чи телефону і не продаємо дані. Без акаунта прогрес зберігається лише на вашому пристрої. Акаунт необов'язковий: він потрібен, щоб прогрес не зник після видалення гри.</p>
-<h2>Акаунт (необов'язково)</h2>
-<p>Якщо ви створите акаунт, на нашому сервері (Cloudflare Workers KV) зберігаються: ваш нік, пароль у вигляді незворотного хешу (PBKDF2, сам пароль ми не знаємо), дата створення та копія ігрового прогресу (монети, рівень, кінцівки, досягнення, ім'я та вигляд героя). Для захисту від підбору пароля сервер тимчасово (до 15 хвилин) рахує спроби входу з IP-адреси. Ваш нік, рівень і вигляд героя бачать інші гравці в рейтингу. Видалити акаунт і всі ці дані можна в грі: Налаштування → Акаунт → «Видалити акаунт». Дані видаляються одразу й назавжди.</p>
-<h2>Що зберігається на пристрої</h2>
-<p>Прогрес гри, налаштування (мова, звук, голос), ім'я та вигляд вашого героя, дані входу в акаунт (якщо ви увійшли), список відкритих досягнень, а також ваші скарги на сцени. Це локальні дані застосунку; їх можна стерти, видаливши застосунок або очистивши його дані.</p>
-<h2>Що передається в інтернет</h2>
-<p>Режим «Нова історія з ШІ» генерує сцени за допомогою мовної моделі. Для цього на наш сервер (Cloudflare Workers) надсилається текстовий запит: ваша тема історії, останні вибори в грі, імена вигаданих персонажів та ім'я вашого героя, якщо ви його ввели. Сервер передає запит моделі Cloudflare Workers AI і повертає текст сцени. Ми не зберігаємо зміст запитів і відповідей. Щоб обмежити зловживання, сервер веде технічний лічильник запитів за IP-адресою на добу.</p>
-<p>Не вводьте в тему історії чи в ім'я героя особисті дані (адреси, телефони, документи).</p>
-<h2>Скарги на контент</h2>
-<p>Кнопка «Поскаржитися на сцену» надсилає на сервер категорію скарги та текст сцени без жодних ідентифікаторів. Ми використовуємо це, щоб покращувати правила безпеки генерації.</p>
-<h2>Діти</h2>
-<p>Гра не призначена для збирання даних про дітей. Режими «Чорний гумор» і «Жорсткий» доступні лише після підтвердження, що гравцю є 18 років.</p>
-<h2>Реклама та покупки</h2>
-<p>У грі є реклама за винагороду (Google AdMob) і покупки через Google Play. Google може використовувати рекламний ідентифікатор пристрою; у ЄС перед показом запитується згода. Ми не отримуємо ваших платіжних даних.</p>
-<h2>Треті сторони</h2>
-<p>Cloudflare, Inc. (хостинг, Workers AI): <a href="https://www.cloudflare.com/privacypolicy/">cloudflare.com/privacypolicy</a>. Шрифти завантажуються з Google Fonts.</p>
-<h2>Ваші права</h2>
-<p>Локальні дані можна стерти, видаливши застосунок. Акаунт і його дані можна видалити в грі (Налаштування → Акаунт) або написавши нам з ніком акаунта. З питань пишіть: <a href="mailto:babaigamessupport@gmail.com">babaigamessupport@gmail.com</a>.</p>
+<p>Ми не просимо пошту, телефон чи справжнє ім'я і не продаємо дані. Без акаунта прогрес зберігається лише на вашому пристрої. Тексти, які ви пишете в ШІ-режимах, надсилаються моделі штучного інтелекту, щоб створити відповідь, і ми їх не зберігаємо.</p>
+<h2>1. Дані на вашому пристрої</h2>
+<p>У пам'яті застосунку (або браузера) зберігаються: прогрес гри, налаштування (мова, звук, голос, «Живий світ», «Дорослий контент»), ім'я та вигляд героя, відкриті кінцівки й досягнення, лічильники щоденних лімітів, випадковий ідентифікатор пристрою для гри з другом, дані входу в акаунт (якщо ви увійшли), ваші скарги на сцени. Також кешуються файли гри (картинки, шрифт), щоб вона працювала без інтернету. Усе це стирається, якщо видалити застосунок або очистити дані сайту.</p>
+<h2>2. Акаунт (необов'язково)</h2>
+<p>Якщо ви створите акаунт, на нашому сервері (Cloudflare Workers і база даних Cloudflare D1) зберігаються: нік, пароль у вигляді незворотного хешу (PBKDF2; самого пароля ми не знаємо), дата створення, копія ігрового прогресу, рівень (досвід) і вигляд героя, а також дані запрошень друзів (ваш реферальний код і кількість запрошених). Нік, рівень і вигляд героя бачать інші гравці в рейтингу. Видалити акаунт і всі ці дані можна в грі: Налаштування → Акаунт → «Видалити акаунт». Дані видаляються одразу й назавжди.</p>
+<h2>3. Гра з другом онлайн</h2>
+<p>Для кімнати на сервері зберігаються: код кімнати, випадкові ідентифікатори пристроїв гравців, їхні ігрові імена та номер портрета героя, стан спільної історії, дії, які гравці написали в раунді, та час останньої активності. Ці дані бачить другий гравець кімнати. Кімнати, неактивні понад 3 дні, періодично автоматично видаляються з сервера.</p>
+<h2>4. Штучний інтелект</h2>
+<p>У ШІ-режимах (нова історія, власні дії, гра з другом, дуель і бійка) на наш сервер надсилається текстовий запит: тема історії, правила кімнати, останні події та вибори, ігрові імена й опис зовнішності героїв, а також текст, який ви ввели. Сервер передає запит моделі Google Gemini (Google LLC), а якщо вона недоступна — моделі Cloudflare Workers AI, і повертає текст. Ми не зберігаємо зміст запитів і відповідей. Обробка в Google і Cloudflare відбувається за їхніми правилами (посилання нижче). Функція «Жива озвучка» (за замовчуванням вимкнена) так само надсилає текст сцени для озвучення. Не пишіть у грі особисті дані: адреси, телефони, номери документів.</p>
+<h2>5. Технічні дані й захист від зловживань</h2>
+<p>Як і будь-який сайт, сервер обробляє IP-адресу вашого запиту. Для захисту від підбору паролів, спаму й перевищення лімітів ШІ сервер тимчасово рахує запити з IP-адреси: лічильники входу, реєстрації та кімнат зберігаються до 15 хвилин, денний лічильник ШІ — до доби. IP-адреси ми не продаємо і не використовуємо для реклами.</p>
+<h2>6. Анонімна статистика</h2>
+<p>Гра надсилає знеособлені лічильники подій без ідентифікаторів користувача: відкриття гри, початок історії чи матчу, кінцівки, перегляди реклами, покупки, кількість запитів до ШІ та їхній приблизний обсяг, а також звідки прийшов гравець (наприклад, TikTok) і платформа (сайт, Android, iOS). На сервері зберігаються лише суми за день.</p>
+<h2>7. Скарги на контент</h2>
+<p>Кнопка «Поскаржитися на сцену» надсилає категорію скарги й текст сцени без ідентифікаторів. Це допомагає покращувати правила безпеки.</p>
+<h2>8. Реклама та покупки</h2>
+<p>У застосунках є реклама за винагороду (Google AdMob): ви самі вирішуєте, чи дивитися її. Google може використовувати рекламний ідентифікатор пристрою; у ЄС перед показом запитується згода, а на iOS — дозвіл на відстеження (App Tracking Transparency). Покупки й підписки обробляють Google Play та Apple App Store; ми не отримуємо ваших платіжних даних, лише підтвердження покупки.</p>
+<h2>9. Діти та дорослий контент</h2>
+<p>Гра не призначена для збирання даних про дітей. Режим «Чорний гумор» доступний після підтвердження, що гравцю є 18 років, а «Жорсткий 18+» (мат, жорстокість, згадки про секс між дорослими персонажами) — лише після ввімкнення «Дорослого контенту» в налаштуваннях і такого ж підтвердження.</p>
+<h2>10. Треті сторони</h2>
+<p>Cloudflare, Inc. (хостинг, база даних, Workers AI): <a href="https://www.cloudflare.com/privacypolicy/">cloudflare.com/privacypolicy</a>. Google LLC (Gemini API, AdMob, Google Play): <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>. Apple Inc. (App Store, на iOS): <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>. Код гри розміщено на GitHub, Inc.</p>
+<h2>11. Ваші права</h2>
+<p>Ви можете видалити локальні дані, видаливши застосунок, а акаунт — у грі або листом на нашу пошту з ніком акаунта. Ви також можете запитати, які дані про ваш акаунт ми зберігаємо, або виправити їх. Якщо ви в ЄС, ви маєте права за GDPR, зокрема подати скаргу до наглядового органу. Зміни цієї політики ми публікуємо на цій сторінці з новою датою.</p>
 </section>
 
 <section class="l" id="l1">
 <h1>Privacy policy</h1>
-<p>Developer: Babai Games.</p>
-<p>The game "Village for 1 Hryvnia" (the "game"). Last updated: 17 December 2026.</p>
+<p>Developer: Babai Games. Contact: <a href="mailto:babaigamessupport@gmail.com">babaigamessupport@gmail.com</a>.</p>
+<p>The game "Village for 1 Hryvnia" (the "game"): the website selo.mr-ivan3356.workers.dev and the Android and iOS apps. Last updated: 21 December 2026.</p>
 <h2>In short</h2>
-<p>We do not ask for email or phone number and we do not sell data. Without an account your progress is stored only on your device. An account is optional: it keeps your progress if you delete the game.</p>
-<h2>Account (optional)</h2>
-<p>If you create an account, our server (Cloudflare Workers KV) stores your nickname, your password as an irreversible hash (PBKDF2, we never know the password itself), the creation date and a copy of your game progress (coins, level, endings, achievements, hero name and look). To stop password guessing, the server temporarily (up to 15 minutes) counts login attempts per IP address. Other players can see your nickname, level and hero look on the leaderboard. You can delete the account and all of this data in the game: Settings → Account → "Delete account". It is deleted immediately and permanently.</p>
-<h2>Stored on your device</h2>
-<p>Game progress, settings (language, sound, voice), your hero's name and look, your account login (if you logged in), unlocked achievements and your content reports. This is local app data; delete the app or clear its data to remove it.</p>
-<h2>Sent over the internet</h2>
-<p>The "New AI story" mode generates scenes with a language model. For that, a text request is sent to our server (Cloudflare Workers): your story theme, your recent choices, the names of fictional characters and your hero's name if you entered one. The server forwards the request to Cloudflare Workers AI and returns the scene text. We do not store the content of requests or replies. To limit abuse, the server keeps a technical per-IP request counter per day.</p>
-<p>Please do not put personal data (addresses, phone numbers, documents) into the story theme or hero name.</p>
-<h2>Content reports</h2>
-<p>The "Report this scene" button sends the report category and the scene text to the server, with no identifiers. We use it to improve generation safety rules.</p>
-<h2>Children</h2>
-<p>The game does not knowingly collect data about children. "Dark humor" and "Gritty" modes are available only after the player confirms they are 18 or older.</p>
-<h2>Ads and purchases</h2>
-<p>The game shows optional rewarded ads (Google AdMob) and sells purchases via Google Play. Google may use the device advertising ID; in the EEA we ask for consent first. We never receive your payment details.</p>
-<h2>Third parties</h2>
-<p>Cloudflare, Inc. (hosting, Workers AI): <a href="https://www.cloudflare.com/privacypolicy/">cloudflare.com/privacypolicy</a>. Fonts are loaded from Google Fonts.</p>
-<h2>Your rights</h2>
-<p>Local data is removed when you delete the app. You can delete your account and its data in the game (Settings → Account) or by emailing us with your nickname. Questions: <a href="mailto:babaigamessupport@gmail.com">babaigamessupport@gmail.com</a>.</p>
+<p>We don't ask for your email, phone number or real name, and we don't sell data. Without an account, your progress stays on your device only. Text you write in the AI modes is sent to an AI model to create a reply, and we don't store it.</p>
+<h2>1. Data on your device</h2>
+<p>The app (or browser) stores: game progress, settings (language, sound, voice, "Living world", "Adult content"), your hero's name and look, unlocked endings and achievements, daily limit counters, a random device ID for playing with a friend, account login data (if you signed in) and your scene reports. Game files (images, font) are also cached so the game works offline. All of this is erased when you delete the app or clear the site data.</p>
+<h2>2. Account (optional)</h2>
+<p>If you create an account, our server (Cloudflare Workers and the Cloudflare D1 database) stores: your nickname, your password as an irreversible hash (PBKDF2; we never know the password itself), the creation date, a copy of your game progress, your level (experience) and hero look, and friend-invite data (your referral code and number of invited friends). Other players can see your nickname, level and hero look on the leaderboard. You can delete your account and all of this data in the game: Settings → Account → "Delete account". The data is removed immediately and permanently.</p>
+<h2>3. Playing with a friend online</h2>
+<p>For a room, the server stores: the room code, random device IDs of the players, their in-game names and hero portrait number, the state of the shared story, the actions players wrote in a round, and the time of last activity. The other player in the room can see this data. Rooms inactive for more than 3 days are periodically deleted from the server automatically.</p>
+<h2>4. Artificial intelligence</h2>
+<p>In the AI modes (new story, your own moves, playing with a friend, duel and fight), a text request is sent to our server: the story theme, room rules, recent events and choices, in-game names and descriptions of the heroes' looks, and the text you typed. The server passes the request to Google Gemini (Google LLC), or to Cloudflare Workers AI if Gemini is unavailable, and returns the text. We don't store the content of requests or replies. Google and Cloudflare process it under their own policies (links below). The "Natural AI voice" feature (off by default) likewise sends the scene text to be voiced. Please don't type personal data into the game: addresses, phone numbers, document numbers.</p>
+<h2>5. Technical data and abuse protection</h2>
+<p>Like any website, the server processes the IP address of your request. To protect against password guessing, spam and exceeding AI limits, the server temporarily counts requests per IP address: login, registration and room counters are kept for up to 15 minutes, the daily AI counter for up to a day. We don't sell IP addresses or use them for advertising.</p>
+<h2>6. Anonymous statistics</h2>
+<p>The game sends de-identified event counters with no user identifiers: game opened, story or match started, endings, ad views, purchases, number of AI requests and their approximate size, plus where the player came from (for example TikTok) and the platform (website, Android, iOS). The server stores only daily totals.</p>
+<h2>7. Content reports</h2>
+<p>The "Report this scene" button sends the report category and the scene text with no identifiers. This helps us improve safety rules.</p>
+<h2>8. Ads and purchases</h2>
+<p>The apps include rewarded ads (Google AdMob): you choose whether to watch them. Google may use your device's advertising ID; in the EU, consent is requested before ads are shown, and on iOS, tracking permission (App Tracking Transparency). Purchases and subscriptions are handled by Google Play and the Apple App Store; we never receive your payment details, only a purchase confirmation.</p>
+<h2>9. Children and adult content</h2>
+<p>The game is not designed to collect data about children. The "Dark humor" mode is available after confirming the player is 18 or older, and "Hard 18+" (swearing, brutality, mentions of sex between adult characters) only after turning on "Adult content" in settings and the same confirmation.</p>
+<h2>10. Third parties</h2>
+<p>Cloudflare, Inc. (hosting, database, Workers AI): <a href="https://www.cloudflare.com/privacypolicy/">cloudflare.com/privacypolicy</a>. Google LLC (Gemini API, AdMob, Google Play): <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>. Apple Inc. (App Store, on iOS): <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>. The game's code is hosted on GitHub, Inc.</p>
+<h2>11. Your rights</h2>
+<p>You can delete local data by deleting the app, and your account in the game or by emailing us with your account nickname. You can also ask what data we store about your account, or correct it. If you are in the EU, you have rights under the GDPR, including the right to lodge a complaint with a supervisory authority. We publish changes to this policy on this page with a new date.</p>
 </section>
 <script>function L(i){document.getElementById("l0").className="l"+(i?"":" on");document.getElementById("l1").className="l"+(i?" on":"");document.documentElement.lang=i?"en":"uk"}if(!/^uk/i.test(navigator.language))L(1)</script>
 </main></body></html>
