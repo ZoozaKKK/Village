@@ -469,8 +469,16 @@ const L=k=>{try{return localStorage.getItem(k)||""}catch(e){return""}};
 const J=t=>{t=String(t).replace(/```json|```/g,"");return JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1))};
 const TO=ms=>{try{if(AbortSignal.timeout)return AbortSignal.timeout(ms)}catch(e){}const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};window.__TO=TO;
 const LRULE="\nLANGUAGE RULE: the Ukrainian text must be correct literary Ukrainian. Never use Russian letters (ы, э, ъ, ё), Russian words or surzhyk (for example write «те» not «то» as a pronoun, «гарячий» not «горячий», «теж» not «тоже», «звісно» not «конечно», «зараз» not «щас»).";
-async function ask(pr){pr=String(pr)+LRULE;if(PROXY){let r;try{r=await fetch(PROXY,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({prompt:pr}),signal:TO(30000)})}catch(e){throw{code:/abort|timeout/i.test(String(e&&e.name)+String(e))?"timeout":"network",message:String(e)}}
-  if(r.status===429)throw{code:"rate_limited",message:"429"};if(!r.ok)throw{code:"api_error",message:""+r.status};const j=await r.json(),tx=String(j.text||"");try{window.__aiStat&&window.__aiStat(pr.length,tx.length,r.headers.get("x-model")||"")}catch(e){}
+function DEVID(){let d=LSg("selo_dev","");if(!/^[0-9a-f]{32}$/.test(d)){d=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,"0")).join("");LSs("selo_dev",d)}return d}
+async function ask(pr){pr=String(pr)+LRULE;if(PROXY){
+  // Один id на весь виклик: повтори після таймауту не списують другу сцену (сервер віддає готовий текст)
+  const rid=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,"0")).join("");
+  const h={"content-type":"application/json","x-selo-dev":DEVID(),"x-selo-req":rid};const a=ACC();if(a&&a.token)h.authorization="Bearer "+a.token;
+  let r;for(let i=0;;i++){try{r=await fetch(PROXY,{method:"POST",headers:h,body:JSON.stringify({prompt:pr}),signal:TO(30000)})}
+    catch(e){const to=/abort|timeout/i.test(String(e&&e.name)+String(e));if(to&&i<2){await new Promise(z=>setTimeout(z,1500));continue}throw{code:to?"timeout":"network",message:String(e)}}
+    if(r.status===409&&i<20){await new Promise(z=>setTimeout(z,3000));continue}
+    break}
+  if(r.status===429)throw{code:"rate_limited",message:"429",scope:r.headers.get("x-limit-scope")||""};if(!r.ok)throw{code:"api_error",message:""+r.status};const j=await r.json(),tx=String(j.text||"");try{window.__aiStat&&window.__aiStat(pr.length,tx.length,r.headers.get("x-model")||"")}catch(e){}
   return tx}
   const key=L("selo_key"),prov=L("selo_prov")||"openai";if(!key)throw{code:"no_key",message:"no key"};
   const model=L("selo_model")||(prov==="anthropic"?"claude-haiku-5-5":"gpt-4o-mini");let r;
@@ -574,7 +582,7 @@ const FR=()=>Object.keys(st.f).filter(k=>k.slice(0,3)==="fr_").length;
 // ===== Налаштування монетизації: заповни, коли буде готово =====
 const CFG={
  adClient:"",            // код AdSense, напр. "ca-pub-1234567890" (порожньо = реклама вимкнена)
- donate:"",              // посилання на банку Monobank / PayPal / Ko-fi (порожньо = кнопка прихована)
+ donate:"https://send.monobank.ua/jar/3S91UTMahX",              // посилання на банку Monobank / PayPal / Ko-fi (порожньо = кнопка прихована)
  packs:[["coins_500",500,"0,99 €"],["coins_1500",1500,"1,99 €"],["coins_4000",4000,"4,99 €"]],
  premSku:"premium",premPrice:"2,99 €",starterSku:"starter_pack",starterPrice:"1,99 €",starterCoins:2500,starterGear:"ninja",
  cusSku:"custom_sub",cusPrice:"10 €",cusSkuWeek:"custom_week",cusPriceWeek:"1,99 €",cusSkuYear:"custom_year",cusPriceYear:"29,99 €",cusPricePromo:"4,99 €",cusSkuPromo:"custom_sub_499",promoDisc:"54060d16ed0237e9e06c58f5229b86079fe8c187c12f8f2887eb8ed4f39a94e4",aiSub:300,promo:"cb7dac24d42c8a56370209b4034c5789eaee1cccf6077e8f43f99ccccd2b2dbc",
@@ -1418,7 +1426,52 @@ function settings(){document.getElementById("stg")&&document.getElementById("stg
  ${window.__purl?`<div class=tgs style="margin-top:0">${tg2("tHD()",HDon,"✨ "+T("Жива озвучка (ШІ-голос)|Natural AI voice"))}</div>`:""}
  ${sy?`<label class=sl2>${T("Голос озвучення|Voice")}</label><select id=vs style="width:100%" onchange="setVoice(this.value)"><option value="">${T("Авто: найкращий на пристрої|Auto: best on this device")}</option>${vs.map(v=>`<option value="${esc(v.name)}" ${cur===v.name?"selected":""}>${esc(v.name)}</option>`).join("")}</select><button class=mb style="margin:10px 0 0;padding:12px" onclick="speakTest()"><span class=ic>▶</span><span class=tx>${T("Послухати голос|Test the voice")}<small>${vs.length?T("Обери приємніший зі списку|Pick the one that sounds best"):T("Голосів немає: додай українську мову в налаштуваннях телефона (Синтез мовлення)|No voices: install Ukrainian in phone settings (Text-to-speech)")}</small></span></button>`:""}
  <label class=sl2>${T("Акаунт|Account")}</label><button class=mb style="margin:0;padding:12px" onclick="this.closest('.ov').remove();accUI()"><span class=ic>☁️</span><span class=tx>${ACC()?esc(ACC().nick):T("Створити акаунт або увійти|Create an account or log in")}<small>${ACC()?accStT():T("Щоб прогрес не зник після видалення гри|So your progress survives deleting the game")}</small></span></button>
+ <label class=sl2>${T("Промокод|Promo code")}</label><div style="display:flex;gap:6px;margin:0 0 8px"><input id="pcode" placeholder="🎟 ${T("Введіть код|Enter code")}" autocomplete="off" maxlength="32" style="flex:1;min-width:0;border-radius:12px;border:1px solid #ffffff22;background:#1f2538;color:#f4efe0;font:inherit;padding:10px;-webkit-user-select:text;user-select:text"><button class=sm onclick="promoRedeem()">OK</button></div><label class=sl2>${T("Розробник|Developer")}</label><button class=mb style="margin:0;padding:12px" onclick="this.closest('.ov').remove();ideaOpen()"><span class=ic>💡</span><span class=tx>${T("Запропонувати ідею|Suggest an idea")}<small>${T("Що додати в село? Ми читаємо кожну ідею|What should the village get? We read every idea")}</small></span></button>${CFG.donate&&!IOS()?`<button class=mb style="margin:8px 0 0;padding:12px" onclick="window.open(CFG.donate,'_blank','noopener')"><span class=ic>❤️</span><span class=tx>${T("Підтримати розробника|Support the developer")}<small>${T("Донат напряму авторові|A direct donation to the author")}</small></span></button>`:""}
  <button class=c style="text-align:center;margin-top:12px" onclick="this.closest('.ov').remove();draw()">${T("Готово|Done")}</button></div>`;document.body.appendChild(el)}
+// ===== Запропонувати ідею (надсилається власнику, на сторінку статистики) =====
+async function promoRedeem(){const i=document.getElementById("pcode"),v=((i&&i.value)||"").trim();if(!v)return;const a=ACC();if(!a||!a.token){toast(T("Спочатку увійдіть в акаунт|Log in to your account first"));return}const j=await accReq("promo",{code:v},a.token);if(j&&j.ok){if(i)i.value="";toast("🎟 "+T("Додано "+j.scenes+" сцен|Added "+j.scenes+" scenes"));return}const m={used:T("Цей код ви вже активували|You have already used this code"),gone:T("Ліміт активацій вичерпано|This code has run out"),bad:T("Невірний код|Invalid code"),rate:T("Забагато спроб, спробуйте пізніше|Too many attempts, try later")};toast((j&&m[j.e])||T("Не вдалося активувати|Could not activate"))}
+function ideaOpen(){
+ document.getElementById("idq")&&document.getElementById("idq").remove();
+ const d=document.createElement("div");d.className="ov";d.id="idq";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","idqh");
+ const nick=(ACC()&&ACC().nick)||"";
+ d.innerHTML=`<div class=stc><h2 id=idqh class=plk>💡 ${T("Ідея для села|An idea for the village")}</h2>
+  <form id=idqf novalidate>
+   <label class=sl2 for=idqt>${T("Твоя ідея (10–500 символів)|Your idea (10–500 characters)")}</label>
+   <textarea id=idqt maxlength=500 rows=5 style="width:100%" placeholder="${esc(T("Наприклад: пекарня з пиріжками Христі|For example: a bakery with Khrysta's pies"))}"></textarea>
+   <div class=mute id=idqc style="font-size:13px;text-align:right">0/500</div>
+   <label class=sl2 for=idqcat>${T("Тема|Topic")}</label>
+   <select id=idqcat style="width:100%">
+    <option value=character>${T("Персонаж|Character")}</option><option value=plot>${T("Сюжет|Plot")}</option><option value=mechanic>${T("Механіка|Mechanic")}</option><option value=bug>${T("Помилка|Bug")}</option><option value=other selected>${T("Інше|Other")}</option>
+   </select>
+   <label class=sl2 for=idqn>${T("Нік (необов'язково)|Nick (optional)")}</label>
+   <input id=idqn maxlength=20 value="${esc(nick)}" style="width:100%">
+   <input id=idqhp name=website tabindex=-1 autocomplete=off aria-hidden=true style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+   <p id=idqm role=status aria-live=polite class=mute style="min-height:1.5em;margin:8px 0 0"></p>
+   <button type=submit class=mb style="margin:6px 0 0;padding:12px" id=idqs><span class=ic>📨</span><span class=tx>${T("Надіслати|Send")}</span></button>
+   <button type=button class=c style="text-align:center;margin-top:10px" id=idqx>${T("Скасувати|Cancel")}</button>
+  </form></div>`;
+ document.body.appendChild(d);
+ const ta=d.querySelector("#idqt"),cnt=d.querySelector("#idqc"),msg=d.querySelector("#idqm"),btn=d.querySelector("#idqs");
+ const close=()=>d.remove();
+ ta.oninput=()=>{cnt.textContent=ta.value.length+"/500"};
+ d.querySelector("#idqx").onclick=close;
+ d.onclick=e=>{if(e.target===d)close()};
+ d.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+ d.querySelector("#idqf").onsubmit=async e=>{
+  e.preventDefault();
+  const text=ta.value.trim();
+  if(text.length<10){msg.textContent=T("Напиши трохи більше: від 10 символів|Write a bit more: at least 10 characters");ta.focus();return}
+  btn.disabled=true;msg.textContent=T("Надсилаємо…|Sending…");
+  const a=ACC();
+  try{
+   const j=await accReq("idea",{text,cat:d.querySelector("#idqcat").value,nick:d.querySelector("#idqn").value.trim(),ver:"web",hp:d.querySelector("#idqhp").value},a&&a.token);
+   if(j._s===200&&j.ok){toast("🌾 "+T("Дякуємо! Ідею отримано|Thanks! Idea received"));close();return}
+   msg.textContent=j._s===429?T("Забагато ідей за раз, спробуй пізніше|Too many ideas at once, try again later"):j._s===400?T("Текст має бути від 10 до 500 символів|The text must be 10 to 500 characters"):T("Не вдалося надіслати. Спробуй ще раз|Could not send. Please try again");
+  }catch(err){msg.textContent=T("Немає зв'язку з сервером|No connection to the server")}
+  btn.disabled=false;
+ };
+ ta.focus();
+}
 function voiceUI(){return""}
 function speakTest(){try{sayText(lang?"Welcome to the village. Your story starts now.":"Ласкаво просимо до села. Твоя історія починається.",1)}catch(e){}}
 try{speechSynthesis.onvoiceschanged=()=>{if(MENU)draw()}}catch(e){}
