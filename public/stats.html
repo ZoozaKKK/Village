@@ -215,7 +215,7 @@ function draw(){
   else if(p>.8){w.style.display="block";w.textContent=`Використано ${pct(used,AI_DAY)}% денного ліміту. Коли закінчиться, ШІ-історії зупиняться до 01:00.`}
   else w.style.display="none";
   const q=S("ai_req"),ti=S("ai_tin"),tout=S("ai_tout"),c=cost(ti,tout),nd=Math.max(1,Math.min(per,new Set(L.filter(r=>r.e==="ai_req"&&r.d>=from).map(r=>r.d)).size));
-  const kv=[["Запитів за період",fmt(q)],["Токенів на вхід",fmt(ti)],["Токенів на вихід",fmt(tout)],["Токенів разом",fmt(ti+tout)],["Через запасну модель",fmt(S("ai_cf"))+(q?` (${pct(S("ai_cf"),q)}%)`:"")],["Токенів на 1 запит",q?fmt((ti+tout)/q):"—"],["Ціна за період",usd(c)],["Ціна сьогодні",usd(cost(tiT,toT))],["Прогноз на місяць",usd(c/nd*30)],["Ціна 1 запиту",q&&c?"$"+(c/q).toFixed(5):q?usd(0):"—"],["Повний ліміт на день коштував би",q?usd(c/q*AI_DAY):"—"]];
+  const kv=[["Запитів за період",fmt(q)],["Токенів на вхід",fmt(ti)],["Токенів на вихід",fmt(tout)],["Токенів разом",fmt(ti+tout)],["Через запасну модель",fmt(S("ai_cf"))+(q?` (${pct(S("ai_cf"),q)}%)`:"")],["Токенів на 1 запит",q?fmt((ti+tout)/q):"—"],["Ціна за період",usd(c)],["Ціна сьогодні",usd(cost(tiT,toT))],["Прогноз на місяць",usd(c/nd*30)],["Cloudflare Workers Paid, на місяць",usd(5)],["Разом на місяць з Cloudflare",usd(c/nd*30+5)],["Ціна 1 запиту",q&&c?"$"+(c/q).toFixed(5):q?usd(0):"—"],["Повний ліміт на день коштував би",q?usd(c/q*AI_DAY):"—"]];
   $("aiKv").innerHTML=kv.map(([a,b])=>`<span>${esc(a)}</span><em>${esc(b)}</em>`).join("");
   document.querySelectorAll("[data-plan]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.plan===plan));
   chart(L);
