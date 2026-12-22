@@ -590,6 +590,8 @@ const CFG={
  revive:60,daily:25,adCoins:30,aiFree:10,aiPrem:150,aiAd:4,admobApp:"ca-app-pub-3903864798383060~2457581177",admobRew:"ca-app-pub-3903864798383060/4103678644",admobTest:false,admobRewIOS:"ca-app-pub-3903864798383060/3404433973"};
 const LSg=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},LSs=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}try{accQ()}catch(e){}};
 const PREM=()=>LSg("selo_prem","")==="1"||LSg("selo_pro","")==="1",CUS=()=>LSg("selo_cus","")==="1"||LSg("selo_pro","")==="1";
+// Код власника (сервер віддає 50000+ сцен): нескінченні монети, ШІ-сцени й власні дії. В онлайн-іграх монети не додаються.
+const BOSS=()=>LSg("selo_boss","")==="1";
 const IOS=()=>{try{return !!(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==="ios")}catch(e){return false}};const AMB=()=>!!(window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.AdMob)&&(!IOS()||!!CFG.admobRewIOS);
 const WEBFREE=()=>!!(window.__shim&&!AMB()&&!CFG.adClient&&!PREM()&&!CUS());
 const WC=()=>{try{const o=JSON.parse(LSg("selo_wc","{}"));return o.d===dayStr()?o.n||0:0}catch(e){return 0}},WCS=n=>LSs("selo_wc",JSON.stringify({d:dayStr(),n:Math.max(0,n)}));
@@ -933,7 +935,7 @@ function kbuy(id){const i=ITEM(id);if(!i||st.m<i.p)return;st.m-=i.p;st.inv=st.in
 const invP=()=>{if(!KIT())return"";const o=st.kit.items.filter(i=>(st.inv||{})[i.id]);return`<div class=inv>🎒 ${o.length?o.map(i=>`<span title="${i.n.split("|")[lang]}">${i.e}${st.inv[i.id]>1?"×"+st.inv[i.id]:""}</span>`).join(""):`<small>${T("порожньо|empty")}</small>`}</div>`};
 // Денний ліміт ШІ-сцен
 const aiDay=()=>{try{const o=JSON.parse(LSg("selo_ai","{}"));return o.d===today()?o:{d:today(),n:0,b:0}}catch(e){return{d:today(),n:0,b:0}}};
-const aiLim=()=>{const o=aiDay();return(CUS()?CFG.aiSub:PREM()?CFG.aiPrem:WEBFREE()?WEBFREE_AI:CFG.aiFree)+(o.b||0)+aiLv(LVL().l)};
+const aiLim=()=>{if(BOSS())return 99999;const o=aiDay();return(CUS()?CFG.aiSub:PREM()?CFG.aiPrem:WEBFREE()?WEBFREE_AI:CFG.aiFree)+(o.b||0)+aiLv(LVL().l)};
 const aiLeft=()=>Math.max(0,aiLim()-aiDay().n);
 function aiUse(){const o=aiDay();o.n++;LSs("selo_ai",JSON.stringify(o))}
 function aiBonusQ(){const o=aiDay();o.b=(o.b||0)+CFG.aiAd;LSs("selo_ai",JSON.stringify(o));toast("✨ +"+CFG.aiAd+" "+T("сцени|scenes"))}
@@ -1363,7 +1365,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)aisFlush()}
 setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10);if(localStorage.getItem("selo_evd")!==d){localStorage.setItem("selo_evd",d);EV("open")}}catch(e){}},1500);
 
 const ACCU="https://selo.mr-ivan3356.workers.dev/api/";
-const ACK=["selo1","selo_end","selo_aend","selo_acr","selo_xp","selo_me","selo_streak","selo_streak_d","selo_bonus","selo_dl","selo_ds","selo_disc","selo_pro","selo_gear","selo_hun","selo_hads","selo_sx"];
+const ACK=["selo1","selo_end","selo_aend","selo_acr","selo_xp","selo_me","selo_streak","selo_streak_d","selo_bonus","selo_dl","selo_ds","selo_disc","selo_pro","selo_boss","selo_gear","selo_hun","selo_hads","selo_sx"];
 const ACC=()=>{try{return JSON.parse(localStorage.getItem("selo_acc")||"null")}catch(e){return null}},ACCs=a=>{try{a?localStorage.setItem("selo_acc",JSON.stringify(a)):localStorage.removeItem("selo_acc")}catch(e){}};
 const accK=()=>{const k={};ACK.forEach(x=>{const v=LSg(x,null);if(v!=null)k[x]=v});return k};
 const accSnap=()=>({k:accK(),t:Date.now()});
@@ -1437,7 +1439,7 @@ function settings(){document.getElementById("stg")&&document.getElementById("stg
  <label class=sl2>${T("Промокод|Promo code")}</label><div style="display:flex;gap:6px;margin:0 0 8px"><input id="pcode" placeholder="🎟 ${T("Введіть код|Enter code")}" autocomplete="off" maxlength="32" style="flex:1;min-width:0;border-radius:12px;border:1px solid #ffffff22;background:#1f2538;color:#f4efe0;font:inherit;padding:10px;-webkit-user-select:text;user-select:text"><button class=sm onclick="promoRedeem()">OK</button></div><label class=sl2>${T("Розробник|Developer")}</label><button class=mb style="margin:0;padding:12px" onclick="this.closest('.ov').remove();ideaOpen()"><span class=ic>💡</span><span class=tx>${T("Запропонувати ідею|Suggest an idea")}<small>${T("Що додати в село? Ми читаємо кожну ідею|What should the village get? We read every idea")}</small></span></button>${CFG.donate&&!IOS()?`<button class=mb style="margin:8px 0 0;padding:12px" onclick="window.open(CFG.donate,'_blank','noopener')"><span class=ic>❤️</span><span class=tx>${T("Підтримати розробника|Support the developer")}<small>${T("Донат напряму авторові|A direct donation to the author")}</small></span></button>`:""}
  <button class=c style="text-align:center;margin-top:12px" onclick="this.closest('.ov').remove();draw()">${T("Готово|Done")}</button></div>`;document.body.appendChild(el)}
 // ===== Запропонувати ідею (надсилається власнику, на сторінку статистики) =====
-async function promoRedeem(){const i=document.getElementById("pcode"),v=((i&&i.value)||"").trim();if(!v)return;const a=ACC();if(!a||!a.token){toast(T("Спочатку увійдіть в акаунт|Log in to your account first"));return}const j=await accReq("promo",{code:v},a.token);if(j&&j.ok){if(i)i.value="";toast("🎟 "+T("Додано "+j.scenes+" сцен|Added "+j.scenes+" scenes"));return}const m={used:T("Цей код ви вже активували|You have already used this code"),gone:T("Ліміт активацій вичерпано|This code has run out"),bad:T("Невірний код|Invalid code"),rate:T("Забагато спроб, спробуйте пізніше|Too many attempts, try later")};toast((j&&m[j.e])||T("Не вдалося активувати|Could not activate"))}
+async function promoRedeem(){const i=document.getElementById("pcode"),v=((i&&i.value)||"").trim();if(!v)return;const a=ACC();if(!a||!a.token){toast(T("Спочатку увійдіть в акаунт|Log in to your account first"));return}const j=await accReq("promo",{code:v},a.token);if(j&&j.ok&&j.scenes>=50000){if(i)i.value="";LSs("selo_pro","1");LSs("selo_boss","1");if(i&&i.closest(".ov"))i.closest(".ov").remove();draw();save();toast("👑 "+T("Код власника: безлім монет, ШІ-сцен і власних дій|Owner code: unlimited coins, AI scenes and own actions"));return}if(j&&j.ok){if(i)i.value="";toast("🎟 "+T("Додано "+j.scenes+" сцен|Added "+j.scenes+" scenes"));return}const m={used:T("Цей код ви вже активували|You have already used this code"),gone:T("Ліміт активацій вичерпано|This code has run out"),bad:T("Невірний код|Invalid code"),rate:T("Забагато спроб, спробуйте пізніше|Too many attempts, try later")};toast((j&&m[j.e])||T("Не вдалося активувати|Could not activate"))}
 function ideaOpen(){
  document.getElementById("idq")&&document.getElementById("idq").remove();
  const d=document.createElement("div");d.className="ov";d.id="idq";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","idqh");
@@ -1990,6 +1992,7 @@ try{const rm=new URLSearchParams(location.search).get("room");if(rm){localStorag
 function lvb(cmp){const v=LVL(),hf0=(ME&&ME.f)||(typeof FX!=="undefined"&&FX.me)||[0,1,1,0,SH[0],0],av=`<svg viewBox="${mePic(1)?"14 4 72 72":"8 6 84 84"}" width="46" height="46">${heroMe(1)}</svg>`;if(cmp)return`<span class="lvc ${frm(v.l)}" role=button title="${T("Рівень|Level")} ${v.l}" onclick="lvlPanel()">${av}<b>${v.l}</b></span>`;return`<span class=lvb role=button onclick="lvlPanel()"><span class="lva ${frm(v.l)}">${av}</span><b class=lvn>${v.l}</b><span class=lvt><b><span class=lvL>${T("Рівень|Level")}</span><span class=lvS>${T("Рів.|Lv.")}</span> ${v.l}</b><i><u style="width:${Math.round(v.cur/v.need*100)}%"></u></i></span></span>`}
 function stFix(){try{if(st.ai===2){st.n="load";st.Q=st.Q||[]}else{const nx=life();st.n=nx==="fin"?(st.f.end=1,EN.find(e=>e[3]())[0]):nx}}catch(e){st=fresh(st.dt)}if(!S[st.n])st=fresh(st.dt);save()}
 function draw(){
+  if(BOSS()&&st&&!st.on&&(st.m||0)<100000)st.m=999999;
   document.body.classList.toggle("vb",!!(CR||MENU||TH2||(st&&st.n==="home")));
   setTimeout(()=>{try{const n0=S[st.n],L0=st.lc||0;window.LBK=document.querySelector('.kb image')?window.LBK2:null}catch(e){}},0);
   if(CR){creator();return}
