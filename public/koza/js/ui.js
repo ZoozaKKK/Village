@@ -14,6 +14,7 @@ export class UI {
     else if (a === 'shop') this.shop(); else if (a === 'mis') this.mis(); else if (a === 'day') this.day(); else if (a === 'set') this.settings(this.name); else if (a === 'back') this.show(this.from || 'start');
     else if (a === 'up') { const c = upCost(S, x); if (!c || S.cabs < c) { G.snd.play('no'); if (c) this.toast(this.t.few); return; } S.cabs -= c; S.up[x] = (S.up[x] || 0) + 1; G.store(); G.snd.play('buy'); this.shop(true); }
     else if (a === 'skin') { if (!S.skins.includes(x)) { if (x === 'gold' ? S.done < GOLD_NEED : S.cabs < SKIN_COST[x]) { G.snd.play('no'); this.toast(x === 'gold' ? this.t.need(S.done, GOLD_NEED) : this.t.few); return; } S.cabs -= SKIN_COST[x]; S.skins.push(x); G.snd.play('buy'); } S.skin = x; G.store(); G.wear(x); this.shop(true); }
+    else if (a === 'lang') { S.opt.lang = G.lang === 'ua' ? 'en' : 'ua'; G.applyOpt(); G.store(); this.start(); this.focus('.lg'); }
     else if (a === 'opt') { if (x === 'lang') { S.opt.lang = G.lang === 'ua' ? 'en' : 'ua'; } else if (x === 'motion') S.opt.motion = !G.calm; else S.opt[x] = !S.opt[x]; G.applyOpt(); G.store(); this.settings(this.from); }
   }
   put(name, cls, html) { this.ui.innerHTML = ''; this.name = name; if (!name) return null; const s = el('section', 'scr ' + cls, html); this.ui.append(s); return s; }
@@ -23,7 +24,7 @@ export class UI {
   wallet() { return `<div class="wal">${IC.cab}<span>${this.G.save.cabs}</span></div>`; }
   start() {
     const t = this.t, S = this.G.save, can = POWERS.some(p => { const c = upCost(S, p); return c && S.cabs >= c; }) || ['kozak', 'witch', 'cosmo'].some(k => !S.skins.includes(k) && S.cabs >= SKIN_COST[k]); this.from = 'start';
-    this.put('start', 'start', `<div style="width:100%;display:grid;justify-items:center">${this.wallet()}<h1 style="margin-top:14px">${t.title1}<span>${t.title2}</span></h1><p class="sub">${S.best ? t.best + ': ' + S.best + ' ' + t.m : t.sub}</p></div>
+    this.put('start', 'start', `<div style="width:100%;display:grid;justify-items:center"><div class="tr"><button type="button" class="lg" data-a="lang" lang="${this.G.lang === 'ua' ? 'en' : 'uk'}" aria-label="${this.G.lang === 'ua' ? 'English' : 'Українська'}">${this.G.lang === 'ua' ? 'EN' : 'UA'}</button>${this.wallet()}</div><h1 style="margin-top:14px">${t.title1}<span>${t.title2}</span></h1><p class="sub">${S.best ? t.best + ': ' + S.best + ' ' + t.m : t.sub}</p></div>
       <div class="bot"><button class="go" type="button" data-a="go">${t.go}</button><div class="row"><button type="button" data-a="shop">${IC.shop}${t.shop}${can ? '<i class="dot"></i>' : ''}</button><button type="button" data-a="mis">${IC.list}${t.missions}</button><button type="button" data-a="day">${IC.day}${t.daily}</button><button type="button" data-a="set">${IC.gear}${t.settings}</button></div></div>`);
   }
   head(h, x = 'back') { return `<div class="hd"><h2>${h}</h2><button class="ic" type="button" data-a="${x}" aria-label="${this.t.close}">${IC.x}</button></div>`; }

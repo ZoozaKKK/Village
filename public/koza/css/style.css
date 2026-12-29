@@ -57,7 +57,7 @@ svg{display:block}
 h1{margin:0;text-align:center;font:400 clamp(44px,15.5vw,84px)/.86 Dela,sans-serif;color:var(--yel);-webkit-text-stroke:clamp(9px,2.8vw,14px) var(--ink);paint-order:stroke fill;transform:rotate(-3deg)}
 h1 span{display:block;color:#fff}
 .sub{margin:12px 0 0;font-weight:700;font-size:17px;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-align:center}
-.wal{justify-self:end;display:flex;gap:6px;align-items:center;padding:5px 12px 5px 7px;background:var(--cream);border:3px solid var(--ink);border-radius:14px;font:400 18px/1 Dela,sans-serif}.wal svg{width:26px;height:26px}
+.wal{justify-self:end;display:flex;gap:6px;align-items:center;padding:5px 12px 5px 7px;background:var(--cream);border:3px solid var(--ink);border-radius:14px;font:400 18px/1 Dela,sans-serif}.tr{justify-self:end;display:flex;gap:9px;align-items:center}.lg{min-width:48px;min-height:46px;padding:4px 10px;border-radius:14px;background:var(--yel);box-shadow:0 3px 0 var(--ink)}.wal svg{width:26px;height:26px}
 .bot{width:100%;max-width:430px;display:grid;gap:18px;justify-items:center}
 .row{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;width:100%}
 .row button{position:relative;padding:7px 2px 8px;font-size:14px;line-height:1.05;display:grid;justify-items:center;align-content:center;gap:4px;min-height:74px;border-radius:18px;overflow-wrap:anywhere}.row svg{width:32px;height:32px}

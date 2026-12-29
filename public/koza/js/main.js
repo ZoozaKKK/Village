@@ -75,7 +75,13 @@ class Game {
     if (this.lock) return; if (this.state === 'ready' && this.ui.name === 'start') { this.begin(); return; } if (this.state === 'caught') { if (this.cT2 > 0.4) this.gameOver(); return; } if (this.state !== 'run' || this.isDemo) return; this.sim.input(c); if (this.hintK && (c === this.hintK || (this.hintK === 'L' && c === 'R'))) { this.save.taught[this.hintK] = 1; this.hintK = ''; this.ui.hint(''); }
   }
   inputs() {
-    const cv = this.cv, T = 24; let id = null, x = 0, y = 0; const down = (a, b) => { x = a; y = b; }, move = (a, b) => { const dx = a - x, dy = b - y, ax = Math.abs(dx), ay = Math.abs(dy); if (Math.max(ax, ay) < T) return; if (ax > ay) { this.cmd(dx < 0 ? 'L' : 'R'); } else this.cmd(dy < 0 ? 'U' : 'D'); x = a; y = b; };
+    // One stroke, one command, sent after 24 px. Without lifting, the next one needs 40 px along the other axis (left, then up).
+    const cv = this.cv, T = 24, T2 = 40; let id = null, axis = '', path = [];
+    const down = (a, b) => { axis = ''; path = [[a, b]]; }, move = (a, b) => {
+      if (path.length > 90) path.splice(0, 30); path.push([a, b]);
+      if (!axis) { const dx = a - path[0][0], dy = b - path[0][1]; if (Math.max(Math.abs(dx), Math.abs(dy)) < T) return; axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; path = [[a, b]]; this.cmd(axis === 'x' ? (dx < 0 ? 'L' : 'R') : dy < 0 ? 'U' : 'D'); return; }
+      for (const [px, py] of path) { const dx = a - px, dy = b - py, n = axis === 'x' ? dy : dx, o = axis === 'x' ? dx : dy; if (Math.abs(n) < T2 || Math.abs(n) < 2 * Math.abs(o)) continue; axis = axis === 'x' ? 'y' : 'x'; path = [[a, b]]; this.cmd(axis === 'x' ? (n < 0 ? 'L' : 'R') : n < 0 ? 'U' : 'D'); return; }
+    };
     cv.addEventListener('touchstart', e => { e.preventDefault(); const t = e.changedTouches[0]; id = t.identifier; down(t.clientX, t.clientY); if (this.state === 'caught') this.cmd(''); }, { passive: false });
     cv.addEventListener('touchmove', e => { e.preventDefault(); for (let i = 0; i < e.changedTouches.length; i++) { const t = e.changedTouches[i]; if (t.identifier === id) move(t.clientX, t.clientY); } }, { passive: false });
     cv.addEventListener('touchend', () => { id = null; Snd.unlock(); }); cv.addEventListener('touchcancel', () => (id = null));
@@ -135,7 +141,7 @@ class Game {
   }
   idle(dt) { this.stagePlace(dt); }
   stagePlace(dt) { // after the catch: both of them face you between the newspaper and the card
-    const w = this.w, d = this.sim.d, z = -d, g = this.goat, D = this.dida, C = this.cam, por = C.aspect < 0.8; w.shN = 0; w.stage = true; w.close = false; w.wide = 0; w.tan = 0.5 * C.aspect; g.g.visible = D.g.visible = true;
+    const w = this.w, d = this.sim.d, z = -d, g = this.goat, D = this.dida, C = this.cam, por = C.aspect < 0.8; w.shN = 0; w.stage = true; w.close = false; w.wide = 0; w.tan = 0.5 * C.aspect; g.g.visible = D.g.visible = true; g.r.mat.uniforms.uHit.value = 0;
     g.pose(dt, { mode: 'idle', y: 0 }); g.g.position.set(-0.62, 0, z); g.g.rotation.y = 2.85; D.pose(dt, { mode: 'proud' }); D.g.position.set(0.6, 0, z - 0.35); D.g.rotation.y = 3.3; w.shadow(-0.62, z, 1.2, 1.9, 0.34); w.shadow(0.6, z - 0.35, 1.25, 1.1, 0.34); this.prize.end();
     const sw = this.calm ? 0 : Math.sin(this.t * 0.6) * 0.15; C.position.set(sw, 1.75, z + (por ? 7.1 : 7)); V.set(0, por ? 0.82 : 0.95, z); C.lookAt(V); const f = por ? 48 : 44; if (C.fov !== f) { C.fov = f; C.updateProjectionMatrix(); }
     w.setLook(d); w.scenery(d); w.things(this.sim, d, dt, 0); w.ground.position.z = z; w.sky.position.copy(C.position); for (const h of w.hills) h.position.set(C.position.x, C.position.y - 4.6, C.position.z); w.weather(dt, d, 0, this.calm ? 0.35 : 1); w.update(dt, d, C.position.z - 0.6); U.uCam.value.copy(C.position);
@@ -146,7 +152,8 @@ class Game {
     if (st === 'ready' || (this.cine && this.goT < 0.42)) { const u = st === 'ready' ? 0 : clamp(this.goT / 0.42, 0, 1), e = u * u * (3 - 2 * u); g.pose(dt, u ? { mode: 'run', v: 14, y: y + Math.sin(u * 3.14) * 0.8, vy: 4 - 8 * u, ground: false, slide: 0, lanev: 0, stumble: 0 } : { mode: 'idle', y: 0 }); g.g.rotation.y += mix(2.72, 0, e); }
     else if (st === 'caught') { const u = this.cT2; g.pose(sdt || 0.0001, { mode: 'held', v: 14, y: y + (u < 0.3 ? 0 : 0.05 * Math.abs(Math.sin(u * 20))), vy: 0, ground: true, slide: 0, lanev: 0, stumble: u < 0.35 ? 1 - u * 2 : 0, mouth: true, scared: true }); g.g.rotation.x += 0; }
     else g.pose(run ? sdt || 0.0001 : 0.0001, { mode: 'run', v: s.v, y, vy: s.vy, ground: s.ground, slide: s.slide, lanev: run ? lanev : 0, stumble: s.stumbleT, boots: s.pow.boots > 0, bucket: s.pow.bucket > 0, moto: s.pow.moto > 0, scared: s.chase > 0, mouth: this.t - this.cabT < 0.09 });
-    g.g.position.x = x; g.g.position.z = z; if (s.safe > 0 && !(s.pow.moto > 0) && st === 'run' && s.safe < 2) g.g.visible = (this.t * 12 | 0) % 3 !== 0; else g.g.visible = true;
+    g.g.position.x = x; g.g.position.z = z; g.g.visible = true; const guard = s.safe > 0 && !(s.pow.moto > 0) && (run || st === 'count'); g.r.mat.uniforms.uHit.value = guard ? (calm ? 0.25 : 0.25 + 0.17 * Math.sin(this.t * 25)) * Math.min(1, s.safe * 5) : 0;
+    if (guard) for (let i = 0; i < 3; i++) { const a = (calm ? 0 : this.t * 7) + i * 2.094; w.emit({ x: x + Math.cos(a) * 0.5, y: y + (s.slide > 0 ? 0.95 : 1.95) + 0.06 * Math.sin(a * 2), z: z - 0.5 + Math.sin(a) * 0.4, life: dt * 1.9, s: 0.15, k: 2, r: a, c: i ? '#ffd23a' : '#ffffff' }); }
     const sy = s.ground ? y : w.top = this.under(d, x); w.shadow(x, z + 0.05, clamp(1.0 - (y - sy) * 0.16, 0.5, 1.2), clamp(1.5 - (y - sy) * 0.25, 0.7, 1.8), 0.32, s.ground ? y : sy);
     // Grandpa
     this.gapT -= run ? dt : 0; if (st === 'ready') { D.g.position.set(-1.75, 0, z - 2.2); D.pose(dt, { mode: 'idle' }); D.g.rotation.y = 2.5; D.g.visible = true; w.shadow(-1.75, z - 2.2, 1.2, 1.1, 0.4); }
