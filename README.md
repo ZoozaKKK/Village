@@ -1,5 +1,10 @@
-# Село за 1 гривню
+# Babai Games
 
-Гра від Babai Games. Сайт: https://selo.mr-ivan3356.workers.dev
+Сайт студії та ігри: https://selo1gryvnia.com
 
-Файли сайту лежать у `public/`. Cloudflare Workers викладає їх автоматично після кожного push у `main`.
+- `public/` сайт студії
+- `public/selo/` гра «Село за 1 гривню»
+- `public/dida/` гра «Продай діда»
+- `public/v/`, `privacy.html`, `stats.html`, `ads.txt` спільні файли, адреси не змінювати
+
+Cloudflare викладає `public/` автоматично після кожного push у `main`.
