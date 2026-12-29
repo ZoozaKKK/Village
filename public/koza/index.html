@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Коза тікає</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Коза тікає від діда, їсть його капусту й перестрибує півсела. Гра від Babai Games.">
+<meta name="theme-color" content="#168be6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='17' r='13' fill='%2378c234' stroke='%233a2415' stroke-width='2.5'/%3E%3Cpath d='M16 29V12M16 20l-7-5M16 20l7-5' stroke='%23e2f9a8' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/koza-icon-192.png">
+<meta property="og:title" content="Коза тікає">
+<meta property="og:description" content="Дід женеться, капуста чекає. Гра від Babai Games.">
+<meta property="og:image" content="https://selo1gryvnia.com/koza/assets/koza-cover.webp">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="cv" aria-hidden="true"></canvas>
+<div id="fx" aria-hidden="true"></div>
+<div id="hud" hidden>
+  <div class="top"><div id="cabs" class="pill"><i></i><b>0</b></div><button id="bPause" class="ic yel" type="button"></button></div>
+  <div class="mid"><div id="score">0</div><div id="mult" hidden></div></div>
+  <div id="pow"></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="bub" aria-hidden="true"></div>
+<div id="hint" aria-hidden="true"></div>
+<main id="ui"></main>
+<div id="rot" role="alert"></div>
+<noscript>Для гри потрібен JavaScript. The game needs JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

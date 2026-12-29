@@ -302,6 +302,11 @@ tbody tr:hover td{background:var(--card2)}
   <div class="card scroll" style="padding:4px 0"><table id="tb"></table></div>
   <p class="note">Дні рахуються за часом UTC: доба починається о 01:00 за Берліном. Гравці = скільки пристроїв відкрили гру за день, кожен рахується раз на добу.</p>
 </section>
+<section id="newgames" aria-labelledby="ngh">
+ <h2 id="ngh">🐐 Нові ігри та сайт</h2>
+ <div class="card scroll" style="padding:4px 0"><table id="ngt"></table></div>
+ <p class="note">Скільки пристроїв відкрили гру чи сайт за день, кожен рахується раз на добу. Лічильник працює з 29.12.2026.</p>
+</section>
 <section id="dgames" aria-labelledby="dgh">
  <div class="ihd"><h2 id="dgh">🎮 Ігри розробників</h2><span id="dgc" class="mute"></span></div>
  <p class="note" id="dgm" role="status">Щоб побачити ігри на перевірку, увійди ключем адміністратора в розділі «Ідеї гравців» нижче.</p>
@@ -354,13 +359,13 @@ const keep=()=>{try{localStorage.setItem("selo_stats_ui",JSON.stringify({per,pla
 const day=o=>{const d=new Date();d.setUTCDate(d.getUTCDate()-o);return d.toISOString().slice(0,10)};
 const days=n=>{const a=[];for(let i=n-1;i>=0;i--)a.push(day(i));return a};
 const dm=d=>d.slice(8)+"."+d.slice(5,7);
-const use=()=>{const q=$("qa").checked;return rows.filter(r=>q||!/^qa/.test(r.s))};
+const NEWG=/_(koza|dida|site)$/;const newG=()=>{const N={koza:"Коза тікає",dida:"Продай діда",site:"Сайт студії"},L=rows.filter(r=>r.e==="open"&&NEWG.test(r.s)),days=[...new Set(L.map(r=>r.d))].sort().reverse().slice(0,14),sum=(d,k)=>L.filter(r=>r.d===d&&r.s.endsWith("_"+k)).reduce((a,r)=>a+(+r.n||0),0);$("ngt").innerHTML="<tr><th>День</th>"+Object.values(N).map(x=>"<th>"+x+"</th>").join("")+"</tr>"+(days.length?days.map(d=>"<tr><td>"+d.slice(8)+"."+d.slice(5,7)+"</td>"+Object.keys(N).map(k=>"<td>"+sum(d,k)+"</td>").join("")+"</tr>").join(""):"<tr><td colspan=4>Ще ніхто не заходив</td></tr>")};const use=()=>{const q=$("qa").checked;return rows.filter(r=>(q||!/^qa/.test(r.s))&&!NEWG.test(r.s))};
 const sum=(L,e,f,t)=>{let x=0;for(const r of L)if(r.e===e&&r.d>=f&&r.d<=(t||f))x+=+r.n||0;return x};
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 const players=n=>n%10===1&&n%100!==11?"гравець":[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?"гравці":"гравців";
 
 async function load(){
-  try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:"{}",cache:"no-store"});const j=await r.json();if(!j.ok)throw 0;rows=j.rows||[];users=j.users||0;ok=true;last=new Date()}catch(e){ok=false}
+  try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:"{}",cache:"no-store"});const j=await r.json();if(!j.ok)throw 0;rows=j.rows||[];users=j.users||0;ok=true;last=new Date();newG()}catch(e){ok=false}
   left=EVERY;draw();
 }
 function status(){

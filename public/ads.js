@@ -17,7 +17,7 @@ window.BabaiAds = (() => {
   // true: this visitor must be asked first. Unknown country counts as "ask".
   let need = null; const country = () => need || (need = fetch('/cdn-cgi/trace').then(r => r.ok ? r.text() : '').then(t => { const m = /^loc=([A-Z]{2})$/m.exec(t); return !m || ASK.includes(m[1]); }).catch(() => true));
   const GAMES = [
-    { id: 'koza', live: false, pic: 'pic/koza-cover.webp', ua: ['Коза тікає', 'Дід женеться, капуста чекає'], en: ['Goat on the Run', 'Grandpa is chasing, cabbage is waiting'] },
+    { id: 'koza', live: true, pic: 'pic/koza-wide.webp', ua: ['Коза тікає', 'Дід женеться, капуста чекає'], en: ['Goat on the Run', 'Grandpa is chasing, cabbage is waiting'] },
     { id: 'dida', live: true, pic: 'pic/dida-cover.webp', ua: ['Продай діда', 'Від однієї гривні до мільйона'], en: ['Sell Grandpa', 'From one hryvnia to a million'] },
     { id: 'selo', live: true, pic: 'pic/selo-cover.webp', ua: ['Село за 1 гривню', 'Кожен вибір має ціну'], en: ['Village for 1 Hryvnia', 'Every choice has a price'] }];
   let turn = Math.floor(Math.random() * 3);
@@ -60,5 +60,11 @@ window.BabaiAds = (() => {
       for (const n of ['pointerdown', 'pointerup', 'touchstart', 'touchmove', 'touchend', 'mousedown', 'mouseup']) w.addEventListener(n, e => e.stopPropagation());
     });
   }
+  /* Anonymous visit counter for the owner: one "open" per device, game and day, no identifiers. */
+  const what = /\/(koza|dida)\//.exec(location.pathname), page = what ? what[1] : /\/selo\//.test(location.pathname) ? '' : 'site';
+  if (page && (host === MAIN || host === SECOND) && !navigator.webdriver) try {
+    const day = new Date().toISOString().slice(0, 10), k = 'babai_day_' + page, from = (new URLSearchParams(location.search).get('s') || (/tiktok/i.test(document.referrer + navigator.userAgent) ? 'tt' : 'x')).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8) || 'x';
+    if (localStorage.getItem(k) !== day) { localStorage.setItem(k, day); fetch('/api/ev', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ e: 'open', s: from + '_' + page }), keepalive: true }).catch(() => {}); }
+  } catch (e) {}
   return { slot, popup };
 })();
