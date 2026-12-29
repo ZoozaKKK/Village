@@ -18,7 +18,7 @@ window.BabaiAds = (() => {
   let need = null; const country = () => need || (need = fetch('/cdn-cgi/trace').then(r => r.ok ? r.text() : '').then(t => { const m = /^loc=([A-Z]{2})$/m.exec(t); return !m || ASK.includes(m[1]); }).catch(() => true));
   const GAMES = [
     { id: 'koza', live: true, pic: 'pic/koza-wide.webp', ua: ['Коза тікає', 'Дід женеться, капуста чекає'], en: ['Goat on the Run', 'Grandpa is chasing, cabbage is waiting'] },
-    { id: 'dida', live: true, pic: 'pic/dida-cover.webp', ua: ['Продай діда', 'Від однієї гривні до мільйона'], en: ['Sell Grandpa', 'From one hryvnia to a million'] },
+    { id: 'dida', live: true, pic: 'pic/dida-cover.webp', ua: ['Продай діда', 'Запусти діда аж до моря'], en: ['Sell Grandpa', 'Fling Grandpa to the sea'] },
     { id: 'selo', live: true, pic: 'pic/selo-cover.webp', ua: ['Село за 1 гривню', 'Кожен вибір має ціну'], en: ['Village for 1 Hryvnia', 'Every choice has a price'] }];
   let turn = Math.floor(Math.random() * 3);
   const live = new Set();

@@ -1,7 +1,7 @@
 // The game without pictures: fixed 60 Hz steps, no DOM, no Math.random. Same seed and inputs give the same run.
 import {
   DT, LANE, V0, LANE_T, G, JUMP_V, BOOT_V, SLIDE_T, SLAM_T, COYOTE, BUFFER, HX, HD, H_STAND, H_SLIDE,
-  KINDS, GRACE, GRACE_KIND, pace, CHASE_T, LATE, POWER_T, MAD_NEAR, MAD_T, SLIP_T, SLIP_BONUS, VISITS, GIFT
+  KINDS, GRACE, GRACE_KIND, pace, CHASE_T, LATE, POWER_T, MAD_NEAR, MAD_T, SLIP_T, SLIP_BONUS, VISITS, GIFT, WORD, WORD_PRIZE, WORD_MAX
 } from './config.js';
 import { Gen } from './gen.js';
 
@@ -20,7 +20,7 @@ export class Sim {
     this.cabs = 0; this.golds = 0; this.bonus = 0; this.combo = 0; this.comboT = 0; this.maxCombo = 0; this.clean = 0; this.cleanMax = 0;
     this.n = { jump: 0, slide: 0, near: 0, power: 0, smash: 0, geese: 0, stumble: 0, tractor: 0, top: 0, slip: 0, mad: 0, gift: 0 };
     this.mad = 0; this.nearRow = 0; this.slip = null; this.slipIn = 0; this.visit = 0;
-    this.topT = 0;
+    this.topT = 0; this.letters = 0; this.words = 0;
     this.fill();
   }
   get score() { return Math.floor(this.d) * this.mult + this.bonus; }
@@ -117,7 +117,7 @@ export class Sim {
   }
   grandpa() { // his visits and his slipper: jokes and a bonus, they never end a run
     if (this.over) return;
-    if (this.visit < VISITS.length && this.d >= VISITS[this.visit]) { this.visit++; if (!(this.mad > 0)) { this.emit('visit', this.visit); this.slipIn = 1.4; } }
+    if (this.visit < VISITS.length && this.d >= VISITS[this.visit] && !(this.mad > 0)) { this.visit++; this.emit('visit', this.visit); this.slipIn = 1.4; }
     if (this.slipIn > 0 && (this.slipIn -= DT) <= 0 && !(this.mad > 0) && !(this.pow.moto > 0)) { this.slip = { t: SLIP_T, lane: this.lane }; this.emit('slipThrow', this.lane); }
     const q = this.slip; if (!q || (q.t -= DT) > 0) return; this.slip = null;
     if (Math.abs(this.x - (q.lane - 1) * LANE) < 1 && !(this.slide > 0) && this.y < 1) { this.emit('slipHit'); return; }
@@ -198,7 +198,11 @@ export class Sim {
       }
       if (t.pull >= 1 || (Math.abs(t.d - this.d) < 0.55 + this.v * DT && Math.abs(t.x - this.x) < 0.95 && t.y > this.y - 0.5 && t.y < this.y + 1.9)) {
         t.got = true;
-        if (t.type === 'power') { this.take(t.kind); this.emit('power', t.kind, t); }
+        if (t.type === 'letter') {
+          this.emit('letter', t, this.letters); this.letters++;
+          if (this.letters === WORD) { this.letters = 0; const p = Math.min(WORD_MAX, WORD_PRIZE + 25 * this.words); this.words++; this.cabs += p; this.emit('word', p); if (!(this.pow.moto > 0) && !(this.mad > 0)) { this.mad = MAD_T; this.chase = 0; this.slip = null; this.slipIn = 0; this.n.mad++; this.emit('mad'); } }
+        }
+        else if (t.type === 'power') { this.take(t.kind); this.emit('power', t.kind, t); }
         else {
           const n = (t.type === 'gold' ? (t.who ? GIFT : 10) : 1) * (this.pow.borsch > 0 ? 2 : 1);
           this.cabs += n; if (t.type === 'gold') { this.golds++; if (t.who) this.n.gift++; } this.emit(t.type, t, n);

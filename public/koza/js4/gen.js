@@ -25,7 +25,7 @@ const REST = A(0, '...');
 const INTRO = [ // seconds and row, first runs only
   [6, 'JJJ'], [9, 'SSS'], [11, '...'], [13, '.c.'], [15, '...'], [17, '...'], [18.8, 'J.J']
 ];
-export const biomeAt = d => Math.floor(Math.max(0, d) / BIOME_LEN) % BIOMES.length;
+export const biomeAt = (d, from = 0) => (Math.floor(Math.max(0, d) / BIOME_LEN) + from) % BIOMES.length;
 const jumpY = s => { const y = JUMP_V * s - 0.5 * G * s * s; return y > 0 ? y : 0; };
 
 // Can a careful player get from lane a of row A to lane b of row B? Speed v, 0.25 s to react, 0.15 s per lane.
@@ -59,7 +59,7 @@ export class Gen {
     this.rows = [{ d: 0, cells: [null, null, null], reach: 2, p: 1, v: V0 }];
     this.base = 0;                                  // index of rows[0], old rows are dropped
     this.recent = []; this.lead = ''; this.busy = [0, 0, 0];
-    this.nextPower = opt.intro ? 16.5 : this.r.range(9, 14);
+    this.nextPower = opt.intro ? 12 : this.r.range(6, 9); this.nextLetter = 40; this.nLet = 0;
     this.nextSet = this.r.range(45, 60); this.lastPower = '';
     this.nextGift = 200 + this.r.range(0, 80); this.cab = { on: true, n: 0 }; this.single = 0; this.id = 1;
     this.stats = { reroll: 0, rest: 0, chunks: 0, rows: 0 };
@@ -98,7 +98,7 @@ export class Gen {
     return c;
   }
   build(str, d, mirror) {
-    const bk = BIOME_KINDS[BIOMES[biomeAt(d)]], r = this.r, cells = [null, null, null];
+    const bk = BIOME_KINDS[BIOMES[biomeAt(d, this.opt.from || 0)]], r = this.r, cells = [null, null, null];
     const pick = { J: r.pick(bk.J), S: r.pick(bk.S), B: r.pick(bk.B) };
     for (let l = 0; l < 3; l++) {
       const ch = str[mirror ? 2 - l : l];
@@ -194,8 +194,11 @@ export class Gen {
       if (this.t > this.nextPower && !row.cells[row.p]) {
         let k; do k = r.pick(POWERS); while (k === this.lastPower);
         if (this.opt.intro && !this.lastPower) k = 'magnet';
-        this.lastPower = k; this.nextPower = this.t + r.range(18, 25);
+        this.lastPower = k; this.nextPower = this.t + r.range(12, 17);
         this.items.push({ id: this.id++, type: 'power', kind: k, x: (row.p - 1) * LANE, y: 0.9, d: row.d, pull: 0, got: false });
+      }
+      else if (row.d > this.nextLetter && !row.cells[row.p]) { // a letter of the word, on the way she can take
+        this.items.push({ id: this.id++, type: 'letter', kind: '', x: (row.p - 1) * LANE, y: 1, d: row.d, pull: 0, got: false }); this.nextLetter = row.d + (++this.nLet < 4 ? r.range(40, 60) : r.range(95, 135));
       }
       this.rows.push(row); this.stats.rows++;
     }
@@ -205,7 +208,7 @@ export class Gen {
   }
   lay(A, B, rest) {
     const cab = this.cab, r = this.r;
-    if (cab.n <= 0) { cab.on = !cab.on; cab.n = cab.on ? r.pick([1, 1, 2, 2]) : r.pick([4, 5, 5, 6]); }
+    if (cab.n <= 0) { cab.on = !cab.on; cab.n = cab.on ? r.pick([3, 4, 5, 6]) : 1; }
     cab.n--;
     if (!cab.on && !rest && !(B.cells[B.p] && B.cells[B.p].cls === 'R')) return;
     const v = B.v, cb = B.cells[B.p], xa = (A.p - 1) * LANE, xb = (B.p - 1) * LANE;
