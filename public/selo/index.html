@@ -1418,7 +1418,10 @@ async function accPull(){const a=ACC();if(!a)return;try{const j=await accReq("lo
 const accStT=()=>{const a=ACC();if(!a||!a.st)return T("Ще не збережено|Not saved yet");const d=new Date(a.st);return"✓ "+T("Збережено|Saved")+" "+d.toLocaleDateString(lang?"en-GB":"uk-UA",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString(lang?"en-GB":"uk-UA",{hour:"2-digit",minute:"2-digit"})};
 const accErr=j=>({nick:T("Нік: від 3 до 20 букв, цифр або _|Nickname: 3–20 letters, digits or _"),pass:T("Пароль: від 6 символів|Password: at least 6 characters"),taken:T("Такий нік уже зайнятий|This nickname is taken"),badnick:T("Такий нік не підійде, обери інший|That nickname isn't allowed, pick another one"),wrong:T("Невірний нік або пароль|Wrong nickname or password"),rate:T("Забагато спроб. Спробуй через 15 хвилин|Too many attempts. Try again in 15 minutes")}[j&&j.e]||T("Немає зв'язку з сервером. Перевір інтернет|Can't reach the server. Check your connection"));
 const accHasLocal=()=>XPg()>0||inGame()||AEs().length>0;
+// На сайті акаунт створюють і входять на сторінці студії; у застосунку, де сайту немає, лишається вікно в грі
+const WEBACC=()=>/^https?:$/.test(location.protocol)&&/\/selo\/(index\.html)?$/.test(location.pathname)&&!window.Capacitor;
 function accUI(m){document.getElementById("accov")&&document.getElementById("accov").remove();const el=document.createElement("div");el.className="ov";el.id="accov";const a=ACC();m=m||(a?"me":"reg");
+ if((m==="reg"||m==="log")&&WEBACC()){location.href="../"+(lang?"en/":"")+"account.html?m="+m;return}
  const inp=(id,ty,ph,ac)=>`<input id=${id} type=${ty} class=acin placeholder="${ph}" autocomplete="${ac}" autocapitalize=off autocorrect=off spellcheck=false maxlength=${ty==="password"?64:20}>`;
  const x=`<button class=acl onclick="this.closest('.ov').remove()">${T("Закрити|Close")}</button>`;
  let h="";
@@ -1457,6 +1460,11 @@ function accOut(){const a=ACC();if(a){accPush(1).finally(()=>accReq("logout",{},
 async function accDel(){const a=ACC(),p=document.getElementById("acp").value||"",er=document.getElementById("acer"),b=document.getElementById("acgo");if(!a)return;b.disabled=true;try{const j=await accReq("delete",{pass:p},a.token);if(!j.ok){er.textContent=j._s===401?accErr({e:"wrong"}):accErr(j);return}ACCs(null);accLast="";document.getElementById("accov").remove();toast(T("Акаунт видалено|Account deleted"));draw()}catch(e){er.textContent=accErr(null)}finally{b.disabled=false}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")accPush()});
 addEventListener("online",()=>accQ(1000));
+// Акаунт змінили на сайті, поки гра була відкрита: перечитати збереження, щоб стара копія в пам'яті його не затерла
+let accSeen=(ACC()||{}).token||"";const accSame=()=>{const t=(ACC()||{}).token||"";return t===accSeen};
+addEventListener("pageshow",e=>{if(e.persisted&&!accSame())location.reload()});
+addEventListener("storage",e=>{if(e.key==="selo_acc"&&!accSame())location.reload()});
+setTimeout(()=>{try{if(sessionStorage.getItem("selo_new")){sessionStorage.removeItem("selo_new");if(ACC()&&LSg("selo_rcode",""))refUI()}}catch(e){}},1200);
 setTimeout(accPull,800);
 
 function settings(){document.getElementById("stg")&&document.getElementById("stg").remove();const el=document.createElement("div");el.className="ov";el.id="stg";
