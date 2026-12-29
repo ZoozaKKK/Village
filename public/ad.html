@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Ad</title><style>html,body{margin:0;overflow:hidden;background:transparent}</style></head><body><script>
-// Runs inside a sandboxed frame without allow-same-origin: the ad script cannot read the site's storage or move the page.
-var small=location.hash==='#s',atOptions=small?{key:'d02813fe8652ce335ec4d8c17d857abe',format:'iframe',height:300,width:160,params:{}}:{key:'64b1c3a631a06ee0c2da2aa711b3fc82',format:'iframe',height:60,width:468,params:{}};
-if(self!==top)document.write('<script data-cfasync="false" src="https://bauval.org/22/'+atOptions.key+'"><\/script>');
-var n=0,t=setInterval(function(){var ok=[].some.call(document.querySelectorAll('iframe,img,a,ins,object,video'),function(x){var r=x.getBoundingClientRect();return r.width>30&&r.height>30});if(ok||++n>16){clearInterval(t);parent.postMessage({ad:ok?1:0},'*')}},500);
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="unsafe-url"><title>Ad</title><style>html,body{margin:0;overflow:hidden;background:transparent}</style></head><body><script>
+// Opened only inside a frame and always from the studio's OTHER address (see ads.js), so the ad script never shares an origin with the page:
+// it gets its own empty storage, which banners need to draw, and cannot read accounts or saves.
+var small=location.hash.indexOf('s')>0,atOptions=small?{key:'d02813fe8652ce335ec4d8c17d857abe',format:'iframe',height:300,width:160,params:{}}:{key:'64b1c3a631a06ee0c2da2aa711b3fc82',format:'iframe',height:60,width:468,params:{}};
+var alien=false;try{void parent.location.href}catch(e){alien=true}
+if(self!==top&&alien)document.write('<script data-cfasync="false" src="https://bauval.org/22/'+atOptions.key+'"><\/script>');
+var n=0,t=setInterval(function(){var ok=[].some.call(document.querySelectorAll('iframe,img,a,ins,object,video'),function(x){var r=x.getBoundingClientRect();return r.width>30&&r.height>30});if(ok||++n>14||!alien){clearInterval(t);parent.postMessage({ad:ok?1:0},'*')}},500);
 </script></body></html>

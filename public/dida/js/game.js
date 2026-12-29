@@ -257,6 +257,10 @@ const contest = S.quest && deal && deal.sell && !deal.closed;
   }
 
   /* ---------- screens ---------- */
+  // Banner of the studio site: only at .../dida/ on the web, under the evening paper and the endings, never during a deal.
+  const WEB = /^https?:$/.test(location.protocol) && /\/dida\/(index\.html)?$/.test(location.pathname);
+  if (WEB) { const s = document.createElement('script'); s.src = '../ads.js?2'; s.async = true; document.head.appendChild(s); }
+  const banner = () => { if (WEB && window.BabaiAds) $('over').appendChild(window.BabaiAds.slot(lang)); };
   function show(html, cls, noHome) { const o = $('over'); o.dataset.home = noHome ? 'no' : 'yes'; o.className = cls || ''; o.innerHTML = html; o.hidden = false; o.scrollTop = 0; $('app').classList.add('cover'); $('app').dataset.scene = cls || ''; $('home').style.visibility = o.dataset.home === 'no' ? 'hidden' : ''; renderTop(); }
   // A new screen ignores taps until the player pauses, so frantic tapping never buys an upgrade or skips an ending.
   let lockedUntil = 0;
@@ -372,6 +376,7 @@ const contest = S.quest && deal && deal.sell && !deal.closed;
       '<div class="cols"><div><small>' + L('Виторг за день', 'Earned today') + '</small><b class="' + (S.earned < 0 ? 'minus' : '') + '">' + (S.earned < 0 ? '−' : '+') + money(Math.abs(S.earned)) + '</b></div><div><small>' + L('Вдалих угод', 'Deals closed') + '</small><b>' + S.deals + L(' із ', ' of ') + S.tries + '</b></div></div>' +
       (S.prize ? '<p class="won">' + L('Приз змагань: +', 'Competition prize: +') + money(S.prize) + '</p>' : '') + (endless ? '<p>' + L('Ще можна зірвати угод: ', 'Deals you may still lose: ') + S.lives + '. ' + L('Завтра покупці нетерплячіші.', 'Tomorrow buyers are less patient.') + '</p>' : '<div class="ads"><small>' + L('Оголошення', 'Classified ads') + '</small><div class="ups">' + UP_IDS.map((id, i) => '<span class="' + (i < S.level ? 'has' : i === S.level ? 'nx' : '') + '" role="img" aria-label="' + T(D.UPGRADE_TEXT[id].name) + '">' + icon(id) + '</span>').join('') + '</div></div>') +
       (endless ? '' : u ? '<button class="alt ' + tip.state + '" id="up"' + (tip.state === 'poor' ? ' disabled' : '') + '>' + T(D.UPGRADE_TEXT[u.id].name) + L(' для діда: ', ' for Grandpa: ') + money(u.cost) + '<br><small>' + upgradeWords(tip) + '</small></button>' : '<p>' + L('Дід прокачаний на максимум!', 'Grandpa is fully upgraded!') + '</p>') + '</article><button class="go" id="next">' + L('Завтра на базар', 'Back to market') + '</button>', 'evening');
+    banner();
     if (sound) { guard(); if (back) { A.back(); if (rnd() < 0.5) setTimeout(() => { if (S.phase === 'dayend' && screen) A.voice('g_home', lang); }, 1300); } else A.tap(); if (S.mode === 'endless' && S.day >= 10) award('marathon'); }
     on('up', b => {
       // too early is allowed, it only takes a second tap: the money is the player's
@@ -401,6 +406,7 @@ const contest = S.quest && deal && deal.sell && !deal.closed;
     else show('<div class="pic">' + BANK() + '<div class="p" style="width:min(33cqw,36cqh)">' + personHtml('goat_happy', 'chew') + '</div><div class="p fl" style="width:min(33cqw,36cqh)">' + grandpaHtml(S.level, 'nod') + '</div><div id="efx"></div></div><div class="box"><h2>' + L('У тебе мільйон і тиша. А коза з дідом відкрили банк.', 'You have a million and silence. The goat and Grandpa opened a bank.') + '</h2><div class="bill"><span>' + L('Рахунок за користування дідом', 'Invoice for the use of Grandpa') + '</span><b>' + money(S.money + 1) + '</b><small>' + L('Сплатити до вчора. З повагою, Коза', 'Due yesterday. Sincerely, the Goat') + '</small></div>' + result, 'bank');
     if (first) { const e = seen; e[which] = 1; ST.set('ends', e); emit('ending', { ending: which, days: S.day }); if (e.endA && e.endB) award('both'); if (which === 'endC') award('secret');
       guard(); which === 'endB' ? A.goat('laugh') : A.fanfare(); if (which === 'endC') setTimeout(() => A.goat('love'), 1100); if (which === 'endA') setTimeout(() => A.voice('g_howmuch', lang), 1100); burst($('efx'), which === 'endB' ? 30 : 60, which === 'endB'); }
+    banner();
     on('recap', () => { A.tap(); recap(which); }); on('again', () => start(E.newState())); on('share', () => { A.tap(); shareResult(); });
   }
   /* ---------- one calm summary instead of a queue of pop-ups ---------- */

@@ -78,24 +78,7 @@
     show(me() ? 'me' : new URLSearchParams(location.search).get('m') === 'log' ? 'log' : 'reg');
   }
 
-  /* ---------- advertising: nothing is requested from the ad network before a yes; the script lives in a sandboxed frame ---------- */
-  const ads = $('ads');
-  if (ads) {
-    const ask = ads.querySelector('.ask'), slot = ads.querySelector('.slot'), choice = () => get('babai_ads'); let frame = null, seen = null;
-    const load = () => {
-      if (frame) return; const small = ads.clientWidth < 510; frame = document.createElement('iframe');
-      frame.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox'); frame.title = en ? 'Advertisement' : 'Реклама';
-      frame.width = small ? 160 : 468; frame.height = small ? 300 : 60; frame.src = ads.dataset.src + (small ? '#s' : ''); slot.appendChild(frame);
-    };
-    const paint = () => {
-      const c = choice(); ask.hidden = c !== null; slot.hidden = c !== '1'; ads.hidden = c === '0'; if (seen) { seen.disconnect(); seen = null; }
-      if (c !== '1') { if (frame) { frame.remove(); frame = null; } return; }
-      if (!('IntersectionObserver' in window)) return load();
-      seen = new IntersectionObserver(l => { if (l.some(x => x.isIntersecting)) { seen.disconnect(); load(); } }, { rootMargin: '200px' }); seen.observe(ads);
-    };
-    ads.addEventListener('click', e => { const b = e.target.closest('[data-ads]'); if (b) { try { localStorage.setItem('babai_ads', b.dataset.ads); } catch (x) {} if (choice() === null) ads.hidden = true; else paint(); } });
-    $('adset').addEventListener('click', () => { try { localStorage.removeItem('babai_ads'); } catch (x) {} paint(); ads.scrollIntoView({ block: 'center' }); });
-    addEventListener('message', e => { if (frame && e.source === frame.contentWindow && e.data && e.data.ad === 0) ads.hidden = true; });
-    paint();
-  }
+  /* ---------- advertising: one module for the site and the games ---------- */
+  const adp = $('ads');
+  if (adp) { const j = document.createElement('script'); j.src = adp.dataset.src; j.onload = () => adp.appendChild(window.BabaiAds.slot(en)); document.head.appendChild(j); }
 }

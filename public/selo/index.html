@@ -2035,7 +2035,14 @@ try{const rm=new URLSearchParams(location.search).get("room");if(rm){localStorag
 
 function lvb(cmp){const v=LVL(),hf0=(ME&&ME.f)||(typeof FX!=="undefined"&&FX.me)||[0,1,1,0,SH[0],0],av=`<svg viewBox="${mePic(1)?"14 4 72 72":"8 6 84 84"}" width="46" height="46">${heroMe(1)}</svg>`;if(cmp)return`<span class="lvc ${frm(v.l)}" role=button title="${T("Рівень|Level")} ${v.l}" onclick="lvlPanel()">${av}<b>${v.l}</b></span>`;return`<span class=lvb role=button onclick="lvlPanel()"><span class="lva ${frm(v.l)}">${av}</span><b class=lvn>${v.l}</b><span class=lvt><b><span class=lvL>${T("Рівень|Level")}</span><span class=lvS>${T("Рів.|Lv.")}</span> ${v.l}</b><i><u style="width:${Math.round(v.cur/v.need*100)}%"></u></i></span></span>`}
 function stFix(){try{if(st.ai===2){st.n="load";st.Q=st.Q||[]}else{const nx=life();st.n=nx==="fin"?(st.f.end=1,EN.find(e=>e[3]())[0]):nx}}catch(e){st=fresh(st.dt)}if(!S[st.n])st=fresh(st.dt);save()}
+// Банер Adsterra: лише на сайті, лише в меню й на екрані кінцівки, без нагород (мережа їх забороняє). Не для преміуму й підписки.
+let BNR=null,BNL=0;function bnr(){if(!WEBACC()||PREM()||CUS()){if(BNR)BNR.hidden=true;return}
+ if(!window.BabaiAds){if(!BNL){BNL=1;const s=document.createElement("script");s.src="../ads.js?2";s.onload=bnr;document.head.appendChild(s)}return}
+ const n=S[st.n],on=!CR&&(MENU||(!TH2&&st.n!=="home"&&!st.on&&!st.dead&&n&&!n.c.length&&!["load","epi","judge","lim"].includes(st.n)));
+ if(!BNR&&on){BNR=document.createElement("div");BNR.style.cssText="padding:0 12px 24px;position:relative;z-index:1";BNR.appendChild(BabaiAds.slot(lang));document.getElementById("app").after(BNR)}
+ if(BNR)BNR.hidden=!on}
 function draw(){
+  setTimeout(bnr,0);
   if(BOSS()&&st&&!st.on&&(st.m||0)<100000)st.m=999999;
   document.body.classList.toggle("vb",!!(CR||MENU||TH2||(st&&st.n==="home")));
   setTimeout(()=>{try{const n0=S[st.n],L0=st.lc||0;window.LBK=document.querySelector('.kb image')?window.LBK2:null}catch(e){}},0);
