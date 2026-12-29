@@ -1548,6 +1548,7 @@ function speak0(force){const sy=window.speechSynthesis,n=S[st.n];
   const key=st.n+"|"+st.y+"|"+st.k+"|"+n.t;if(key===spk&&!force)return;spk=key;
   const raw=T(n.t).split(" · ").pop().replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/[«»]/g,"");
   const h=hs(WH(n).split("|")[1]||"x");sayText(raw,.94+(h%7)/50,h%6)}
+async function againAd(){if(WEBACC()&&!PREM()&&!CUS()&&window.BabaiAds&&BabaiAds.popup&&!["load","judge"].includes(st.n))await BabaiAds.popup(lang);again()}
 function again(){const th=st.th,m=st.ai,tp0=st.tp,ln0=st.len,tn0=st.tn;st=fresh(st.dt);if(m===2){st.th=th;st.tp=tp0;st.len=ln0;st.tn=tn0;st.Q=[];st.kit=null;st.inv={}}save();draw();window.scrollTo(0,0)}
 function bld(k){const b=B[k],l=st.b[k]||0,c=BCOST(k);if(l>=3||st.m<c||(k==="cafe"&&!st.b.shop))return;st.m-=c;st.r+=b[3];st.b[k]=l+1;bp(520,.14);burst(["🔨","✨"]);st.f["b_"+k]=1;st.o=0;save();draw()}
 function map(){
@@ -2037,7 +2038,7 @@ function lvb(cmp){const v=LVL(),hf0=(ME&&ME.f)||(typeof FX!=="undefined"&&FX.me)
 function stFix(){try{if(st.ai===2){st.n="load";st.Q=st.Q||[]}else{const nx=life();st.n=nx==="fin"?(st.f.end=1,EN.find(e=>e[3]())[0]):nx}}catch(e){st=fresh(st.dt)}if(!S[st.n])st=fresh(st.dt);save()}
 // Банер Adsterra: лише на сайті, лише в меню й на екрані кінцівки, без нагород (мережа їх забороняє). Не для преміуму й підписки.
 let BNR=null,BNL=0;function bnr(){if(!WEBACC()||PREM()||CUS()){if(BNR)BNR.hidden=true;return}
- if(!window.BabaiAds){if(!BNL){BNL=1;const s=document.createElement("script");s.src="../ads.js?2";s.onload=bnr;document.head.appendChild(s)}return}
+ if(!window.BabaiAds){if(!BNL){BNL=1;const s=document.createElement("script");s.src="../ads.js?3";s.onload=bnr;document.head.appendChild(s)}return}
  const n=S[st.n],on=!CR&&(MENU||(!TH2&&st.n!=="home"&&!st.on&&!st.dead&&n&&!n.c.length&&!["load","epi","judge","lim"].includes(st.n)));
  if(!BNR&&on){BNR=document.createElement("div");BNR.style.cssText="padding:0 12px 24px;position:relative;z-index:1";BNR.appendChild(BabaiAds.slot(lang));document.getElementById("app").after(BNR)}
  if(BNR)BNR.hidden=!on}
@@ -2082,7 +2083,7 @@ function draw(){
   {const en=EN.find(e=>e[0]===st.n);if(en)h+=`<div class="card endc"><div class=ei>${en[2]}</div>${T("Кінцівка|Ending")}<b>${T(en[1])}</b><small>${T("Відкрито кінцівок|Endings found")}: ${ENS().length}/${EN.length}</small></div><button class="c end" style="text-align:center" onclick="shareCard()">📸 ${T("Картка результату|Result card")}</button>`}
   if(st.ai===2&&st.en2&&st.f.end&&st.n==="L"&&!n.c.length){const en=st.en2;h+=`<div class="card endc"><div class=ei>${en[2]}</div>${T("Кінцівка|Ending")}<b>${T(en[1])}</b><small>${T("Відкрито|Found")}: ${AEs().length}/${AEN.length}${st.dly?" · 📅 "+T("серія|streak")+" "+LSg("selo_ds","1")+" 🔥":""}</small></div><button class="c end" style="text-align:center" onclick="shareCard()">📸 ${T("Картка результату|Result card")}</button>`}
   if(st.n==="lim"){h+=`<div class=card>${T("Нові безкоштовні сцени з'являться завтра. А поки можна:|New free scenes arrive tomorrow. Meanwhile you can:")}</div>`+(ADS()?`<button class="c end" onclick="showAd('ai',aiBonus)">🎬 ${T("Подивитись рекламу|Watch an ad")}: +${CFG.aiAd} ${T("сцени|scenes")}</button>`:"")+(PREM()?"":`<button class=c style="border:2px solid #ffd36b" onclick="buy(CFG.premSku)"><b>⭐ ${T("Преміум|Premium")} · ${CFG.premPrice}</b><small>${CFG.aiPrem} ${T("ШІ-сцен на день, без реклами, назавжди|AI scenes a day, no ads, forever")}</small></button>`)+`<button class=c onclick="newClassic()">📖 ${T("Грати класичну історію (без ліміту)|Play the classic story (no limit)")}</button><button class=sm onclick="MENU=true;draw()">← ${T("Меню|Menu")}</button>`}
-  else if(!n.c.length&&st.n!=="load"&&st.n!=="epi"&&st.n!=="judge")h+=`<button class="c end" onclick="again()">${T(U.again)}</button>`;
+  else if(!n.c.length&&st.n!=="load"&&st.n!=="epi"&&st.n!=="judge")h+=`<button class="c end" onclick="againAd()">${T(U.again)}</button>`;
   h+=`<div style="margin-top:18px">${PAN}</div>`;
   h+=st.ai===2?(KIT()?`<button class="fab kf" onclick="kshop()">${st.kit.shop[0]} ${st.kit.shop[1+lang]}</button>`:""):`<button class=fab onclick="st.o=1-st.o;draw();scrollTo(0,0)"><i class=ci style="background-image:var(--ic-bricks);width:28px;height:28px;margin:-4px 8px -4px 0"></i>${T(U.bld)}</button>`;
   if(RP)h+=repP();

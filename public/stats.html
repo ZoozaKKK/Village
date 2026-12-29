@@ -302,6 +302,11 @@ tbody tr:hover td{background:var(--card2)}
   <div class="card scroll" style="padding:4px 0"><table id="tb"></table></div>
   <p class="note">Дні рахуються за часом UTC: доба починається о 01:00 за Берліном. Гравці = скільки пристроїв відкрили гру за день, кожен рахується раз на добу.</p>
 </section>
+<section id="dgames" aria-labelledby="dgh">
+ <div class="ihd"><h2 id="dgh">🎮 Ігри розробників</h2><span id="dgc" class="mute"></span></div>
+ <p class="note" id="dgm" role="status">Щоб побачити ігри на перевірку, увійди ключем адміністратора в розділі «Ідеї гравців» нижче.</p>
+ <div id="dgl" class="ilist"></div>
+</section>
 <section id="ideas" aria-labelledby="ideash">
  <div class="ihd"><h2 id="ideash">💡 Ідеї гравців</h2><span id="icnt" class="mute"></span></div>
  <div class="card" style="margin-top:12px">
@@ -548,6 +553,20 @@ $("pmk").onclick=async()=>{
 };
 $("pcp").onclick=async()=>{try{await navigator.clipboard.writeText($("pcodev").dataset.code||"");$("pcp").textContent="Скопійовано"}catch(e){$("pcp").textContent="Не вдалося"}};
 list();
+})();
+</script>
+<script>
+(()=>{ // Перевірка ігор: перед «Прийняти» відкрий посилання й пограй. Ключ той самий, що для ідей.
+const $=i=>document.getElementById(i),mk=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};let last="";
+const key=()=>sessionStorage.getItem("idk")||"";
+const api=async(op,b)=>{try{const r=await fetch("/api/"+op,{method:"POST",headers:{"content-type":"application/json","x-admin-key":key()},body:JSON.stringify(b||{})});return{s:r.status,j:await r.json().catch(()=>({}))}}catch(e){return{s:0,j:{}}}};
+async function load(){const {s,j}=await api("games_all");if(s!==200){$("dgm").textContent=s===401?"Ключ не підходить.":"Сервер ще не підтримує цей розділ або немає зв'язку ("+s+").";$("dgl").replaceChildren();$("dgc").textContent="";return}
+ const nw=j.rows.filter(g=>g.st==="new").length;$("dgc").textContent="на перевірці: "+nw;$("dgm").textContent=j.rows.length?"Відкрий посилання, пограй, тоді вирішуй.":"Ігор ще немає.";
+ $("dgl").replaceChildren(...j.rows.map(g=>{const c=mk("article","icard"+(g.st==="ok"?" is-done":g.st==="no"?" is-rej":"")),i=mk("img"),a=mk("a","",g.url),n=mk("input","inotein"),r=mk("div","iact");if(g.k){i.src="/api/cover?id="+g.id+"&k="+g.k;i.alt="";i.style.cssText="width:100%;border-radius:10px"}
+  a.href=/^https:\/\//.test(g.url)?g.url:"#";a.target="_blank";a.rel="noopener noreferrer";a.style.overflowWrap="anywhere";n.placeholder="Коментар автору (можна порожній)";n.value=g.note||"";
+  for(const [k,l] of [["ok","Прийняти"],["no","Відхилити"],["new","На перевірку"]]){if(k===g.st)continue;const b=mk("button","",l);b.onclick=async()=>{b.disabled=true;const x=await api("game_st",{id:g.id,st:k,note:n.value});if(x.s===200)load();else{b.disabled=false;$("dgm").textContent="Не збереглося ("+x.s+")"}};r.append(b)}
+  if(g.k)c.append(i);c.append(mk("b","",g.ti),mk("p","itxt",g.de),a,mk("div","imeta",(g.by||"?")+" · "+g.n+" · "+({new:"на перевірці",ok:"у каталозі",no:"відхилено"})[g.st]),n,r);return c}))}
+setInterval(()=>{if(key()!==last){last=key();if(last)load();else{$("dgl").replaceChildren();$("dgc").textContent=""}}},800);
 })();
 </script>
 </body>

@@ -9,7 +9,7 @@ window.BabaiAds = (() => {
   const host = location.hostname, frameBase = window.BABAI_AD_BASE || (host === MAIN ? 'https://' + SECOND + '/' : host === SECOND ? 'https://' + MAIN + '/' : '');
   const ASK = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' ');
   const css = document.createElement('style');
-  css.textContent = '.bads{box-sizing:border-box;width:100%;max-width:500px;margin:36px auto 0;padding:14px 14px 12px;border-radius:18px;background:#1a1030e6;color:#f4eaff;font:500 15px/1.45 system-ui,sans-serif;text-align:center;flex:none;position:relative;z-index:1}.bads p{margin:0 0 10px}.bads small{display:block;font-size:14px;opacity:.8;margin-top:6px}.bads a{color:#d9b8ff}.bads button{appearance:none;font:600 15px/1.2 system-ui,sans-serif;color:#f4eaff;background:none;border:2px solid #a25bff;border-radius:22px;min-height:44px;padding:0 18px;margin:0 4px;cursor:pointer;box-shadow:none;text-shadow:none;width:auto;display:inline-block}.bads .off{border:0;text-decoration:underline;font-weight:500;font-size:14px;opacity:.85}.bads iframe{display:block;border:0;margin:0 auto;max-width:100%;background:none}.bads .own{display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;color:#fff;min-height:60px}.bads .own img{width:104px;height:66px;object-fit:cover;border-radius:12px;flex:none}.bads .own b{display:block;font-size:18px;line-height:1.2}.bads .own span{font-size:15px;opacity:.85}.bads button:focus-visible,.bads a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}';
+  css.textContent = '.bads{box-sizing:border-box;width:100%;max-width:500px;margin:36px auto 0;padding:14px 14px 12px;border-radius:18px;background:#1a1030e6;color:#f4eaff;font:500 15px/1.45 system-ui,sans-serif;text-align:center;flex:none;position:relative;z-index:1}.bads p{margin:0 0 10px}.bads small{display:block;font-size:14px;opacity:.8;margin-top:6px}.bads a{color:#d9b8ff}.bads button{appearance:none;font:600 15px/1.2 system-ui,sans-serif;color:#f4eaff;background:none;border:2px solid #a25bff;border-radius:22px;min-height:44px;padding:0 18px;margin:0 4px;cursor:pointer;box-shadow:none;text-shadow:none;width:auto;display:inline-block}.bads .off{border:0;text-decoration:underline;font-weight:500;font-size:14px;opacity:.85}.bads iframe{display:block;border:0;margin:0 auto;max-width:100%;background:none}.bads .own{display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;color:#fff;min-height:60px}.bads .own img{width:104px;height:66px;object-fit:cover;border-radius:12px;flex:none}.bads .own b{display:block;font-size:18px;line-height:1.2}.bads .own span{font-size:15px;opacity:.85}.badpop{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:#0b0618d9;overflow:auto}.badpop>div{width:min(100%,500px);display:grid;gap:18px;justify-items:center}.badpop .bads{margin:0}.badx{appearance:none;font:700 17px/1.2 system-ui,sans-serif;min-height:52px;min-width:210px;padding:0 26px;border-radius:26px;border:0;background:#ffd23f;color:#241200;cursor:pointer}.badx:disabled{background:#4b3a63;color:#d8c8f0}.badx:focus-visible{outline:3px solid #fff;outline-offset:3px}.bads button:focus-visible,.bads a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}';
   document.head.appendChild(css);
   const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const set = v => { try { v === null ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, v); } catch (e) {} said = v; };
@@ -43,5 +43,22 @@ window.BabaiAds = (() => {
     el.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; e.stopPropagation(); set(b.dataset.a || null); paint(); });
     requestAnimationFrame(paint); return el; // it has a width only once it is on the page
   }
-  return { slot };
+  /* Pop-up between rounds. Resolves true after it was shown and closed, false at once when none is due.
+     At most one in GAP; the close button works from the third second, so a tap meant for the game cannot hit the ad. */
+  const GAP = 150000; let last = performance.now() - GAP + 45000, open = false;
+  function popup(en) {
+    if (open || performance.now() - last < GAP || document.hidden) return Promise.resolve(false);
+    open = true;
+    return new Promise(done => {
+      const back = document.activeElement, w = document.createElement('div'); w.className = 'badpop'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', en ? 'Advertising' : 'Реклама');
+      const box = document.createElement('div'), x = document.createElement('button'); x.type = 'button'; x.className = 'badx'; x.disabled = true; box.append(slot(en), x); w.append(box); document.body.append(w);
+      let left = 3; const word = () => { x.textContent = left > 0 ? (en ? 'Continue in ' : 'Далі через ') + left : (en ? 'Continue' : 'Продовжити'); }; word();
+      const t = setInterval(() => { left--; word(); if (left <= 0) { clearInterval(t); x.disabled = false; x.focus({ preventScroll: true }); } }, 1000);
+      const shut = () => { if (x.disabled) return; open = false; last = performance.now(); w.remove(); removeEventListener('keydown', key, true); try { back && back.focus && back.focus({ preventScroll: true }); } catch (e) {} done(true); };
+      const key = e => { if (w.contains(e.target) && (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ')) { e.stopPropagation(); return; } e.stopPropagation(); if (e.key === 'Escape') shut(); else if (e.key !== 'Tab') e.preventDefault(); };
+      addEventListener('keydown', key, true); x.addEventListener('click', shut);
+      for (const n of ['pointerdown', 'pointerup', 'touchstart', 'touchmove', 'touchend', 'mousedown', 'mouseup']) w.addEventListener(n, e => e.stopPropagation());
+    });
+  }
+  return { slot, popup };
 })();
