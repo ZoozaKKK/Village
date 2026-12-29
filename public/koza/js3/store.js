@@ -1,7 +1,7 @@
 // Save game, missions and prices. Works without localStorage too.
 import { UP_COST, POWERS } from './config.js'; import { Rng } from './rng.js';
 const KEY = 'koza_save1';
-const fresh = () => ({ v: 1, cabs: 0, best: 0, bestScore: 0, runs: 0, up: {}, skins: ['bodia'], skin: 'bodia', set: 0, prog: [0, 0, 0], done: 0, daily: { day: '', best: 0 }, opt: { sound: true, music: true, motion: null, vibro: true, lang: '' }, taught: {} });
+const fresh = () => ({ v: 1, cabs: 0, best: 0, bestScore: 0, runs: 0, up: {}, skins: ['bodia'], skin: 'bodia', set: 0, prog: [0, 0, 0], done: 0, daily: { day: '', best: 0 }, opt: { sound: true, music: true, motion: null, vibro: true, lang: '' }, taught: {}, joked: 0 });
 const num = (x, d = 0) => (Number.isFinite(x) && x >= 0 ? x : d);
 export function clean(o) { // anything broken falls back to a sane value
   const f = fresh(); if (!o || typeof o !== 'object' || Array.isArray(o)) return f;
@@ -12,6 +12,7 @@ export function clean(o) { // anything broken falls back to a sane value
   if (Array.isArray(o.prog)) f.prog = [0, 1, 2].map(i => num(o.prog[i]));
   if (o.daily && typeof o.daily.day === 'string') f.daily = { day: o.daily.day, best: num(o.daily.best) };
   if (o.opt && typeof o.opt === 'object') { for (const k of ['sound', 'music', 'vibro']) if (typeof o.opt[k] === 'boolean') f.opt[k] = o.opt[k]; if (typeof o.opt.motion === 'boolean') f.opt.motion = o.opt.motion; if (o.opt.lang === 'ua' || o.opt.lang === 'en') f.opt.lang = o.opt.lang; }
+  f.joked = o.joked ? 1 : 0;
   if (o.taught && typeof o.taught === 'object') for (const k of ['L', 'U', 'D']) if (o.taught[k]) f.taught[k] = 1;
   return f;
 }

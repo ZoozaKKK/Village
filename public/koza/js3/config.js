@@ -9,10 +9,10 @@ export const COYOTE = 0.09, BUFFER = 0.16;
 export const HX = 0.36, HD = 0.45, H_STAND = 1.15, H_SLIDE = 0.6; // forgiving goat box
 export const BIOME_LEN = 600;
 export const BIOMES = ['street', 'garden', 'sunflowers', 'market', 'kupala', 'snow'];
-export const GRACE = 25, GRACE_KIND = 45;            // first hit before this is only a stumble; first three runs: two hits, longer
+export const GRACE = 35, GRACE_KIND = 45;            // first hit before this is only a stumble; first three runs: two hits, longer
 // Speed grows with the speed itself, so the generator and the run always agree. Slow at first, full pace after about a minute.
 export const pace = s => (VR - s) / VTAU * (s < 4 ? 0.45 : 1);
-export const gapT = (t, kind) => Math.max(0.5, 1.2 - 0.0045 * Math.max(0, t - 45)) + (kind ? 0.7 : 0.55) * Math.max(0, 1 - t / (kind ? 75 : 55)); // seconds between rows
+export const gapT = (t, kind) => Math.max(0.5, 1.2 - 0.0045 * Math.max(0, t - 45)) + (kind ? 0.75 : 0.65) * Math.max(0, 1 - t / (kind ? 80 : 70)); // seconds between rows
 export const CHASE_T = 8, LATE = 120;                           // Grandpa stays close this long
 
 // cls: J jump, S slide, B go round, R run up on top. y0..y1 solid height, len depth, hw half width,
@@ -53,3 +53,7 @@ export const POWERS = ['magnet', 'boots', 'bucket', 'borsch', 'moto'];
 export const POWER_T = { magnet: 8, boots: 8, bucket: 20, borsch: 10, moto: 6 };
 export const UP_COST = [100, 250, 600, 1400, 3000];
 export const CONTINUE_COST = 100;
+export const MAD_NEAR = 10, MAD_T = 4;                // so many near misses without a stumble: the goat turns the tables
+export const SLIP_T = 0.95, SLIP_BONUS = 50;         // flight of the slipper; being hit costs nothing but pride
+export const VISITS = [700, 1500, 2600];             // Grandpa comes back on a scooter, a cart, a tractor
+export const GIFT = 20;                              // golden cabbage from a neighbour

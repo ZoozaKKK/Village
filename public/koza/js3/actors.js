@@ -1,6 +1,6 @@
 // The goat and Grandpa: one skinned mesh each plus an ink outline, animated by hand-written poses.
 import * as THREE from '../vendor/three.module.min.js';
-import { Builder } from './geo.js'; import { toon } from './mats.js'; import { C, motoParts } from './props.js';
+import { Builder } from './geo.js'; import { toon } from './mats.js'; import { C, motoParts, RIDES } from './props.js';
 const PI = Math.PI, H = PI / 2, sin = Math.sin, cos = Math.cos, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
 
@@ -112,6 +112,7 @@ export class Goat {
     b.neck.rotation.x += -0.12 - pitch * 0.55 - 0.13 * sin(p + 0.8) * run - 0.55 * sl; b.neck.rotation.y = hy * 0.42; b.head.rotation.x += 0.1 - pitch * 0.4 + 0.12 * sin(p + 2.2) * run + 0.55 * sl; b.head.rotation.y = hy * 0.58; b.head.rotation.z += lk * 0.12;
     b.earL.rotation.z = this.ear + sl * 0.5; b.earR.rotation.z = -this.ear - sl * 0.5; b.earL.rotation.y = 0.35 + 0.3 * sl; b.earR.rotation.y = -0.35 - 0.3 * sl; b.beard.rotation.x = -0.5 - 0.3 * sin(p * 2); b.jaw.rotation.x = st.mouth ? -0.45 : wob ? -0.4 : 0; b.tail.rotation.z = tail; b.tail.rotation.x += 0.25 * sin(p * 2);
     b.lid.rotation.x += st.scared || wob ? -0.55 : 0;
+    if (st.mad) { b.neck.rotation.x -= 0.55; b.head.rotation.x -= 0.35; b.lid.rotation.x -= 0.4; b.earL.rotation.y += 0.5; b.earR.rotation.y -= 0.5; }
     this.g.rotation.z += this.lean; this.g.rotation.y += this.lean * 0.75;
     this.sqs(st.y, by);
   }
@@ -146,11 +147,12 @@ export class Dida {
     // long johns he picks up on the way, worn as a hat
     { const o = { bone: I.johns }; b.rbox(0.66, 0.3, 0.6, '#fff', { p: [0, 1.98, 0], ...o, bev: 0.12 }); for (const k of [-1, 1]) { b.rbox(0.2, 0.8, 0.2, '#fff', { p: [k * 0.4, 1.72, 0.12], r: [0.25, 0, k * 0.25], ...o }); for (const y of [1.55, 1.8, 2.0]) b.ball(0.05, C.red, { p: [k * 0.42, y, 0.24], seg: 6, ...o }); } b.ball(0.07, C.red, { p: [0, 2.0, 0.3], seg: 6, ...o }); }
     b.ico(0.22, '#5fae2a', { p: [-1.0, 1.2, 0], det: 1, top: '#c8f07a', bone: I.cab });
-    this.r.mesh(b.build(true), 0.024, this.g); scene.add(this.g); this.g.scale.setScalar(1.02); this.ph = 0; this.t = 0; this.jk = 0; this.sk = 1;
+    this.r.mesh(b.build(true), 0.024, this.g); scene.add(this.g); this.g.scale.setScalar(1.02); this.ph = 0; this.t = 0; this.jk = 0;
+    this.rides = RIDES.map(f => { const g = f().build(true), q = new THREE.Group(); q.add(new THREE.Mesh(g, toon()), new THREE.Mesh(g, toon({ outline: 0.02 }))); q.children.forEach(m => (m.frustumCulled = false)); q.visible = false; this.g.add(q); return q; });
   }
   arms(l, l2, r, r2) { const b = this.r.b; b.al.rotation.set(...l); b.al2.rotation.set(...l2); b.ar.rotation.set(...r); b.ar2.rotation.set(...r2); }
-  pose(dt, st) { // mode: idle (admiring cabbages), turn, run, ski, puff
-    const b = this.r.b; this.t += dt; const t = this.t; for (const n in b) { b[n].rotation.set(0, 0, 0); b[n].position.copy(b[n].userData.p); }
+  pose(dt, st) { // mode: idle (admiring cabbages), run, ride, flee, ski, puff, proud
+    const b = this.r.b; this.rides.forEach((r, i) => (r.visible = st.mode === 'ride' && st.ride === i + 1)); this.t += dt; const t = this.t; for (const n in b) { b[n].rotation.set(0, 0, 0); b[n].position.copy(b[n].userData.p); }
     this.jk += ((st.johns ? 1 : 0) - this.jk) * Math.min(1, dt * 10); b.johns.scale.setScalar(Math.max(0.001, this.jk)); b.hat.scale.setScalar(Math.max(0.001, 1 - this.jk)); b.cab.scale.setScalar(st.mode === 'idle' ? 1 : 0.001); this.g.rotation.x = 0; this.g.rotation.z = 0;
     if (st.mode === 'idle') { b.chest.rotation.x = 0.05 * sin(t * 2); this.arms([0.2, 0.5, 0.75 + 0.05 * sin(t * 2)], [0, 1.0, 0.2], [0, -0.5, -1.0], [0, -1.3, 0]); b.head.rotation.set(-0.08, 0.3 * sin(t * 0.8), 0.08 * sin(t * 1.6)); b.hip.position.y += 0.012 * sin(t * 2.2); b.beard.rotation.x = 0.06 * sin(t * 3); b.jaw.scale.setScalar(0.5); return; }
     b.jaw.scale.setScalar(1);
@@ -158,11 +160,16 @@ export class Dida {
     if (st.mode === 'puff') { b.chest.rotation.x = -0.55 + 0.1 * sin(t * 7); b.head.rotation.x = 0.35 + 0.1 * sin(t * 7); this.arms([0, 0, 1.15], [0, 0.4, 0], [0, 0, -1.15], [0, -0.4, 0]); b.ll.rotation.x = 0.2; b.lr.rotation.x = 0.2; b.ll2.rotation.x = -0.3; b.lr2.rotation.x = -0.3; b.hip.position.y -= 0.05; return; }
     if (st.mode === 'ski') { // hanging on to the collar, slippers for skis
       const w = sin(t * 26); b.hip.position.y -= 0.1 - 0.02 * w; b.hip.rotation.x = 0.42 + 0.04 * w; b.chest.rotation.x = -0.18; b.head.rotation.set(0.25, 0, 0.12 * w); b.ll.rotation.set(0.62, 0, -0.18 + 0.05 * w); b.lr.rotation.set(0.72, 0, 0.18 + 0.05 * w); b.ll2.rotation.x = -0.35; b.lr2.rotation.x = -0.3; this.arms([0, -1.4 + 0.05 * w, 0.35], [0, -0.1, 0], [0, 1.4 + 0.05 * w, -0.35], [0, 0.1, 0]); b.beard.rotation.x = 0.8 + 0.15 * w; b.jaw.scale.set(1.2, 1.7, 1); this.g.rotation.z = 0.08 * w; return; }
+    if (st.mode === 'ride') { // one foot pushes the scooter; on wheels he sits and steers
+      const k = st.ride, w = sin(t * 23), q = sin(t * 9), R = this.rides[k - 1]; R.position.y = 0.02 * Math.abs(w); R.rotation.z = 0.025 * w; b.head.rotation.set(0.12, 0.1 * q, 0.07 * q); b.beard.rotation.x = 0.5 + 0.2 * w; b.jaw.scale.set(1.1, 1 + 0.6 * Math.abs(sin(t * 8)), 1); b.chest.rotation.set(-0.16, 0, 0.05 * q);
+      if (k === 1) { b.hip.position.set(0, 1.04 + 0.05 * q, 0.1); b.hip.rotation.x = -0.12; b.ll.rotation.set(-0.35 + 1.0 * q, 0, -0.22); b.ll2.rotation.x = -0.3 - 0.5 * Math.max(0, -q); b.lr.rotation.x = 0.12; b.lr2.rotation.x = -0.15; } else { b.hip.position.set(0, k === 2 ? 0.92 : 1.02, 0.28); b.hip.rotation.x = 0.06; for (const n of ['ll', 'lr']) { b[n].rotation.set(1.25, 0, n === 'll' ? -0.2 : 0.2); b[n + '2'].rotation.x = -1.0; } b.hip.position.y += 0.03 * Math.abs(w); }
+      this.arms([0, -1.25, 0.2], [0, -0.2, 0], [0, 0.4, 0.95 + 0.35 * q], [0, 0.1, 0.6 + 0.5 * sin(t * 9 + 0.7)]); return; }
     this.ph += dt * (1.9 + (st.v || 12) * 0.05) * PI * 2 * 0.72; const p = this.ph, s = sin(p), c = cos(p), a2 = Math.abs(sin(p + 0.3));
     b.hip.position.y += 0.13 * a2 - 0.03; b.hip.rotation.set(-0.16, 0.2 * s, 0.1 * s); b.chest.rotation.set(-0.12, -0.35 * s, -0.12 * s); b.head.rotation.set(0.2 + 0.08 * sin(p * 2), 0.12 * s, 0.1 * c); b.beard.rotation.x = 0.35 + 0.25 * sin(p * 2 + 1); b.beard.rotation.z = 0.25 * s; b.brow.position.y += 0.02 * sin(p * 2);
     b.ll.rotation.x = 1.25 * s + 0.25; b.lr.rotation.x = -1.25 * s + 0.25; b.ll2.rotation.x = -1.6 * Math.max(0, -c) - 0.15; b.lr2.rotation.x = -1.6 * Math.max(0, c) - 0.15; b.ll.rotation.z = -0.16; b.lr.rotation.z = 0.16;
     // left arm reaches for her tail, right arm waves the slipper
     const g = st.grab || 0; this.arms([0, -1.15 - 0.25 * s, 0.1 + 0.2 * c], [0, -0.25 + 0.4 * s, 0], [0, lerp(0.35, 1.2, g), 0.95 + 0.35 * sin(p * 2) - 0.6 * g], [0, 0.1, 0.55 + 0.6 * sin(p * 2 + 0.7)]); b.slip.rotation.z = 0.3 * sin(p * 2 + 1.4);
     b.jaw.scale.set(1.1, 1 + 0.6 * Math.abs(sin(t * 8)), 1);
+    if (st.mode === 'flee') { b.head.rotation.y = 2.0 + 0.2 * s; b.head.rotation.x = 0; this.arms([0, 0.2 * s, -1.05 + 0.25 * c], [0, 0, -0.5], [0, 0.2 * s, 1.05 + 0.25 * c], [0, 0, 0.5]); b.jaw.scale.set(1.3, 2, 1); }
   }
 }

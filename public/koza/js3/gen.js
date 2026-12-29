@@ -21,7 +21,7 @@ export const CHUNKS = [
   A(2, 'ggg ... g.g ggg ... .g.', 'geese'), A(2, 'S.S .T. J.J ...', 'wedding'), A(3, 't.. ..t ... .t. J.J', 'convoy')
 ];
 const CODE = { c: 'cart', R: 'ramp', T: 'table', g: 'geese', b: 'bike', t: 'tractor', h: 'bale' };
-const REST = A(0, '... ... ...');
+const REST = A(0, '...');
 const INTRO = [ // seconds and row, first runs only
   [6, 'JJJ'], [9, 'SSS'], [11, '...'], [13, '.c.'], [15, '...'], [17, '...'], [18.8, 'J.J']
 ];
@@ -61,7 +61,7 @@ export class Gen {
     this.recent = []; this.lead = ''; this.busy = [0, 0, 0];
     this.nextPower = opt.intro ? 16.5 : this.r.range(9, 14);
     this.nextSet = this.r.range(45, 60); this.lastPower = '';
-    this.cab = { on: true, n: 0 }; this.single = 0; this.id = 1;
+    this.nextGift = 200 + this.r.range(0, 80); this.cab = { on: true, n: 0 }; this.single = 0; this.id = 1;
     this.stats = { reroll: 0, rest: 0, chunks: 0, rows: 0 };
     this.obs = []; this.items = [];                 // waiting to be taken by the simulation
     if (opt.intro) this.intro(); else this.lead_in();
@@ -145,7 +145,7 @@ export class Gen {
   }
   choose() {
     const t = this.t, ph = t % 29, slow = this.opt.kind ? 45 : 32, base = Math.min(5, t / slow + (t > 20 ? 0.4 : 0));
-    if (ph > 25) return REST;
+    if (ph > 26.5) return REST; // one short breath
     if (t > this.nextSet) { this.nextSet = t + this.r.range(45, 60); return this.r.pick(CHUNKS.filter(c => c.set)); }
     const want = ph > 20 ? base + (t < 60 ? 0.4 : 1.2) : base - 0.7 + ph / 20;
     const w = CHUNKS.map((c, i) => {
@@ -190,6 +190,7 @@ export class Gen {
       this.lay(A, row, rest);
       const pp = this.rows[this.rows.length - 2];
       if (pp && r.next() < 0.16) this.gold(pp, A, row);
+      if (pp && A.d > this.nextGift) this.gift(pp, A, row);
       if (this.t > this.nextPower && !row.cells[row.p]) {
         let k; do k = r.pick(POWERS); while (k === this.lastPower);
         if (this.opt.intro && !this.lastPower) k = 'magnet';
@@ -234,6 +235,12 @@ export class Gen {
       const c = B.cells[b];
       this.cabbage((b - 1) * LANE, c && c.cls === 'J' ? 2.3 : 0.6, c && c.cls === 'J' ? c.mid : B.d, true);
       return;
+    }
+  }
+  gift(A, B, C) { // a neighbour holds a golden cabbage over an edge lane, away from the easy path, always escapable
+    for (const b of B.d & 1 ? [0, 2] : [2, 0]) {
+      if (b === B.p || B.cells[b] || B.d < this.busy[b] || !canGo(A, A.p, B, b, B.v) || !canGo(B, b, C, C.p, C.v)) continue;
+      this.cabbage((b - 1) * LANE, 1.15, B.d, true); this.items[this.items.length - 1].who = 1 + (this.id % 4); this.nextGift = B.d + 400 + this.r.range(-40, 40); return;
     }
   }
   upTo(d) { while (this.d < d) this.chunk(); }

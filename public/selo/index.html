@@ -2037,13 +2037,17 @@ try{const rm=new URLSearchParams(location.search).get("room");if(rm){localStorag
 function lvb(cmp){const v=LVL(),hf0=(ME&&ME.f)||(typeof FX!=="undefined"&&FX.me)||[0,1,1,0,SH[0],0],av=`<svg viewBox="${mePic(1)?"14 4 72 72":"8 6 84 84"}" width="46" height="46">${heroMe(1)}</svg>`;if(cmp)return`<span class="lvc ${frm(v.l)}" role=button title="${T("Рівень|Level")} ${v.l}" onclick="lvlPanel()">${av}<b>${v.l}</b></span>`;return`<span class=lvb role=button onclick="lvlPanel()"><span class="lva ${frm(v.l)}">${av}</span><b class=lvn>${v.l}</b><span class=lvt><b><span class=lvL>${T("Рівень|Level")}</span><span class=lvS>${T("Рів.|Lv.")}</span> ${v.l}</b><i><u style="width:${Math.round(v.cur/v.need*100)}%"></u></i></span></span>`}
 function stFix(){try{if(st.ai===2){st.n="load";st.Q=st.Q||[]}else{const nx=life();st.n=nx==="fin"?(st.f.end=1,EN.find(e=>e[3]())[0]):nx}}catch(e){st=fresh(st.dt)}if(!S[st.n])st=fresh(st.dt);save()}
 // Банер Adsterra: лише на сайті, лише в меню й на екрані кінцівки, без нагород (мережа їх забороняє). Не для преміуму й підписки.
+let HL=null;function homeL(){const on=MENU&&!CR&&WEBACC();if(on&&!HL){HL=document.createElement("p");HL.style.cssText="text-align:center;margin:0;padding:4px 12px 10px";document.getElementById("app").after(HL)}if(HL){HL.hidden=!on;if(on)HL.innerHTML='<a href="../'+(lang?"en/":"")+'" style="display:inline-block;padding:12px 18px;color:#ffe9a8;font-size:16px">'+(lang?"All Babai Games":"Усі ігри Babai Games")+"</a>"}}
+// Кнопка «Будувати» не повинна лежати на відповіді: поки вони накладаються, вона ховається, після прокрутки повертається
+function fabFit(){const f=document.querySelector(".fab");if(!f)return;const a=f.getBoundingClientRect();if(!a.width)return;const hit=[...document.querySelectorAll("#app .stc .c,#app .dc .c")].some(c=>{const b=c.getBoundingClientRect();return b.width&&b.top<a.bottom&&b.bottom>a.top&&b.left<a.right&&b.right>a.left});f.style.visibility=hit?"hidden":""}
+addEventListener("scroll",()=>fabFit(),{passive:true});addEventListener("resize",()=>fabFit());
 let BNR=null,BNL=0;function bnr(){if(!WEBACC()||PREM()||CUS()){if(BNR)BNR.hidden=true;return}
- if(!window.BabaiAds){if(!BNL){BNL=1;const s=document.createElement("script");s.src="../ads.js?3";s.onload=bnr;document.head.appendChild(s)}return}
+ if(!window.BabaiAds){if(!BNL){BNL=1;const s=document.createElement("script");s.src="../ads.js?4";s.onload=bnr;document.head.appendChild(s)}return}
  const n=S[st.n],on=!CR&&(MENU||(!TH2&&st.n!=="home"&&!st.on&&!st.dead&&n&&!n.c.length&&!["load","epi","judge","lim"].includes(st.n)));
  if(!BNR&&on){BNR=document.createElement("div");BNR.style.cssText="padding:0 12px 24px;position:relative;z-index:1";BNR.appendChild(BabaiAds.slot(lang));document.getElementById("app").after(BNR)}
  if(BNR)BNR.hidden=!on}
 function draw(){
-  setTimeout(bnr,0);
+  setTimeout(bnr,0);setTimeout(homeL,0);setTimeout(fabFit,60);
   if(BOSS()&&st&&!st.on&&(st.m||0)<100000)st.m=999999;
   document.body.classList.toggle("vb",!!(CR||MENU||TH2||(st&&st.n==="home")));
   setTimeout(()=>{try{const n0=S[st.n],L0=st.lc||0;window.LBK=document.querySelector('.kb image')?window.LBK2:null}catch(e){}},0);

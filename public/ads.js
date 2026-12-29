@@ -28,7 +28,7 @@ window.BabaiAds = (() => {
     const again = ' <button type="button" class="off" data-a="">' + (en ? 'Ad choice' : 'Вибір щодо реклами') + '</button>';
     s.own = () => { // the studio's own banner
       s.frame = null; const here = location.pathname, l = GAMES.filter(g => g.live && !here.includes('/' + g.id + '/')), g = l[turn++ % l.length], t = en ? g.en : g.ua;
-      el.innerHTML = '<a class="own" href="' + base + g.id + '/"><img alt="" width="104" height="66" src="' + base + g.pic + '"><div><b>' + t[0] + '</b><span>' + t[1] + '</span></div></a>' + (answer() === '0' ? again : '');
+      el.innerHTML = '<a class="own" href="' + base + g.id + '/"><img alt="" width="104" height="66" src="' + base + g.pic + '"><div><b>' + t[0] + '</b><span>' + t[1] + '</span></div></a>' + (answer() === '0' ? again : ''); el.querySelector('.own img').onerror = e => e.target.remove();
     };
     const net = asked => {
       const small = (el.clientWidth || innerWidth) < 500, f = s.frame = document.createElement('iframe'), w = small ? 160 : 468, h = small ? 300 : 60;
@@ -53,7 +53,7 @@ window.BabaiAds = (() => {
       const back = document.activeElement, w = document.createElement('div'); w.className = 'badpop'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', en ? 'Advertising' : 'Реклама');
       const box = document.createElement('div'), x = document.createElement('button'); x.type = 'button'; x.className = 'badx'; x.disabled = true; box.append(slot(en), x); w.append(box); document.body.append(w);
       let left = 3; const word = () => { x.textContent = left > 0 ? (en ? 'Continue in ' : 'Далі через ') + left : (en ? 'Continue' : 'Продовжити'); }; word();
-      const t = setInterval(() => { left--; word(); if (left <= 0) { clearInterval(t); x.disabled = false; x.focus({ preventScroll: true }); } }, 1000);
+      const t = setInterval(() => { left = box.querySelector('.own') ? 0 : left - 1; word(); if (left <= 0) { clearInterval(t); x.disabled = false; x.focus({ preventScroll: true }); } }, 1000);
       const shut = () => { if (x.disabled) return; open = false; last = performance.now(); w.remove(); removeEventListener('keydown', key, true); try { back && back.focus && back.focus({ preventScroll: true }); } catch (e) {} done(true); };
       const key = e => { if (w.contains(e.target) && (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ')) { e.stopPropagation(); return; } e.stopPropagation(); if (e.key === 'Escape') shut(); else if (e.key !== 'Tab') e.preventDefault(); };
       addEventListener('keydown', key, true); x.addEventListener('click', shut);
