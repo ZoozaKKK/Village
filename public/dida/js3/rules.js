@@ -6,12 +6,12 @@
   const T = { g: 24, v0: 20, drag: 0.015, rest: 0.38, fr: 0.72, stop: 3.2, slide: 11, head: 11.5, headVx: 1, dive: 34, perfect: 1.18, boostY: 11, boostX: 5, vmax: 62 };
   // Six lands. rate: hryvnias for a metre there.
   const ZONES = [
-    { id: 'village', from: 0, rate: 1, who: ['farmer', 's24', 's31', 's33'] },
-    { id: 'field', from: 250, rate: 1.6, who: ['s34', 'farmer', 'khrystia', 's43'] },
-    { id: 'market', from: 600, rate: 2.6, who: ['edik', 'mayor', 's31', 'khrystia'] },
-    { id: 'city', from: 1200, rate: 4.2, who: ['olesia', 's43', 's42', 'tourist'] },
+    { id: 'village', from: 0, rate: 1, who: ['n_farmer', 's24', 's31', 's33'] },
+    { id: 'field', from: 250, rate: 1.6, who: ['s34', 'farmer', 'n_khrystia', 's43'] },
+    { id: 'market', from: 600, rate: 2.6, who: ['edik', 'n_mayor', 'n_farmer', 'n_khrystia'] },
+    { id: 'city', from: 1200, rate: 4.2, who: ['olesia', 'n_city', 's42', 'tourist'] },
     { id: 'hills', from: 2200, rate: 7, who: ['colonel', 'seer', 'postman', 'farmer'] },
-    { id: 'sea', from: 3600, rate: 12, who: ['rich', 'tourist', 's42', 'olesia'] }
+    { id: 'sea', from: 3600, rate: 12, who: ['rich', 'tourist', 's42', 'n_city'] }
   ];
   const zoneAt = x => { let k = 0; ZONES.forEach((z, i) => { if (x >= z.from) k = i; }); return k; };
   // What lies on the way. w: weight on the ground, hw: half width, h: height of the top.

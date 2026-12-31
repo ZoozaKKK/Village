@@ -10,7 +10,7 @@
   const img = {}, pic = n => 'assets/images/' + n + '.webp';
   function sprite(name, src, px) { const im = new Image(); im.onload = () => { const k = Math.min(1, px / im.height), q = document.createElement('canvas'); q.width = Math.max(1, im.width * k); q.height = Math.max(1, im.height * k); const g = q.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, q.width, q.height); img[name] = q; }; im.src = src; }
   function load() {
-    new Set(R.ZONES.flatMap(z => z.who)).forEach(n => sprite(n, pic(n), 330)); ['goat_angry', 'goat_happy', 'goat_love', 'grandpa'].forEach(n => sprite(n, pic(n), 360)); ['sofa', 'tractor', 'cow', 'goose', 'coin', 'rocket', 'yacht', 'ship', 'island', 'castle', 'bus', 'helicopter'].forEach(n => sprite(n, pic('item_' + n), 260));
+    new Set(R.ZONES.flatMap(z => z.who)).forEach(n => sprite(n, pic(n), 330)); ['g_stand', 'g_butt', 'g_jump'].forEach(n => sprite(n, pic(n), 420)); ['sofa', 'tractor', 'cow', 'goose', 'coin', 'rocket', 'yacht', 'ship', 'island', 'castle', 'bus', 'helicopter'].forEach(n => sprite(n, pic('item_' + n), 260));
     ['fly', 'sit', 'dive', 'lie'].forEach(n => sprite('gp_' + n, pic('gp_' + n), 480));
   }
   function size() { D = Math.min(2, window.devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * D; cv.height = H * D; S = clamp(Math.min(W / 12.4, H / 21), 18, 44); }
@@ -55,8 +55,12 @@
     const g = Y(0), sq = a < 0.35 ? 1 - 0.3 * Math.sin(a / 0.35 * Math.PI) : 1;
     if (o.kind === 'pond') { c.beginPath(); c.ellipse(x, g + U(0.1), U(2.6), U(0.5), 0, 0, TAU); fs('#58b6ec'); c.beginPath(); c.ellipse(x - U(0.5), g, U(1), U(0.12), 0, 0, TAU); fs('#d8f4ff', 0); if (!o.hit) mark(x, g - U(1), '#ff5a48'); return; }
     if (o.kind === 'hay') { DECO.hayst(x, g, U(1) * 0.75); if (!o.hit) mark(x, g - U(2.9), '#ff5a48'); return; }
-    const im = img[o.kind === 'goat' ? (o.hit ? 'goat_happy' : 'goat_angry') : o.kind]; if (!im) return; const h = U({ goat: 3, sofa: 2.5, tractor: 3, cow: 2.9 }[o.kind]) * sq, w = U({ goat: 3, sofa: 2.5, tractor: 3, cow: 2.9 }[o.kind]) * im.width / im.height * (2 - sq);
-    c.drawImage(im, x - w / 2 + (o.kind === 'goat' && a < 0.3 ? U(1.2) * Math.sin(a / 0.3 * Math.PI) : 0), g - h + U(0.1), w, h); if (o.kind === 'goat') box(x - U(1.2), g - U(0.5), U(2.4), U(0.5), '#7ab840'); if (!o.hit) mark(x, g - h - U(0.35), '#ffd23a');
+    if (o.kind === 'goat') { // stands angry, butts, then jumps for joy
+      const p = !o.hit ? 'stand' : a < 0.32 ? 'butt' : a < 1.5 ? 'jump' : 'stand', im = img['g_' + p]; if (!im) return; const w = U({ stand: 2.9, butt: 3.4, jump: 2.75 }[p]), h = w * im.height / im.width, dx = p === 'butt' ? U(1.1) * Math.sin(a / 0.32 * Math.PI) : 0, dy = p === 'jump' ? U(1.1) * Math.abs(Math.sin((a - 0.32) * 8)) : 0;
+      c.fillStyle = '#00000026'; c.beginPath(); c.ellipse(x + dx, g + U(0.1), U(1.3), U(0.2), 0, 0, TAU); c.fill(); c.drawImage(im, x - w / 2 + dx, g - h * (p === 'stand' ? 1 + 0.012 * Math.sin(t * 4) : 1) + U(0.12) - dy, w, h); if (!o.hit) mark(x, g - U(3.75), '#ffd23a'); return;
+    }
+    const im = img[o.kind]; if (!im) return; const k = { sofa: 2.5, tractor: 3, cow: 2.9 }[o.kind], h = U(k) * sq, w = U(k) * im.width / im.height * (2 - sq);
+    c.drawImage(im, x - w / 2, g - h + U(0.1), w, h); if (!o.hit) mark(x, g - h - U(0.35), '#ffd23a');
   }
   function pot(x, y, u) { c.beginPath(); c.arc(x, y, 0.85 * u, 0.05, Math.PI - 0.05); c.closePath(); fs('#2f86dc', u * 0.1); c.beginPath(); c.ellipse(x, y, 0.95 * u, 0.28 * u, 0, 0, TAU); fs('#d3173a', u * 0.1); disc(x + 0.15 * u, y - 0.05 * u, 0.2 * u, '#fff', 0); }
   function grandpa(x, y, rot, pose, sx, sy) { // four drawn poses, all to one scale
