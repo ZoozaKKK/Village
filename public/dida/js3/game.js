@@ -48,7 +48,7 @@
       case 'dive': A.fling(0.4, false); break;
       case 'boost': A.accordion(); A.thud(true); G.burst(x, y - 1, 26, ['#d3173a', '#ff8a1f', '#ffd23a'], 10, { vx: -9 }); G.shake(0.5); S.boosted = Math.min(9, S.boosted + 1); buzz(25); break;
       case 'zone': { const n = e.z, first = n > S.zone; A.event(); if (first) { S.zone = n; const b = [0, 100, 400, 1500, 6000, 25000][n]; S.money += b; S.total += b; save(); A.award(); toast('<b>' + T(ZN[n]) + '!</b> ' + L('Уперше: +', 'First time: +') + money(b), 'big'); } else toast('<b>' + T(ZN[n]) + '</b>', 'big'); break; }
-      case 'done': mode = 'done'; doneT = 0; document.body.dataset.mode = 'done'; A.coins(F.price > 500); { const b = F.buyerObj; G.burst(b ? b.x : x, 2.5, 22, ['#ffd23a', '#e0312f', '#2f86dc', '#8dff5a'], 10); } break;
+      case 'done': put('teach', ''); mode = 'done'; doneT = 0; document.body.dataset.mode = 'done'; A.coins(F.price > 500); { const b = F.buyerObj; G.burst(b ? b.x : x, 2.5, 22, ['#ffd23a', '#e0312f', '#2f86dc', '#8dff5a'], 10); } break;
     }
   }
   /* ---------- the evening paper with the shop under it ---------- */
