@@ -16,7 +16,7 @@
   const svg = k => '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#2a160a" stroke-width="2.400" stroke-linejoin="round" stroke-linecap="round">' + IC[k] + '</svg>';
   const taskText = (k, n) => ({ heads: L(`Відскоч від ${n} голів за політ`, `Bounce on ${n} heads in one flight`), dist: L(`Долети до ${n} м`, `Reach ${n} m`), goat: L(n === 1 ? 'Хай коза підбуцне діда' : `Коза буцає діда: ${n}`, n === 1 ? 'Let the goat butt Grandpa' : `Goat butts: ${n}`), coin: L(`Злови монети: ${n}`, `Catch coins: ${n}`), perfect: L(`Влучні пірнання: ${n}`, `Dive onto a head: ${n}`), row: L(`${n} голів підряд без землі`, `${n} heads in a row, no ground`), goose: L(`Осідлай гусей: ${n}`, `Ride geese: ${n}`), top: L(`Злети на ${n} м угору`, `Fly ${n} m high`), tractor: L(`Стрибни на трактор: ${n}`, `Land on tractors: ${n}`), rocket: L(`Злови ракету: ${n}`, `Catch rockets: ${n}`), cow: L(`Відскоч від корів: ${n}`, `Bounce on cows: ${n}`) })[k];
   const NEW = { n_farmer: ['Дядько Панас', 'Uncle Panas'], n_city: ['Пані з міста', 'City lady'] };
-  const name = id => T(NEW[id] || (id = id.replace('n_', '')) && D.PEOPLE[id] ? D.PEOPLE[id].name : (D.SELLERS.find(x => x.img === id) || D.SELLERS[0]).name);
+  const name = id => { if (NEW[id]) return T(NEW[id]); const k = id.replace('n_', ''); return T((D.PEOPLE[k] || D.SELLERS.find(x => x.img === k) || D.SELLERS[0]).name); };
 
   let F, mode = 'ready', drag = null, acc = 0, last = 0, doneT = 0, slow = 0, over = null, idle = 0, busy = false, adEl = null, session = 0, voiceAt = 0, recSaid = false;
   function reset(snap) { F = new R.Flight(Math.random() * 1e9 | 0, S.up); mode = 'ready'; drag = null; doneT = 0; recSaid = false; idle = 0; G.reset(); snapNext = !!snap; $('sheet').hidden = true; $('sheet').innerHTML = ''; document.body.dataset.mode = 'ready'; hud(true); }
@@ -91,6 +91,6 @@
   function frame(now) { requestAnimationFrame(frame); let dt = last ? (now - last) / 1000 : 1 / 60; last = now; if (document.hidden) return; tick(Math.min(0.05, dt)); }
   const web = /^https?:$/.test(location.protocol) && /^\/(koza|dida)\//.test(location.pathname); if (web) { const s = document.createElement('script'); s.src = '../ads.js?4'; s.async = true; s.onerror = () => s.remove(); document.head.append(s); } else $('home').hidden = true;
   G.init(stage); reset(true); if (!TEST || !/freeze/.test(location.search)) requestAnimationFrame(frame);
-  if (TEST) window.DIDA = { get F() { return F; }, S, get mode() { return mode; }, tick, shoot, buy, reset, again, set(o) { Object.assign(S, o); }, run(sec) { for (let i = 0; i < sec * 60; i++) tick(1 / 60); } };
+  if (TEST) window.DIDA = { name, get F() { return F; }, S, get mode() { return mode; }, tick, shoot, buy, reset, again, set(o) { Object.assign(S, o); }, run(sec) { for (let i = 0; i < sec * 60; i++) tick(1 / 60); } };
   document.body.dataset.ready = '1';
 })();
